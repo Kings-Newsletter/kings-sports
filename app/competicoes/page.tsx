@@ -10,6 +10,9 @@ import { getSport } from "@/lib/sports";
 import { SportIcon } from "@/components/ui/sport-icon";
 import { CompetitionLogo } from "@/components/sports/competition-logo";
 
+// Regenerada em segundo plano no máximo uma vez neste intervalo.
+export const revalidate = 21600; // 6 h
+
 export const metadata: Metadata = buildMetadata({
   title: "Competições",
   description: "Ligas, copas e torneios acompanhados pelo King's Sports, por modalidade.",

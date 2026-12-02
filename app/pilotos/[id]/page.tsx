@@ -16,6 +16,15 @@ import { formatDate, formatShortDate } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { constructorHref } from "@/lib/slugs";
 
+// Gerada na primeira visita e guardada (ISR), em vez de renderizar a cada acesso.
+// Nenhuma ficha é gerada no build: são milhares de endereços possíveis.
+export const revalidate = 86400; // 24 h
+
+export async function generateStaticParams() {
+  return [];
+}
+
+
 type Params = Promise<{ id: string }>;
 
 const COMPETITION = "formula-1";

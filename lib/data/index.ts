@@ -48,14 +48,14 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
  * vale dentro de uma renderização; sem isto, cada visita relia o banco.
  * O resultado precisa ser serializável em JSON (nada de Map ou Date).
  */
-// Próximos jogos. Não pode ficar abaixo do
-// `revalidate = 60` do layout: o menor tempo de cache vira o tempo de ISR de
-// todas as páginas estáticas, que passariam a se regenerar com mais frequência.
-const LIVE_TTL = 60;
-const REFERENCE_TTL = 300; // escudos, classificações e estatísticas
-const HISTORY_TTL = 6 * 60 * 60; // histórico importado raramente muda
-const CALENDAR_TTL = 300; // calendário do mês atual e dos próximos
-const CALENDAR_PAST_TTL = 6 * 60 * 60; // meses que já terminaram
+// Jogos do dia. Não pode ficar abaixo do `revalidate` do layout (1 h): o
+// menor tempo de cache vira o tempo de ISR de todas as páginas estáticas.
+// O portal não tem placar ao vivo, então uma hora basta.
+const LIVE_TTL = 60 * 60;
+const REFERENCE_TTL = 6 * 60 * 60; // escudos, classificações e estatísticas
+const HISTORY_TTL = 24 * 60 * 60; // histórico importado raramente muda
+const CALENDAR_TTL = 60 * 60; // calendário do mês atual e dos próximos
+const CALENDAR_PAST_TTL = 24 * 60 * 60; // meses que já terminaram
 
 async function readCollection<T>(file: string): Promise<T[]> {
   try {

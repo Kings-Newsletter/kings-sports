@@ -7,6 +7,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { getDrivers } from "@/lib/directory";
 import { buildMetadata } from "@/lib/seo";
 
+// Regenerada em segundo plano no máximo uma vez neste intervalo.
+export const revalidate = 21600; // 6 h
+
 export const metadata: Metadata = buildMetadata({
   title: "Pilotos",
   description: "Os pilotos da Fórmula 1 na ordem do campeonato, com foto, equipe, pontos e ficha de carreira.",

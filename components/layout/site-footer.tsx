@@ -32,7 +32,7 @@ export function SiteFooter() {
           </div>
 
           {[
-            { title: "Cobertura", items: primaryNav },
+            { title: "Seções", items: primaryNav },
             { title: "Mais", items: secondaryNav },
           ].map((column) => (
             <nav key={column.title} aria-label={column.title}>
