@@ -75,7 +75,7 @@ const nextConfig: NextConfig = {
       { source: "/:path((?!_next/|api/).+)", headers: dayToDay },
       ...section(["classificacoes", "competicoes", "estatisticas"], hourly),
       ...section(
-        ["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre", "explica", "glossario", "simulador", "explorar", "meu-progresso"],
+        ["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre", "explica", "glossario", "simulador", "explorar", "meu-progresso", "quiz-semanal", "historia", "mapa"],
         stable,
       ),
       {

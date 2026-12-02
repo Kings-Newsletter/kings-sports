@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Explica: o esporte explicado do zero",
   description:
-    "Impedimento, VAR, pontos corridos, rebaixamento, SAF, Copa com 48 seleções, Fórmula 1 e NBA, explicados para quem está começando.",
+    "Regras, táticas, formatos de competição e o dinheiro do futebol, além de Fórmula 1, NBA e NFL, explicados para quem está começando.",
   path: "/explica",
 });
 
@@ -18,6 +18,7 @@ export const dynamic = "force-static";
 
 const GROUPS = [
   { topic: "Regras", text: "O que vale e o que não vale dentro de campo." },
+  { topic: "Tática", text: "Como os times se organizam e por que o técnico mexe." },
   { topic: "Competições", text: "Como os campeonatos decidem quem ganha, quem cai e quem se classifica." },
   { topic: "Gestão", text: "O dinheiro e a administração por trás dos clubes." },
 ] as const;

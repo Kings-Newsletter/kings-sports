@@ -16,6 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: item.href === "/" ? 1 : 0.8,
   }));
 
+  const simulatorRoutes = ["desempate", "penaltis", "escalacao", "f1"].map((slug) => ({
+    url: `${base}/simulador/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
   const [competitions, racingTables] = await Promise.all([
     getCompetitions(),
     getStandings("formula-1"),
@@ -44,5 +51,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...staticRoutes, ...explainerRoutes, ...competitionRoutes, ...profileRoutes];
+  return [...staticRoutes, ...explainerRoutes, ...simulatorRoutes, ...competitionRoutes, ...profileRoutes];
 }

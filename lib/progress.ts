@@ -10,7 +10,15 @@ const QUIZ_KEY = "ks-testes-v1";
 const TOOLS_KEY = "ks-ferramentas-v1";
 
 export type QuizRecord = Record<string, { correct: number; total: number }>;
-export type ToolsRecord = { pontos?: boolean; desempate?: boolean };
+export type ToolsRecord = {
+  pontos?: boolean;
+  desempate?: boolean;
+  penaltis?: boolean;
+  escalacao?: boolean;
+  f1?: boolean;
+  /** Semanas (AAAA-Sxx) em que o leitor completou o quiz semanal. */
+  quizWeeks?: string[];
+};
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -40,8 +48,14 @@ export function recordQuiz(slug: string, correct: number, total: number) {
   if (!best || correct > best.correct) writeJson(QUIZ_KEY, { ...quizzes, [slug]: { correct, total } });
 }
 
-export function recordTool(tool: keyof ToolsRecord) {
+export function recordTool(tool: Exclude<keyof ToolsRecord, "quizWeeks">) {
   writeJson(TOOLS_KEY, { ...readJson<ToolsRecord>(TOOLS_KEY, {}), [tool]: true });
+}
+
+export function recordWeeklyQuiz(week: string) {
+  const tools = readJson<ToolsRecord>(TOOLS_KEY, {});
+  const weeks = tools.quizWeeks ?? [];
+  if (!weeks.includes(week)) writeJson(TOOLS_KEY, { ...tools, quizWeeks: [...weeks, week] });
 }
 
 export type Badge = { id: string; title: string; text: string; earned: boolean };
@@ -69,7 +83,25 @@ export function loadProgress(): Progress {
       earned: football.every((slug) => read.includes(slug)),
     },
     { id: "gabarito", title: "Gabarito", text: "Acertou todas as perguntas de três testes.", earned: perfect >= 3 },
-    { id: "calculista", title: "Calculista", text: "Usou os dois simuladores.", earned: Boolean(tools.pontos && tools.desempate) },
+    {
+      id: "calculista",
+      title: "Calculista",
+      text: "Usou os simuladores de pontos e de desempate.",
+      earned: Boolean(tools.pontos && tools.desempate),
+    },
+    {
+      id: "prancheta",
+      title: "Prancheta",
+      text: "Montou uma escalação e simulou uma disputa de pênaltis.",
+      earned: Boolean(tools.escalacao && tools.penaltis),
+    },
+    { id: "box", title: "Box", text: "Fez as contas do título na calculadora da Fórmula 1.", earned: Boolean(tools.f1) },
+    {
+      id: "frequente",
+      title: "Frequente",
+      text: "Completou o quiz semanal em três semanas diferentes.",
+      earned: (tools.quizWeeks?.length ?? 0) >= 3,
+    },
     {
       id: "enciclopedia",
       title: "Enciclopédia",

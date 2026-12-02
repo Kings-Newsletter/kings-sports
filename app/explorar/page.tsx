@@ -1,4 +1,21 @@
-import { Award, BookOpen, Calculator, CalendarDays, Car, Flag, GraduationCap, Scale, Shield, Trophy } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  Calculator,
+  CalendarDays,
+  Car,
+  CircleDot,
+  Flag,
+  Gauge,
+  GraduationCap,
+  History,
+  LayoutGrid,
+  ListChecks,
+  Map as MapIcon,
+  Scale,
+  Shield,
+  Trophy,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -38,6 +55,27 @@ const GROUPS: { id: string; title: string; lede: string; items: Item[] }[] = [
         text: "Dois times com os mesmos pontos: veja qual critério de desempate decide.",
         tag: "Simulador",
       },
+      {
+        href: "/simulador/penaltis",
+        icon: CircleDot,
+        title: "Disputa de pênaltis",
+        text: "Marque gol ou erro e veja quando a disputa já está decidida, até a morte súbita.",
+        tag: "Simulador",
+      },
+      {
+        href: "/simulador/escalacao",
+        icon: LayoutGrid,
+        title: "Monte a escalação",
+        text: "Escolha uma formação e veja onde cada jogador fica e o que ele faz.",
+        tag: "Simulador",
+      },
+      {
+        href: "/simulador/f1",
+        icon: Gauge,
+        title: "Calculadora da F1",
+        text: "Dois pilotos, as corridas que faltam e as posições que você escolher: quem termina na frente?",
+        tag: "Simulador",
+      },
     ],
   },
   {
@@ -58,6 +96,13 @@ const GROUPS: { id: string; title: string; lede: string; items: Item[] }[] = [
         text: "Os termos do noticiário esportivo em uma frase, com exemplo.",
       },
       {
+        href: "/quiz-semanal",
+        icon: ListChecks,
+        title: "Quiz semanal",
+        text: "Cinco perguntas novas toda segunda-feira, tiradas dos explicadores.",
+        tag: "Novo toda semana",
+      },
+      {
         href: "/meu-progresso",
         icon: Award,
         title: "Meu progresso",
@@ -70,6 +115,8 @@ const GROUPS: { id: string; title: string; lede: string; items: Item[] }[] = [
     title: "Consulte",
     lede: "Números atualizados ao longo do dia.",
     items: [
+      { href: "/historia", icon: History, title: "Máquina do tempo", text: "Todos os campeões do Brasileirão nos pontos corridos." },
+      { href: "/mapa", icon: MapIcon, title: "Mapa do futebol", text: "Os clubes das Séries A e B, estado por estado." },
       { href: "/classificacoes", icon: Trophy, title: "Tabelas", text: "Classificação das ligas acompanhadas." },
       { href: "/calendario", icon: CalendarDays, title: "Calendário", text: "Jogos e corridas do mês." },
       { href: "/times", icon: Shield, title: "Times", text: "Elencos, jogos e campanha." },

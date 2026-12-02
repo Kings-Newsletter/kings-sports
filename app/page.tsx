@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, Scale } from "lucide-react";
+import { ArrowRight, Calculator, CircleDot, Gauge, LayoutGrid, Scale } from "lucide-react";
 import type { Metadata } from "next";
 
 import { ExplainerCard } from "@/components/explainer/explainer-card";
@@ -59,6 +59,24 @@ const SIMULATORS = [
     icon: Scale,
     title: "Quem fica na frente?",
     text: "Dois times com os mesmos pontos: veja qual critério de desempate decide.",
+  },
+  {
+    href: "/simulador/penaltis",
+    icon: CircleDot,
+    title: "Disputa de pênaltis",
+    text: "Marque gol ou erro e veja quando a disputa já está decidida.",
+  },
+  {
+    href: "/simulador/escalacao",
+    icon: LayoutGrid,
+    title: "Monte a escalação",
+    text: "4-4-2, 4-3-3, 3-5-2: onde cada jogador fica e o que faz.",
+  },
+  {
+    href: "/simulador/f1",
+    icon: Gauge,
+    title: "Calculadora da F1",
+    text: "Escolha as posições nas corridas que faltam e veja quem termina na frente.",
   },
 ];
 
@@ -167,7 +185,7 @@ export default async function HomePage() {
       <section className="border-b border-line-soft bg-ink-900/60">
         <Container className="py-10 sm:py-14">
           <SectionHeading title="Faça as contas" description="Simuladores que rodam no seu navegador." />
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {SIMULATORS.map(({ href, icon: Icon, title, text }) => (
               <li key={href}>
                 <Link href={href} className="surface card-lift group flex h-full gap-4 p-5 sm:p-6">

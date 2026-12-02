@@ -7,7 +7,16 @@ import type { QuizQuestion } from "@/lib/explainers";
 import { recordQuiz } from "@/lib/progress";
 
 /** Teste rápido de três perguntas no fim do explicador. Roda só no navegador. */
-export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestion[] }) {
+export function Quiz({
+  slug,
+  questions,
+  onFinish,
+}: {
+  slug: string;
+  questions: QuizQuestion[];
+  /** Chamado quando todas as perguntas foram respondidas. Sem ele, grava o teste do explicador. */
+  onFinish?: (correct: number) => void;
+}) {
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const done = answers.every((a) => a !== null);
   const correct = answers.filter((a, i) => a === questions[i]!.correctIndex).length;
@@ -17,7 +26,9 @@ export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestio
     const next = answers.map((a, i) => (i === qi ? oi : a));
     setAnswers(next);
     if (next.every((a) => a !== null)) {
-      recordQuiz(slug, next.filter((a, i) => a === questions[i]!.correctIndex).length, questions.length);
+      const score = next.filter((a, i) => a === questions[i]!.correctIndex).length;
+      if (onFinish) onFinish(score);
+      else recordQuiz(slug, score, questions.length);
     }
   };
 
@@ -28,6 +39,7 @@ export function Quiz({ slug, questions }: { slug: string; questions: QuizQuestio
         return (
           <fieldset key={q.question} className="surface p-5 sm:p-6">
             <legend className="sr-only">Pergunta {qi + 1}</legend>
+            {q.kicker ? <p className="mb-1.5 text-sm font-semibold text-flood-300">{q.kicker}</p> : null}
             <p className="font-display text-lg font-bold leading-snug text-mist-50">
               <span className="mr-2 text-flood-400">{qi + 1}.</span>
               {q.question}

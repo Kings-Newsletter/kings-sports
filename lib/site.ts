@@ -50,7 +50,10 @@ export const primaryNav: NavItem[] = [
 export const secondaryNav: NavItem[] = [
   { label: "Explorar", href: "/explorar", description: "Simuladores, glossário e referências" },
   { label: "Glossário", href: "/glossario", description: "Os termos do esporte em uma frase" },
-  { label: "Simuladores", href: "/simulador/pontos", description: "Quantos pontos faltam e desempate" },
+  { label: "Simuladores", href: "/simulador/pontos", description: "Pontos, desempate, pênaltis, escalação e F1" },
+  { label: "Quiz semanal", href: "/quiz-semanal", description: "Cinco perguntas novas toda semana" },
+  { label: "Máquina do tempo", href: "/historia", description: "Campeões do Brasileirão desde 2003" },
+  { label: "Mapa", href: "/mapa", description: "Clubes das Séries A e B por estado" },
   { label: "Jogadores", href: "/jogadores", description: "Quem lidera cada liga" },
   { label: "Competições", href: "/competicoes", description: "Ligas, copas e torneios acompanhados" },
   { label: "Estatísticas", href: "/estatisticas", description: "Líderes de cada liga" },

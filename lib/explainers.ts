@@ -13,6 +13,8 @@
  */
 
 export type QuizQuestion = {
+  /** Tema da pergunta, mostrado acima dela quando aparece fora do explicador (quiz semanal). */
+  kicker?: string;
   question: string;
   options: string[];
   correctIndex: number;
@@ -24,7 +26,7 @@ export type Explainer = {
   /** Modalidade (slug de lib/sports.ts). */
   sport: string;
   /** Rótulo da área, nos cartões ("Regras", "Competições", "Gestão"). */
-  topic: "Regras" | "Competições" | "Gestão";
+  topic: "Regras" | "Tática" | "Competições" | "Gestão";
   level: "Iniciante" | "Essencial" | "Intermediário";
   readingMinutes: number;
   title: string;
@@ -590,6 +592,529 @@ export const explainers: Explainer[] = [
     ],
     sources: [{ label: "NBA: regras oficiais", url: "https://official.nba.com/" }],
     related: ["formula-1-pontos"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "mata-mata-e-penaltis",
+    sport: "futebol",
+    topic: "Regras",
+    level: "Iniciante",
+    readingMinutes: 5,
+    title: "Mata-mata, agregado e pênaltis: como se decide quem passa",
+    description:
+      "Jogo único ou ida e volta, placar agregado, o fim do gol fora de casa e como funciona uma disputa de pênaltis até a morte súbita.",
+    oneLiner:
+      "No mata-mata, quem perde está fora: em ida e volta somam-se os gols dos dois jogos, e se o agregado empatar a vaga vai para prorrogação ou direto para os pênaltis, conforme o regulamento.",
+    analogy: {
+      title: "Pense numa prova de recuperação",
+      paragraphs: [
+        "Nos pontos corridos, uma nota baixa se compensa no resto do semestre. No mata-mata, é prova final: não há segunda chance. Por isso times mais fracos têm mais chance de surpreender numa copa do que num campeonato longo.",
+        "Em ida e volta, as duas provas valem juntas. Ganhar a primeira por 3 a 0 e perder a segunda por 1 a 0 ainda dá a vaga, porque o que conta é a soma.",
+      ],
+    },
+    howItWorks: [
+      "Jogo único: quem vence passa. Empatou, o regulamento define se há prorrogação de 30 minutos ou se a decisão vai direto para os pênaltis.",
+      "Ida e volta: soma-se o placar dos dois jogos (o agregado). Quem marcou mais gols no total avança.",
+      "O gol fora de casa como critério de desempate foi abolido pela UEFA em 2021 e pela CONMEBOL em 2022. Hoje, nas grandes competições, agregado empatado vai para os pênaltis (em algumas, antes, para a prorrogação).",
+      "Na disputa de pênaltis, cada time cobra cinco, alternando. Se um lado já não consegue alcançar o outro, a disputa acaba antes da quinta cobrança.",
+      "Se empatar depois das cinco, vem a morte súbita: uma cobrança para cada lado, até que um converta e o outro erre na mesma série.",
+    ],
+    inTheGame: [
+      {
+        title: "Por que o time administra o resultado",
+        text: "Com vantagem no agregado, o time pode jogar a volta mais fechado: perder por um gol de diferença ainda serve se ele ganhou a ida por dois.",
+      },
+      {
+        title: "Goleiro de pênalti",
+        text: "Alguns técnicos trocam o goleiro no fim da prorrogação só para a disputa de pênaltis, apostando num especialista.",
+      },
+    ],
+    myth: {
+      myth: "Gol fora de casa ainda vale mais na Libertadores.",
+      fact: "A CONMEBOL aboliu o critério em 2022. Agregado empatado na Libertadores vai para os pênaltis.",
+    },
+    quiz: [
+      {
+        question: "Ida: 2 a 0. Volta: derrota por 1 a 0. Quem passa?",
+        options: ["Ninguém, vai para os pênaltis", "O time que venceu a ida, por 2 a 1 no agregado", "O time que venceu a volta"],
+        correctIndex: 1,
+        why: "Somando os dois jogos, o agregado fica 2 a 1.",
+      },
+      {
+        question: "Quantas cobranças cada time faz antes da morte súbita?",
+        options: ["Três", "Cinco", "Dez"],
+        correctIndex: 1,
+        why: "São cinco alternadas; persistindo o empate, uma a uma.",
+      },
+      {
+        question: "Time A converteu 4 de 4; time B, 1 de 4. A disputa acaba?",
+        options: ["Não, faltam as quintas cobranças", "Sim, B não consegue mais alcançar A", "Só se A converter a quinta"],
+        correctIndex: 1,
+        why: "B só teria mais uma cobrança (chegaria a 2) e A já tem 4: a disputa termina.",
+      },
+    ],
+    sources: [
+      { label: "IFAB: Regra 10, Determinando o resultado", url: "https://www.theifab.com/laws/latest/determining-the-outcome-of-a-match/" },
+      { label: "CONMEBOL", url: "https://www.conmebol.com/pt-br/" },
+    ],
+    related: ["libertadores", "champions-league"],
+    simulator: {
+      href: "/simulador/penaltis",
+      title: "Simule uma disputa de pênaltis",
+      text: "Marque gol ou erro em cada cobrança e veja quando a disputa já está decidida.",
+    },
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "cartoes-e-suspensao",
+    sport: "futebol",
+    topic: "Regras",
+    level: "Iniciante",
+    readingMinutes: 4,
+    title: "Cartões e suspensão: por que o jogador fica fora do próximo jogo",
+    description:
+      "Amarelo, vermelho, segundo amarelo e a suspensão automática por acúmulo de cartões no Brasileirão.",
+    oneLiner:
+      "O amarelo é uma advertência e o vermelho é uma expulsão; além disso, quem acumula três amarelos no Brasileirão ou é expulso cumpre suspensão automática no jogo seguinte.",
+    analogy: {
+      title: "Pense em multas de trânsito",
+      paragraphs: [
+        "O amarelo é como uma multa leve: sozinho, não tira ninguém do jogo, mas as multas se acumulam. O vermelho é a carteira apreendida na hora.",
+        "E, como numa carteira de motorista, a punição vale para depois também: o jogador expulso fica sem jogar a próxima partida, e um tribunal pode aumentar a pena.",
+      ],
+    },
+    howItWorks: [
+      "Cartão amarelo: advertência por faltas imprudentes, reclamação, atraso proposital do jogo, entre outros motivos.",
+      "Dois amarelos no mesmo jogo viram vermelho: o jogador é expulso.",
+      "Cartão vermelho direto: falta grave, conduta violenta, evitar gol com a mão ou impedir uma chance clara de gol com falta, entre outros.",
+      "Suspensão automática: no Brasileirão, o terceiro amarelo e qualquer expulsão tiram o jogador da partida seguinte da competição.",
+      "Além da suspensão automática, o caso pode ir ao Superior Tribunal de Justiça Desportiva (STJD), que pode aplicar mais jogos de gancho.",
+    ],
+    inTheGame: [
+      {
+        title: "Pendurado",
+        text: "Jogador com dois amarelos está \"pendurado\": se levar mais um, desfalca o time no jogo seguinte. Às vezes o técnico o poupa antes de uma partida importante.",
+      },
+      {
+        title: "Cartões contam no desempate",
+        text: "No Brasileirão, menos cartões vermelhos e depois menos amarelos são critérios de desempate, depois de vitórias, saldo, gols e confronto direto.",
+      },
+    ],
+    myth: {
+      myth: "O jogador expulso só perde o resto daquele jogo.",
+      fact: "A expulsão gera suspensão automática no jogo seguinte da competição, e o tribunal pode aumentar a pena.",
+    },
+    quiz: [
+      {
+        question: "Dois amarelos no mesmo jogo resultam em:",
+        options: ["Nada", "Expulsão", "Um pênalti para o adversário"],
+        correctIndex: 1,
+        why: "O segundo amarelo vem acompanhado do vermelho.",
+      },
+      {
+        question: "No Brasileirão, quantos amarelos acumulados geram suspensão automática?",
+        options: ["Dois", "Três", "Cinco"],
+        correctIndex: 1,
+        why: "O terceiro amarelo tira o jogador da partida seguinte.",
+      },
+      {
+        question: "Quem pode aumentar a suspensão de um jogador expulso?",
+        options: ["O árbitro do jogo seguinte", "O STJD", "O técnico adversário"],
+        correctIndex: 1,
+        why: "O Superior Tribunal de Justiça Desportiva julga os casos e pode ampliar a pena.",
+      },
+    ],
+    sources: [
+      { label: "IFAB: Regra 12, Faltas e incorreções", url: "https://www.theifab.com/laws/latest/fouls-and-misconduct/" },
+      { label: "CBF: Regulamentos das competições", url: "https://www.cbf.com.br/futebol-brasileiro/competicoes" },
+    ],
+    related: ["pontos-corridos", "var"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "formacoes-taticas",
+    sport: "futebol",
+    topic: "Tática",
+    level: "Iniciante",
+    readingMinutes: 5,
+    title: "4-4-2, 4-3-3, 3-5-2: o que os números da escalação querem dizer",
+    description:
+      "Como ler uma formação, o que cada setor faz e por que a mesma escalação muda quando o time ataca e quando defende.",
+    oneLiner:
+      "Os números de uma formação contam quantos jogadores ficam em cada linha, da defesa para o ataque, sem contar o goleiro: 4-3-3 são quatro defensores, três meio-campistas e três atacantes.",
+    analogy: {
+      title: "Pense numa planta de casa",
+      paragraphs: [
+        "A formação é a planta: mostra onde fica cada cômodo, mas não diz como a família vive lá dentro. Dois times no mesmo 4-3-3 podem jogar de jeitos completamente diferentes.",
+        "E a planta muda com o uso: quando o time ataca, um lateral vira ponta; quando defende, um ponta volta e forma uma linha de cinco.",
+      ],
+    },
+    howItWorks: [
+      "Lê-se de trás para a frente: defesa, meio-campo, ataque. Os números somam dez, porque o goleiro não entra na conta.",
+      "4-4-2: duas linhas de quatro bem compactas e dois atacantes. Equilibrado e fácil de organizar.",
+      "4-3-3: três meio-campistas e dois pontas abertos ao lado de um centroavante. Favorece a pressão alta e o jogo pelos lados.",
+      "3-5-2: três zagueiros e alas que fazem o corredor inteiro. Dá superioridade no meio, mas exige alas com muito fôlego.",
+      "4-2-3-1: dois volantes protegendo a defesa e um meia centralizado atrás do centroavante. Muito usado no futebol brasileiro.",
+    ],
+    inTheGame: [
+      {
+        title: "Com e sem a bola",
+        text: "Muitos times têm uma formação para atacar e outra para defender. Um 4-3-3 com a bola pode virar 4-5-1 sem ela, com os pontas recuando.",
+      },
+      {
+        title: "Por que o técnico muda no intervalo",
+        text: "Trocar de formação muda onde o time tem mais gente. Perdendo o meio-campo, o técnico tira um atacante e põe um meia para ganhar superioridade numérica ali.",
+      },
+    ],
+    myth: {
+      myth: "Formação com mais atacantes é sempre mais ofensiva.",
+      fact: "Depende de como os jogadores se movem. Um 3-5-2 com alas avançados pode atacar com mais gente do que um 4-4-2 recuado.",
+    },
+    quiz: [
+      {
+        question: "No 4-3-3, quantos meio-campistas há?",
+        options: ["Quatro", "Três", "Dois"],
+        correctIndex: 1,
+        why: "A ordem é defesa, meio e ataque: 4 defensores, 3 meias, 3 atacantes.",
+      },
+      {
+        question: "Por que os números somam dez?",
+        options: ["Porque o goleiro não entra na conta", "Porque um jogador fica no banco", "Por erro de notação"],
+        correctIndex: 0,
+        why: "A formação descreve só os jogadores de linha.",
+      },
+      {
+        question: "Qual formação usa três zagueiros?",
+        options: ["4-4-2", "4-2-3-1", "3-5-2"],
+        correctIndex: 2,
+        why: "O primeiro número é a linha de defesa: três zagueiros.",
+      },
+    ],
+    sources: [{ label: "CBF Academy", url: "https://www.cbf.com.br/cbf-academy" }],
+    related: ["impedimento", "cartoes-e-suspensao"],
+    simulator: {
+      href: "/simulador/escalacao",
+      title: "Monte a escalação",
+      text: "Escolha uma formação e veja onde cada jogador fica e o que ele faz.",
+    },
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "receitas-dos-clubes",
+    sport: "futebol",
+    topic: "Gestão",
+    level: "Intermediário",
+    readingMinutes: 5,
+    title: "De onde vem o dinheiro de um clube de futebol",
+    description:
+      "Direitos de TV, patrocínio, bilheteria, sócio-torcedor, premiações e venda de jogadores: as fontes de receita e por que algumas são arriscadas.",
+    oneLiner:
+      "Um clube vive de cinco fontes principais (direitos de transmissão, patrocínio, torcida no estádio e no sócio-torcedor, premiações e venda de jogadores), e depender demais de uma delas é o que costuma levar às crises.",
+    analogy: {
+      title: "Pense no orçamento de uma família",
+      paragraphs: [
+        "O salário fixo da família são os direitos de TV e o patrocínio: chegam todo mês e dá para planejar com eles. A venda de jogadores é como vender um carro: entra muito dinheiro de uma vez, mas não dá para contar com isso todo ano.",
+        "Clube que paga salários com o dinheiro de vendas que ainda não aconteceram é como a família que gasta hoje a herança que talvez venha.",
+      ],
+    },
+    howItWorks: [
+      "Direitos de transmissão: o que as emissoras e plataformas pagam para exibir os jogos. Costuma ser a maior receita dos clubes da Série A.",
+      "Patrocínio e marketing: marca na camisa, no estádio e acordos de fornecimento de material esportivo.",
+      "Torcida: bilheteria e programas de sócio-torcedor, que dão receita recorrente e previsível.",
+      "Premiações: o que as competições pagam por fase alcançada e por colocação. Libertadores e Copa do Brasil pagam valores altos para quem vai longe.",
+      "Venda de jogadores: transferências para outros clubes, muitas vezes para o exterior. É a receita mais irregular de todas.",
+      "Os clubes publicam balanços anuais. É neles que se vê quanto cada fonte pesa e quanto o clube deve.",
+    ],
+    inTheGame: [
+      {
+        title: "Por que vender a promessa da base",
+        text: "Para muitos clubes, vender jovens formados em casa é o que fecha a conta do ano. Isso explica por que bons jogadores saem cedo.",
+      },
+      {
+        title: "Classificação também é dinheiro",
+        text: "Uma vaga na Libertadores rende premiação, bilheteria e visibilidade para patrocinadores. Por isso a disputa pelo G6 vale tanto quanto a pelo título para muitos clubes.",
+      },
+    ],
+    myth: {
+      myth: "Clube com muita receita não tem problema financeiro.",
+      fact: "O que importa é a receita menos os gastos e as dívidas. Clubes com receita alta já entraram em crise por gastar mais do que arrecadavam.",
+    },
+    quiz: [
+      {
+        question: "Qual fonte de receita é a mais irregular?",
+        options: ["Direitos de TV", "Venda de jogadores", "Sócio-torcedor"],
+        correctIndex: 1,
+        why: "Vendas dependem de propostas e do mercado: um ano pode ter muito, outro quase nada.",
+      },
+      {
+        question: "Onde se vê quanto cada receita pesa para o clube?",
+        options: ["No regulamento do campeonato", "No balanço anual do clube", "Na súmula do jogo"],
+        correctIndex: 1,
+        why: "Os clubes publicam demonstrações financeiras anuais.",
+      },
+      {
+        question: "Por que ir longe na Libertadores ajuda as finanças?",
+        options: ["Por causa das premiações por fase", "Porque reduz impostos", "Porque aumenta o número de jogadores"],
+        correctIndex: 0,
+        why: "A competição paga valores por fase, além de gerar bilheteria e exposição.",
+      },
+    ],
+    sources: [{ label: "CBF: Transparência", url: "https://www.cbf.com.br/a-cbf/transparencia" }],
+    related: ["saf", "transferencias-e-multa"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "transferencias-e-multa",
+    sport: "futebol",
+    topic: "Gestão",
+    level: "Intermediário",
+    readingMinutes: 4,
+    title: "Transferências: janela, multa rescisória e mecanismo de solidariedade",
+    description:
+      "Como um jogador muda de clube, para que serve a multa rescisória e por que o clube que formou o atleta recebe parte da venda.",
+    oneLiner:
+      "Uma transferência é a compra do contrato de um jogador: o clube interessado negocia um valor ou paga a multa prevista no contrato, e só pode inscrever o atleta dentro da janela de transferências.",
+    analogy: {
+      title: "Pense no aluguel com multa",
+      paragraphs: [
+        "O contrato do jogador é como um aluguel com prazo. Para sair antes, alguém precisa pagar a multa combinada, ou o dono do imóvel aceitar um acordo.",
+        "Quando o contrato termina, o jogador fica livre: pode assinar com outro clube sem que ninguém pague transferência.",
+      ],
+    },
+    howItWorks: [
+      "Janela de transferências: períodos do ano em que os clubes podem registrar novos jogadores. Fora dela, o contrato pode ser assinado, mas o atleta não pode ser inscrito para jogar.",
+      "Negociação: o clube comprador oferece um valor ao clube que tem o contrato. Se houver acordo, o jogador também precisa aceitar os termos dele.",
+      "Multa rescisória: valor previsto em contrato que, se pago, libera o jogador. Clubes costumam colocar multas altas para se proteger.",
+      "Fim de contrato: o jogador livre pode assinar com quem quiser. Por isso os clubes tentam renovar antes de o contrato acabar.",
+      "Mecanismo de solidariedade da FIFA: em transferências internacionais, 5% do valor é distribuído entre os clubes que formaram o jogador dos 12 aos 23 anos.",
+    ],
+    inTheGame: [
+      {
+        title: "Percentual dos direitos",
+        text: "É comum o clube vender só parte dos direitos econômicos e ficar com um percentual de uma venda futura. Por isso se lê que o clube \"tem 30% do jogador\".",
+      },
+      {
+        title: "Empréstimo",
+        text: "O jogador pode ser emprestado por um tempo, às vezes com opção de compra no fim. O contrato principal continua com o clube de origem.",
+      },
+    ],
+    myth: {
+      myth: "Se outro clube pagar a multa, o jogador é obrigado a ir.",
+      fact: "A multa libera o contrato, mas o jogador ainda precisa aceitar as condições do novo clube.",
+    },
+    quiz: [
+      {
+        question: "Fora da janela de transferências, o clube pode:",
+        options: ["Inscrever o jogador para jogar", "Assinar contrato, mas não inscrever o jogador", "Nada"],
+        correctIndex: 1,
+        why: "A janela limita a inscrição para jogar, não a assinatura.",
+      },
+      {
+        question: "Quanto do valor de uma transferência internacional vai para os clubes formadores?",
+        options: ["1%", "5%", "20%"],
+        correctIndex: 1,
+        why: "É o mecanismo de solidariedade da FIFA: 5%.",
+      },
+      {
+        question: "Jogador com contrato encerrado:",
+        options: ["Precisa de pagamento de multa", "Fica livre para assinar com outro clube", "Não pode jogar por um ano"],
+        correctIndex: 1,
+        why: "Sem contrato, não há multa a pagar.",
+      },
+    ],
+    sources: [
+      { label: "FIFA: Regulamento sobre Status e Transferência de Jogadores", url: "https://inside.fifa.com/legal/football-regulatory" },
+    ],
+    related: ["receitas-dos-clubes", "saf"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "libertadores",
+    sport: "futebol",
+    topic: "Competições",
+    level: "Essencial",
+    readingMinutes: 5,
+    title: "Libertadores: o caminho das fases preliminares até a final",
+    description:
+      "Quem joga, como funcionam as fases preliminares, a fase de grupos, o mata-mata e a final em jogo único.",
+    oneLiner:
+      "A Libertadores reúne clubes de dez países sul-americanos: depois das fases preliminares, 32 times jogam a fase de grupos, os dois primeiros de cada grupo vão às oitavas e o título é decidido numa final em jogo único.",
+    analogy: {
+      title: "Pense numa Copa do Mundo de clubes do continente",
+      paragraphs: [
+        "Cada país manda seus melhores times, como as seleções nas eliminatórias. Os que vêm de campeonatos mais fortes, como Brasil e Argentina, recebem mais vagas.",
+        "Quem não entra direto na fase de grupos precisa passar pelas fases preliminares, como uma repescagem.",
+      ],
+    },
+    howItWorks: [
+      "Fases preliminares: três rodadas de mata-mata em ida e volta para os clubes que não entraram direto na fase de grupos.",
+      "Fase de grupos: 32 clubes em oito grupos de quatro, em turno e returno. Os dois primeiros avançam às oitavas de final.",
+      "O terceiro colocado de cada grupo não é eliminado de tudo: vai para a fase de playoffs da Sul-Americana.",
+      "Oitavas, quartas e semifinais em ida e volta. Agregado empatado vai para os pênaltis.",
+      "Final: desde 2019, em jogo único, em sede definida com antecedência. O campeão garante vaga na Libertadores seguinte e em competições da FIFA.",
+    ],
+    inTheGame: [
+      {
+        title: "Por que a vaga direta vale tanto",
+        text: "Entrar direto na fase de grupos evita jogos eliminatórios logo no começo da temporada, quando os times ainda estão se ajustando.",
+      },
+      {
+        title: "Final fora de casa para os dois",
+        text: "Com a final em jogo único em sede neutra, nenhum dos finalistas tem a torcida só a seu favor, o que muda a preparação e a logística.",
+      },
+    ],
+    myth: {
+      myth: "Quem fica em terceiro no grupo da Libertadores está eliminado de tudo.",
+      fact: "O terceiro colocado segue na temporada continental: vai para os playoffs da Sul-Americana.",
+    },
+    quiz: [
+      {
+        question: "Quantos clubes jogam a fase de grupos?",
+        options: ["16", "32", "48"],
+        correctIndex: 1,
+        why: "São oito grupos de quatro.",
+      },
+      {
+        question: "Desde 2019, a final é disputada em:",
+        options: ["Ida e volta", "Jogo único", "Melhor de três"],
+        correctIndex: 1,
+        why: "A CONMEBOL adotou a final em jogo único em 2019.",
+      },
+      {
+        question: "O que acontece com o terceiro colocado do grupo?",
+        options: ["É eliminado", "Vai para os playoffs da Sul-Americana", "Joga uma repescagem da Libertadores"],
+        correctIndex: 1,
+        why: "Os terceiros colocados entram na Sul-Americana.",
+      },
+    ],
+    sources: [{ label: "CONMEBOL Libertadores", url: "https://www.conmebol.com/pt-br/conmebol-libertadores/" }],
+    related: ["rebaixamento-e-vagas", "mata-mata-e-penaltis"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "champions-league",
+    sport: "futebol",
+    topic: "Competições",
+    level: "Essencial",
+    readingMinutes: 4,
+    title: "Champions League: como funciona o formato de liga única",
+    description:
+      "Desde 2024/25, 36 clubes numa só tabela, oito jogos contra oito adversários diferentes e playoffs para quem fica entre o 9º e o 24º lugar.",
+    oneLiner:
+      "Desde 2024/25, a Champions tem 36 clubes numa tabela única: cada um faz oito jogos contra oito adversários diferentes, os oito primeiros vão direto às oitavas e do 9º ao 24º disputam um playoff.",
+    analogy: {
+      title: "Pense num ranking em vez de grupos",
+      paragraphs: [
+        "Antes, eram oito grupos de quatro, como pequenas salas de aula. Agora é uma sala só, com 36 alunos e uma única lista de notas.",
+        "Ninguém enfrenta todos os outros: cada clube tem uma agenda própria de oito jogos, sorteada levando em conta a força dos adversários.",
+      ],
+    },
+    howItWorks: [
+      "Fase de liga: 36 clubes, oito jogos para cada um (quatro em casa e quatro fora), contra oito adversários diferentes definidos por sorteio por potes.",
+      "Do 1º ao 8º: classificados direto para as oitavas de final.",
+      "Do 9º ao 24º: disputam um playoff em ida e volta por oito vagas nas oitavas.",
+      "Do 25º ao 36º: eliminados, sem vaga em outra competição europeia na temporada.",
+      "Depois, mata-mata em ida e volta até a final, que é em jogo único.",
+    ],
+    inTheGame: [
+      {
+        title: "Todo gol conta",
+        text: "Com 36 clubes numa tabela só, o saldo de gols pesa muito no desempate. Uma goleada na última rodada pode mudar várias posições.",
+      },
+      {
+        title: "Última rodada simultânea",
+        text: "Os jogos da última rodada acontecem ao mesmo tempo, para nenhum clube saber antes o resultado de que precisa.",
+      },
+    ],
+    myth: {
+      myth: "Na nova Champions, todos os clubes se enfrentam.",
+      fact: "Cada clube faz só oito jogos, contra oito adversários sorteados. A tabela é única, mas as agendas são diferentes.",
+    },
+    quiz: [
+      {
+        question: "Quantos jogos cada clube faz na fase de liga?",
+        options: ["Seis", "Oito", "Dez"],
+        correctIndex: 1,
+        why: "Oito jogos, quatro em casa e quatro fora.",
+      },
+      {
+        question: "Quem fica em 15º lugar:",
+        options: ["Está eliminado", "Vai ao playoff", "Vai direto às oitavas"],
+        correctIndex: 1,
+        why: "Do 9º ao 24º disputam o playoff.",
+      },
+      {
+        question: "Quantos clubes vão direto às oitavas?",
+        options: ["Quatro", "Oito", "Dezesseis"],
+        correctIndex: 1,
+        why: "Os oito primeiros da fase de liga.",
+      },
+    ],
+    sources: [{ label: "UEFA Champions League", url: "https://www.uefa.com/uefachampionsleague/" }],
+    related: ["mata-mata-e-penaltis", "libertadores"],
+    updatedAt: "02/12/2026",
+  },
+  {
+    slug: "nfl-temporada",
+    sport: "futebol-americano",
+    topic: "Regras",
+    level: "Iniciante",
+    readingMinutes: 5,
+    title: "NFL: como se marca ponto e como a temporada chega ao Super Bowl",
+    description:
+      "Downs, jardas, touchdown, field goal e o caminho dos 32 times da temporada regular até o Super Bowl.",
+    oneLiner:
+      "No futebol americano, o ataque tem quatro tentativas (downs) para avançar dez jardas; quem chega à end zone faz touchdown, e a temporada termina com os campeões da AFC e da NFC no Super Bowl.",
+    analogy: {
+      title: "Pense num jogo de tabuleiro com metas curtas",
+      paragraphs: [
+        "O campo é um tabuleiro de 100 jardas. A cada quatro jogadas, o time precisa andar dez casas; se conseguir, ganha mais quatro jogadas. Se não conseguir, a bola passa para o adversário.",
+        "Por isso o jogo para tanto: cada jogada é uma tentativa curta, planejada, com um objetivo de distância.",
+      ],
+    },
+    howItWorks: [
+      "Touchdown: levar a bola até a end zone adversária. Vale 6 pontos, com direito a um ponto extra (chute, 1 ponto) ou uma conversão de dois pontos.",
+      "Field goal: chute entre as traves. Vale 3 pontos.",
+      "Safety: derrubar o portador da bola dentro da própria end zone dele. Vale 2 pontos para a defesa.",
+      "Temporada: 32 times divididos em duas conferências (AFC e NFC). Cada time faz 17 jogos na temporada regular.",
+      "Playoffs: sete times de cada conferência, em jogos eliminatórios únicos. Os campeões da AFC e da NFC decidem o título no Super Bowl.",
+    ],
+    inTheGame: [
+      {
+        title: "Quarto down",
+        text: "Na quarta tentativa, o técnico decide: arriscar avançar, chutar um field goal ou chutar a bola para longe (punt), entregando a posse mais perto do gol adversário.",
+      },
+      {
+        title: "Relógio",
+        text: "O cronômetro para em várias situações, como passe incompleto e saída de campo. Por isso 60 minutos de jogo levam mais de três horas.",
+      },
+    ],
+    myth: {
+      myth: "Touchdown vale 7 pontos.",
+      fact: "Vale 6. O sétimo ponto vem do ponto extra, que pode falhar, e o time pode tentar a conversão de dois pontos no lugar dele.",
+    },
+    quiz: [
+      {
+        question: "Quantas jardas o ataque precisa avançar em quatro downs?",
+        options: ["5", "10", "20"],
+        correctIndex: 1,
+        why: "Dez jardas renovam as quatro tentativas.",
+      },
+      {
+        question: "Quanto vale um field goal?",
+        options: ["2", "3", "6"],
+        correctIndex: 1,
+        why: "Três pontos.",
+      },
+      {
+        question: "Quantos jogos cada time faz na temporada regular?",
+        options: ["16", "17", "82"],
+        correctIndex: 1,
+        why: "São 17 jogos desde 2021.",
+      },
+    ],
+    sources: [{ label: "NFL Football Operations: regras", url: "https://operations.nfl.com/the-rules/" }],
+    related: ["nba-temporada"],
     updatedAt: "02/12/2026",
   },
 ];
