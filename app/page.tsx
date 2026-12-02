@@ -1,29 +1,24 @@
+import { ArrowRight, Calculator, CircleDot, Gauge, LayoutGrid, Lightbulb, ListChecks, Route, Scale } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "@/components/ui/link";
 
-import { DailyBriefs } from "@/components/editorial/daily-briefs";
-import { ArticleCard } from "@/components/news/article-card";
-import { DayGuide, type DayTab } from "@/components/sports/day-guide";
-import { StandingsTable } from "@/components/sports/standings-table";
+import { ExplainerCard } from "@/components/explainer/explainer-card";
+import { NewsletterBox } from "@/components/explainer/newsletter-box";
 import { CrestTile } from "@/components/sports/crest-tile";
-import { HomeRail } from "@/components/sports/home-rail";
+import { FixtureGroups } from "@/components/sports/fixture-groups";
+import { TodayPicker } from "@/components/sports/today-picker";
+import { StandingsTable } from "@/components/sports/standings-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
+import Link from "@/components/ui/link";
 import { NavIcon } from "@/components/ui/nav-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import {
-  getArticles,
-  getDailyBriefs,
-  getFixturesForDay,
-  getLastMeetings,
-  getStandings,
-} from "@/lib/data";
-import { addDays, toLocalYmd } from "@/lib/dates";
-import { getDrivers, getFeaturedPlayers, getNationalTeams } from "@/lib/directory";
+import { getFixtures, getStandings } from "@/lib/data";
+import { addDays, localDayBounds, toLocalYmd } from "@/lib/dates";
+import { getNationalTeams } from "@/lib/directory";
+import { curiosities } from "@/lib/curiosities";
+import { getExplainer } from "@/lib/explainers";
 import { buildMetadata } from "@/lib/seo";
-import { getSport } from "@/lib/sports";
 import { site } from "@/lib/site";
-import type { Fixture } from "@/lib/types";
 
 export const metadata: Metadata = buildMetadata({
   title: `${site.name} — ${site.tagline}`,
@@ -31,7 +26,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
 });
 
-type SearchParams = Promise<{ dia?: string; esporte?: string }>;
+// Estática: os dados vêm do snapshot do build. "Hoje" é escolhido no navegador
+// (TodayPicker), então a página não precisa ser regerada todo dia.
 
 const longDate = new Intl.DateTimeFormat("pt-BR", {
   weekday: "long",
@@ -42,79 +38,67 @@ const longDate = new Intl.DateTimeFormat("pt-BR", {
 
 const FEATURED_NATIONS = ["Brasil", "Argentina", "França", "Inglaterra", "Espanha", "Portugal", "Alemanha", "Uruguai"];
 
+/** Por onde começar: um explicador de cada tipo. */
+const START_HERE = ["pontos-corridos", "impedimento", "saf"];
+
 /** Atalhos para as seções de fichas, com ícone. */
 const DIRECTORY = [
   { href: "/times", label: "Times", text: "Elencos, jogos e campanha" },
-  { href: "/selecoes", label: "Seleções", text: "As 48 da Copa do Mundo" },
+  { href: "/selecoes", label: "Seleções", text: "As seleções da Copa do Mundo" },
   { href: "/jogadores", label: "Jogadores", text: "Quem lidera cada liga" },
   { href: "/pilotos", label: "Pilotos", text: "O grid da Fórmula 1" },
+];
+
+const SIMULATORS = [
+  {
+    href: "/simulador/pontos",
+    icon: Calculator,
+    title: "Quantos pontos faltam?",
+    text: "O aproveitamento e as combinações de vitórias e empates para o seu time chegar à meta.",
+  },
+  {
+    href: "/simulador/desempate",
+    icon: Scale,
+    title: "Quem fica na frente?",
+    text: "Dois times com os mesmos pontos: veja qual critério de desempate decide.",
+  },
+  {
+    href: "/simulador/penaltis",
+    icon: CircleDot,
+    title: "Disputa de pênaltis",
+    text: "Marque gol ou erro e veja quando a disputa já está decidida.",
+  },
+  {
+    href: "/simulador/escalacao",
+    icon: LayoutGrid,
+    title: "Monte a escalação",
+    text: "4-4-2, 4-3-3, 3-5-2: onde cada jogador fica e o que faz.",
+  },
+  {
+    href: "/simulador/f1",
+    icon: Gauge,
+    title: "Calculadora da F1",
+    text: "Escolha as posições nas corridas que faltam e veja quem termina na frente.",
+  },
 ];
 
 function capitalize(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Uma frase sobre o dia: quantos jogos, quantos em andamento, quantos faltam. */
-function daySummary(day: string, fixtures: Fixture[]) {
-  const total = fixtures.length;
-  if (total === 0) return "Nenhum jogo das competições acompanhadas.";
-  const games = `${total} ${total === 1 ? "jogo ou sessão" : "jogos e sessões"}`;
-  if (day === "ontem") return `${games} no dia.`;
-  if (day === "amanha") return `${games} na programação.`;
-  const live = fixtures.filter((fixture) => fixture.status === "live").length;
-  const ahead = fixtures.filter(
-    (fixture) => fixture.status === "scheduled" && new Date(fixture.kickoff).getTime() > Date.now(),
-  ).length;
-  const parts = [
-    live > 0 ? `${live} em andamento` : null,
-    ahead > 0 ? `${ahead} ainda por começar` : null,
-  ].filter(Boolean);
-  return parts.length > 0 ? `${games} hoje, ${parts.join(" e ")}.` : `${games} hoje, todos encerrados.`;
-}
-
-export default async function HomePage({ searchParams }: { searchParams: SearchParams }) {
-  const params = await searchParams;
+export default async function HomePage() {
+  // Os jogos de ontem até seis dias à frente: o navegador mostra o bloco de hoje.
   const today = toLocalYmd();
-  const tabs: DayTab[] = [
-    { key: "ontem", label: "Ontem", ymd: addDays(today, -1) },
-    { key: "hoje", label: "Hoje", ymd: today },
-    { key: "amanha", label: "Amanhã", ymd: addDays(today, 1) },
-  ];
-  const activeTab = tabs.find((tab) => tab.key === params.dia) ?? tabs[1]!;
-  const sport = getSport(params.esporte)?.covered ? params.esporte : undefined;
-
-  const [dayFixtures, briefs, latest, standings, players, drivers, nations] = await Promise.all([
-    getFixturesForDay(activeTab.ymd),
-    getDailyBriefs(today),
-    getArticles({ limit: 8 }),
+  const days = Array.from({ length: 8 }, (_, i) => addDays(today, i - 1));
+  const [rangeFixtures, standings, nations] = await Promise.all([
+    getFixtures({ from: localDayBounds(days[0]!).from, to: localDayBounds(days[days.length - 1]!).to }),
     getStandings(),
-    getFeaturedPlayers(),
-    getDrivers(),
     getNationalTeams(),
   ]);
+  const byDay = new Map<string, typeof rangeFixtures>(days.map((day) => [day, []]));
+  for (const fixture of rangeFixtures) byDay.get(toLocalYmd(fixture.kickoff))?.push(fixture);
   const featured = nations.filter((team) => FEATURED_NATIONS.includes(team.name));
-
-  const fixtures = sport ? dayFixtures.filter((fixture) => fixture.sport === sport) : dayFixtures;
-
-  // Último confronto direto nos jogos do Brasileirão (histórico importado).
-  const brazilian = fixtures.filter(
-    (fixture) => fixture.competition === "brasileirao-serie-a" && fixture.home && fixture.away,
-  );
-  const meetings = await getLastMeetings(
-    brazilian.map((fixture) => ({ home: fixture.home!.name, away: fixture.away!.name })),
-  );
-  const notes = new Map<string, string>();
-  for (const fixture of brazilian) {
-    const match = meetings.get(`${fixture.home!.name}|${fixture.away!.name}`);
-    if (match) {
-      notes.set(
-        fixture.id,
-        `Último confronto (${match.season}): ${match.home} ${match.homeGoals}–${match.awayGoals} ${match.away}`,
-      );
-    }
-  }
-
-  const news = latest.slice(0, 4);
+  const start = START_HERE.map(getExplainer).filter((item) => item !== undefined);
   const tables = [
     standings.find((table) => table.competition === "brasileirao-serie-a"),
     standings.find((table) => table.competition === "formula-1" && table.group === "Pilotos"),
@@ -131,73 +115,152 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
 
   return (
     <>
-      {/* "Hoje" é a única aba com jogo que muda de placar. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
 
-      {/* --------------------------------------- Capa: guia do dia + coluna */}
+      {/* ------------------------------------------------------------ Capa */}
       <section className="border-b border-line-soft">
-        <Container className="grid gap-10 py-8 sm:py-10 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="min-w-0">
-            <div className="mb-6">
-              <h1 className="font-display text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-none text-mist-50">
-                <span className="sr-only">{activeTab.key === "ontem" ? "Jogos de ontem" : activeTab.key === "amanha" ? "Jogos de amanhã" : "Jogos de hoje"}, </span>
-                {capitalize(longDate.format(new Date(`${activeTab.ymd}T12:00:00-03:00`)))}
-              </h1>
-              <p className="mt-2 text-mist-400">{daySummary(activeTab.key, fixtures)}</p>
-            </div>
-
-            <DayGuide
-              fixtures={fixtures}
-              allFixtures={dayFixtures}
-              tabs={tabs}
-              activeDay={activeTab.key}
-              activeSport={sport}
-              notes={notes}
-            />
+        <Container className="py-10 sm:py-16">
+          <p className="kicker">Extensão da King&apos;s Newsletter</p>
+          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.5rem,7vw,4.75rem)] font-extrabold leading-[0.95] text-mist-50">
+            O esporte explicado do jeito que você entende.
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist-300">
+            A newsletter conta o que aconteceu. Aqui você entende o que aquilo significa: as regras, os formatos dos
+            campeonatos e as contas da tabela, com teste rápido no fim de cada explicador.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/explica"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-flood-500 px-5 font-semibold text-white transition-colors hover:bg-flood-600"
+            >
+              Ver os explicadores
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/explorar"
+              className="inline-flex min-h-12 items-center gap-2 rounded-[6px] border border-line px-5 font-semibold text-mist-100 transition-colors hover:border-flood-500/60 hover:text-flood-300"
+            >
+              Simuladores e glossário
+            </Link>
           </div>
-
-          <HomeRail players={players} drivers={drivers.drivers.slice(0, 5)} />
         </Container>
       </section>
 
-      {/* ------------------------------------------------- Notícias */}
+      {/* -------------------------------------------------- Comece por aqui */}
       <section className="border-b border-line-soft">
         <Container className="py-10 sm:py-14">
-          <SectionHeading title="Últimas notícias" href="/noticias" linkLabel="Todas as notícias" />
-          {news.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {news.map((article, index) => (
-                <ArticleCard key={article.slug} article={article} featured={index === 0} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState
-              compact
-              title="Nenhuma notícia publicada ainda"
-              description="Cada texto passa por checagem de fonte, autoria e revisão antes de entrar no ar. Enquanto isso, acompanhe os resultados."
-              action={{ label: "Ver os resultados", href: "/resultados" }}
-            />
-          )}
+          <SectionHeading
+            title="Comece por aqui"
+            description="Cada explicador tem a mesma estrutura: em uma frase, analogia, como funciona, mito ou fato e teste."
+            href="/explica"
+            linkLabel="Todos os explicadores"
+          />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {start.map((item) => (
+              <li key={item.slug}>
+                <ExplainerCard explainer={item} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* -------------------------------------------- A rodada em 1 minuto */}
-      {briefs.length > 0 ? (
-        <section className="border-b border-line-soft bg-ink-900/60">
-          <Container className="py-10 sm:py-14">
-            <SectionHeading
-              title="A rodada em 1 minuto"
-              description="O que importou, em três frases por esporte."
-              href="/resultados"
-              linkLabel="Todos os resultados"
-            />
-            <DailyBriefs briefs={briefs} today={today} />
-          </Container>
-        </section>
-      ) : null}
+      {/* ------------------------------------------------ Estude e jogue */}
+      <section className="border-b border-line-soft">
+        <Container className="grid gap-6 py-10 sm:py-14 lg:grid-cols-[1fr_minmax(0,24rem)]">
+          <div>
+            <SectionHeading title="Estude e teste" description="Trilhas, quizzes e curiosidades para ir além do resultado." />
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {[
+                { href: "/estudos", icon: Route, title: "Estudos", text: "Quatro trilhas, do básico ao avançado." },
+                { href: "/quiz", icon: ListChecks, title: "Quiz", text: "Semanal, por tema e por explicador." },
+                { href: "/curiosidades", icon: Lightbulb, title: "Curiosidades", text: "Histórias curtas, com fonte." },
+              ].map(({ href, icon: Icon, title, text }) => (
+                <li key={href}>
+                  <Link href={href} className="surface card-lift group flex h-full flex-col p-5">
+                    <Icon className="size-6 text-flood-400" aria-hidden="true" />
+                    <span className="mt-3 font-display text-xl font-bold text-mist-50 group-hover:text-flood-300">{title}</span>
+                    <span className="mt-1 text-sm text-mist-400">{text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {curiosities[0] ? (
+            <aside className="rounded-card border border-gold-500/30 bg-gold-500/[0.06] p-6">
+              <p className="kicker kicker-gold">Você sabia?</p>
+              <p className="mt-2 font-display text-2xl font-bold leading-tight text-mist-50">{curiosities[5]?.title ?? curiosities[0].title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist-300">{curiosities[5]?.text ?? curiosities[0].text}</p>
+              <Link href="/curiosidades" className="mt-4 inline-block text-sm font-semibold text-gold-300 underline underline-offset-4">
+                Mais curiosidades
+              </Link>
+            </aside>
+          ) : null}
+        </Container>
+      </section>
+
+      {/* ---------------------------------------------------- Hoje no esporte */}
+      <section className="border-b border-line-soft">
+        <Container className="py-10 sm:py-14">
+          <SectionHeading
+            title="Hoje no esporte"
+            description="Os jogos do dia nas competições acompanhadas. O placar final fica em Jogos."
+            href="/calendario"
+            linkLabel="Calendário completo"
+          />
+          <div id="hoje-no-esporte">
+            <TodayPicker containerId="hoje-no-esporte" />
+            {days.map((day) => {
+              const list = byDay.get(day) ?? [];
+              return (
+                <div key={day} data-dia={day} hidden={day !== today}>
+                  <p className="mb-4 text-mist-400">{capitalize(longDate.format(new Date(`${day}T12:00:00-03:00`)))}</p>
+                  {list.length > 0 ? (
+                    <FixtureGroups fixtures={list} />
+                  ) : (
+                    <EmptyState
+                      compact
+                      title="Nenhum jogo das competições acompanhadas neste dia"
+                      description="Veja o calendário do mês ou aproveite para ler um explicador."
+                      action={{ label: "Abrir o calendário", href: "/calendario" }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+            <div data-sem-dia hidden>
+              <EmptyState
+                compact
+                title="A programação de hoje ainda não chegou"
+                description="Os jogos são atualizados quando há novidade. Enquanto isso, veja o calendário."
+                action={{ label: "Abrir o calendário", href: "/calendario" }}
+              />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* -------------------------------------------------------- Simule */}
+      <section className="border-b border-line-soft bg-ink-900/60">
+        <Container className="py-10 sm:py-14">
+          <SectionHeading title="Faça as contas" description="Simuladores que rodam no seu navegador." />
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {SIMULATORS.map(({ href, icon: Icon, title, text }) => (
+              <li key={href}>
+                <Link href={href} className="surface card-lift group flex h-full gap-4 p-5 sm:p-6">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-[8px] bg-flood-500 text-white">
+                    <Icon className="size-6" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-xl font-bold leading-tight text-mist-50 group-hover:text-flood-300">{title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-mist-400">{text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* -------------------------------------------------------- Tabelas */}
       <section className="border-b border-line-soft">
@@ -240,7 +303,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
       ) : null}
 
       {/* ------------------------------------------------- Atalhos */}
-      <section>
+      <section className="border-b border-line-soft">
         <Container className="py-10 sm:py-14">
           <h2 className="sr-only">Fichas</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -263,6 +326,9 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
           </ul>
         </Container>
       </section>
+      <Container className="py-10 sm:py-14">
+        <NewsletterBox />
+      </Container>
     </>
   );
 }

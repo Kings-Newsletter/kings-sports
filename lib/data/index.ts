@@ -16,6 +16,7 @@ import { getDb, isDbConfigured } from "@/lib/db/mongo";
 import { normalizeTeam, sameTeam } from "@/lib/normalize";
 import type {
   Article,
+  Club,
   Competition,
   DailyBrief,
   Fixture,
@@ -48,22 +49,24 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
  * vale dentro de uma renderização; sem isto, cada visita relia o banco.
  * O resultado precisa ser serializável em JSON (nada de Map ou Date).
  */
-// Próximos jogos. Não pode ficar abaixo do
-// `revalidate = 60` do layout: o menor tempo de cache vira o tempo de ISR de
-// todas as páginas estáticas, que passariam a se regenerar com mais frequência.
-const LIVE_TTL = 60;
-const REFERENCE_TTL = 300; // escudos, classificações e estatísticas
-const HISTORY_TTL = 6 * 60 * 60; // histórico importado raramente muda
-const CALENDAR_TTL = 300; // calendário do mês atual e dos próximos
-const CALENDAR_PAST_TTL = 6 * 60 * 60; // meses que já terminaram
+// Jogos do dia. Não pode ficar abaixo do `revalidate` do layout (1 h): o
+// menor tempo de cache vira o tempo de ISR de todas as páginas estáticas.
+// O portal não tem placar ao vivo, então uma hora basta.
+const LIVE_TTL = 60 * 60;
+const REFERENCE_TTL = 6 * 60 * 60; // escudos, classificações e estatísticas
+const HISTORY_TTL = 24 * 60 * 60; // histórico importado raramente muda
+const CALENDAR_TTL = 60 * 60; // calendário do mês atual e dos próximos
+const CALENDAR_PAST_TTL = 24 * 60 * 60; // meses que já terminaram
 
-async function readCollection<T>(file: string): Promise<T[]> {
+const SNAPSHOT_DIR = path.join(CONTENT_DIR, "dados");
+
+async function readArray<T>(file: string): Promise<T[] | null> {
   try {
-    const raw = await fs.readFile(path.join(CONTENT_DIR, file), "utf8");
+    const raw = await fs.readFile(file, "utf8");
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
       console.warn(`[data] ${file} deveria conter um array. Ignorando.`);
-      return [];
+      return null;
     }
     return parsed as T[];
   } catch (error) {
@@ -71,8 +74,19 @@ async function readCollection<T>(file: string): Promise<T[]> {
     if (code !== "ENOENT") {
       console.warn(`[data] Falha ao ler ${file}:`, error);
     }
-    return [];
+    return null;
   }
+}
+
+/**
+ * Lê um acervo: primeiro o snapshot do banco (content/dados, gravado no build
+ * por scripts/snapshot.mjs); se ele não existir ou estiver vazio, o arquivo
+ * editorial de content/.
+ */
+async function readCollection<T>(file: string): Promise<T[]> {
+  const snapshot = await readArray<T>(path.join(SNAPSHOT_DIR, file));
+  if (snapshot && snapshot.length > 0) return snapshot;
+  return (await readArray<T>(path.join(CONTENT_DIR, file))) ?? [];
 }
 
 const loadExtraCompetitions = cache(() => readCollection<Competition>("competicoes.json"));
@@ -80,6 +94,7 @@ const loadJsonFixtures = cache(() => readCollection<Fixture>("partidas.json"));
 const loadJsonStandings = cache(() => readCollection<Standings>("classificacoes.json"));
 const loadStatBoards = cache(() => readCollection<StatBoard>("estatisticas.json"));
 const loadTransfers = cache(() => readCollection<Transfer>("transferencias.json"));
+const loadClubs = cache(() => readCollection<Club>("clubes.json"));
 const loadBriefs = cache(() => readCollection<DailyBrief>("rodadas.json"));
 
 function byNewest<T extends { publishedAt?: string; kickoff?: string; date?: string }>(
@@ -343,7 +358,8 @@ const loadCrestEntries = unstable_cache(
 );
 
 const loadCrests = cache(
-  async () => new Map(await fromDb("crests", loadCrestEntries, async () => [])),
+  async () =>
+    new Map(await fromDb("crests", loadCrestEntries, () => readCollection<[string, string]>("escudos.json"))),
 );
 
 function crestKey(sport: string, name: string) {
@@ -604,3 +620,10 @@ const loadLastMeetings = unstable_cache(
   ["data:last-meetings"],
   { revalidate: HISTORY_TTL },
 );
+
+/* -------------------------------- Clubes --------------------------------- */
+
+/** Clubes de todos os estados (mapa), do snapshot do banco. */
+export async function getClubs(): Promise<Club[]> {
+  return loadClubs();
+}

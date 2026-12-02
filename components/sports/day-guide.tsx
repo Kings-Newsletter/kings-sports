@@ -2,12 +2,11 @@ import Link from "@/components/ui/link";
 
 import { CompetitionLogo } from "@/components/sports/competition-logo";
 import { StatusPill } from "@/components/sports/fixture-row";
-import { StartsIn } from "@/components/sports/starts-in";
 import { TeamCrest } from "@/components/sports/team-crest";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SportIcon } from "@/components/ui/sport-icon";
 import { getCatalogEntry } from "@/lib/catalog";
-import { formatTime, startsInText } from "@/lib/format";
+import { formatTime } from "@/lib/format";
 import { fixturePath, matchPath } from "@/lib/match-path";
 import { sports } from "@/lib/sports";
 import type { Fixture } from "@/lib/types";
@@ -201,13 +200,13 @@ function HourGroup({
 }
 
 /** O próximo jogo do dia, em destaque: a hora em tamanho de placar de estádio. */
-function NextUp({ fixture, now }: { fixture: Fixture; now: number }) {
+function NextUp({ fixture }: { fixture: Fixture }) {
   const entry = getCatalogEntry(fixture.competition);
   const href = hrefOf(fixture);
   const content = (
     <>
       <p className="text-[0.95rem] text-flood-300">
-        Próximo jogo, <StartsIn kickoff={fixture.kickoff} initial={startsInText(fixture.kickoff, now)} />
+        Próximo jogo do dia
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4 sm:gap-x-10">
         <time
@@ -384,7 +383,7 @@ export function DayGuide({
 
           {isToday ? <NowLine live={live} /> : null}
 
-          {next ? <NextUp fixture={next} now={now} /> : null}
+          {next ? <NextUp fixture={next} /> : null}
 
           {byHour(later).map((group) => (
             <HourGroup key={`l-${group.hour}`} {...group} notes={notes} />

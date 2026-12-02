@@ -10,6 +10,8 @@ import { getSport } from "@/lib/sports";
 import { SportIcon } from "@/components/ui/sport-icon";
 import { CompetitionLogo } from "@/components/sports/competition-logo";
 
+// Estática: os dados vêm do snapshot do build e só mudam com um novo build.
+
 export const metadata: Metadata = buildMetadata({
   title: "Competições",
   description: "Ligas, copas e torneios acompanhados pelo King's Sports, por modalidade.",

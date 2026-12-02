@@ -12,11 +12,18 @@ const basePath =
     ? "/sports"
     : process.env.NEXT_PUBLIC_BASE_PATH;
 
+const newsletterUrl = process.env.NEXT_PUBLIC_NEWSLETTER_URL ?? "https://kingsnewsletter.com";
+
 const nextConfig: NextConfig = {
   basePath,
   // Pasta de build alternativa (ex.: rodar `next build` com o `next dev` aberto).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
+  // Os dados ficam em arquivos (content/ e o snapshot em content/dados): as
+  // funções das páginas dinâmicas precisam levá-los junto.
+  outputFileTracingIncludes: {
+    "/**": ["./content/**/*.json"],
+  },
   poweredByHeader: false,
   images: {
     remotePatterns: [
@@ -25,8 +32,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // A série "Dinheiro em jogo" saiu do site; links antigos levam às notícias.
-      { source: "/dinheiro-em-jogo", destination: "/noticias", permanent: true },
+      // Notícias, análises e transferências saíram do portal: o noticiário
+      // fica na King's Newsletter. Links antigos levam para lá.
+      ...["/noticias", "/noticias/:slug*", "/analises", "/transferencias", "/dinheiro-em-jogo"].map((source) => ({
+        source,
+        destination: newsletterUrl,
+        permanent: false,
+      })),
       // Com basePath, a raiz do domínio próprio da Vercel (kings-sports.vercel.app)
       // daria 404. Leva quem chega lá para o portal.
       ...(basePath
@@ -51,12 +63,12 @@ const nextConfig: NextConfig = {
     const cdn = (seconds: number) => [
       { key: "Vercel-CDN-Cache-Control", value: `s-maxage=${seconds}, stale-while-revalidate=${seconds * 6}` },
     ];
-    // Home, resultados, calendário e partidas: mudam ao longo do dia.
-    const dayToDay = cdn(60);
-    // Tabelas, notícias e competições: mudam algumas vezes por dia.
-    const hourly = cdn(300);
-    // Fichas e páginas institucionais: quase não mudam.
-    const stable = cdn(1800);
+    // Os dados só mudam com um novo build (snapshot), e cada publicação limpa
+    // o cache da CDN. Por isso o cache pode ser longo: um dia.
+    const dayToDay = cdn(24 * 60 * 60);
+    const hourly = cdn(24 * 60 * 60);
+    // Fichas, explicadores e páginas institucionais: quase não mudam.
+    const stable = cdn(24 * 60 * 60);
     const section = (paths: string[], headers: { key: string; value: string }[]) =>
       paths.map((path) => [
         { source: `/${path}`, headers },
@@ -65,8 +77,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", headers: dayToDay },
       { source: "/:path((?!_next/|api/).+)", headers: dayToDay },
-      ...section(["classificacoes", "competicoes", "noticias", "estatisticas", "transferencias", "analises"], hourly),
-      ...section(["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre"], stable),
+      ...section(["classificacoes", "competicoes", "estatisticas"], hourly),
+      ...section(
+        ["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre", "explica", "glossario", "simulador", "explorar", "meu-progresso", "quiz-semanal", "historia", "mapa", "quiz", "estudos", "curiosidades"],
+        stable,
+      ),
       {
         source: "/:path*",
         headers: [

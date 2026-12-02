@@ -204,3 +204,21 @@ export type Transfer = {
   competition?: string;
   source?: string;
 };
+
+/** Clube do mapa do futebol brasileiro (coleção `sports`, type "club"). */
+export type Club = {
+  /** QID do Wikidata */
+  id: string;
+  uf: string;
+  name: string;
+  fullName?: string;
+  city?: string;
+  founded?: number;
+  stadium?: string;
+  history?: string;
+  highlights?: string[];
+  /** `local`: cópia baixada no build (public/escudos); `url`: original no Commons. */
+  logo?: { url: string; local?: string; license?: string };
+  wikidata?: string;
+  site?: string;
+};

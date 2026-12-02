@@ -15,6 +15,15 @@ import { fixtureIdFromParam } from "@/lib/match-path";
 import { buildMetadata } from "@/lib/seo";
 import type { Fixture } from "@/lib/types";
 
+// Gerada na primeira visita e guardada (ISR), em vez de renderizar a cada acesso.
+// Nenhuma ficha é gerada no build: são milhares de endereços possíveis.
+export const revalidate = 21600; // 6 h
+
+export async function generateStaticParams() {
+  return [];
+}
+
+
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

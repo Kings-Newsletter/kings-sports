@@ -52,3 +52,6 @@ skills-lock.json
 **/SKILL.md
 CLAUDE.md
 AGENTS.md
+
+# Escudos baixados no build (scripts/snapshot.mjs)
+/public/escudos/

@@ -13,6 +13,15 @@ import { formatShortDate, formatTime, formatWeekday } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { positionLabel, splitLabel, statLabel } from "@/lib/stat-labels";
 
+// Gerada na primeira visita e guardada (ISR), em vez de renderizar a cada acesso.
+// Nenhuma ficha é gerada no build: são milhares de endereços possíveis.
+export const revalidate = 86400; // 24 h
+
+export async function generateStaticParams() {
+  return [];
+}
+
+
 type Params = Promise<{ liga: string; id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

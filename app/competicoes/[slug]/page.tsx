@@ -9,7 +9,7 @@ import { StatBoardCard } from "@/components/sports/stat-board-card";
 import { TeamCrest } from "@/components/sports/team-crest";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
-import { getArticles, getCompetitionBySlug, getFixtures, getStandings, getStatBoards } from "@/lib/data";
+import { getCompetitionBySlug, getFixtures, getStandings, getStatBoards } from "@/lib/data";
 import { nationalityLabel } from "@/lib/f1-profiles";
 import { formatShortDate, formatTime } from "@/lib/format";
 import { fixturePath } from "@/lib/match-path";
@@ -200,11 +200,10 @@ export default async function CompetitionPage({ params, searchParams }: { params
   const fixturesTab = isRacing ? "etapas" : "jogos";
 
   const sport = getSport(competition.sport);
-  const [fixtures, tables, boards, articles] = await Promise.all([
+  const [fixtures, tables, boards] = await Promise.all([
     getFixtures({ competition: slug, from: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000), limit: 120 }),
     getStandings(slug),
     getStatBoards({ competition: slug }),
-    getArticles({ competition: slug, limit: 4 }),
   ]);
 
   const upcoming = fixtures.filter((f) => f.status !== "finished");
@@ -366,21 +365,6 @@ export default async function CompetitionPage({ params, searchParams }: { params
                 </div>
               ) : null}
             </div>
-
-            {articles.length > 0 ? (
-              <section>
-                <SectionTitle>Cobertura</SectionTitle>
-                <ul className="space-y-2">
-                  {articles.map((article) => (
-                    <li key={article.slug}>
-                      <Link href={`/noticias/${article.slug}`} className="text-sm text-mist-300 underline decoration-line underline-offset-4 hover:text-flood-300">
-                        {article.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
 
             {fixtures.length === 0 && tables.length === 0 && boards.length === 0 ? (
               <EmptyState

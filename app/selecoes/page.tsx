@@ -7,6 +7,9 @@ import { PageHeader } from "@/components/ui/page-header";
 import { getNationalTeams } from "@/lib/directory";
 import { buildMetadata } from "@/lib/seo";
 
+// Regenerada em segundo plano no máximo uma vez neste intervalo.
+export const revalidate = 86400; // 24 h
+
 export const metadata: Metadata = buildMetadata({
   title: "Seleções",
   description: "As 48 seleções da Copa do Mundo, com bandeira, elenco com fotos e jogos.",

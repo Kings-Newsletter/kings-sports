@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
-import { getArticles, getCompetitions, getStandings } from "@/lib/data";
+import { getCompetitions, getStandings } from "@/lib/data";
+import { explainers } from "@/lib/explainers";
+import { quizThemes } from "@/lib/quiz-bank";
 import { allNav, site } from "@/lib/site";
 import { constructorHref, driverHref } from "@/lib/slugs";
 
@@ -11,21 +13,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = allNav.map((item) => ({
     url: `${base}${item.href === "/" ? "" : item.href}`,
     lastModified: now,
-    changeFrequency: (item.href === "/" ? "hourly" : "daily") as "hourly" | "daily",
+    changeFrequency: "daily" as const,
     priority: item.href === "/" ? 1 : 0.8,
   }));
 
-  const [articles, competitions, racingTables] = await Promise.all([
-    getArticles(),
+  const simulatorRoutes = [
+    ...["desempate", "penaltis", "escalacao", "f1"].map((slug) => `/simulador/${slug}`),
+    ...quizThemes.map((theme) => `/quiz/${theme.slug}`),
+    "/quiz-semanal",
+  ].map((route) => ({
+    url: `${base}${route}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const [competitions, racingTables] = await Promise.all([
     getCompetitions(),
     getStandings("formula-1"),
   ]);
 
-  const articleRoutes = articles.map((article) => ({
-    url: `${base}/noticias/${article.slug}`,
-    lastModified: new Date(article.updatedAt ?? article.publishedAt),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
+  const explainerRoutes = explainers.map((item) => ({
+    url: `${base}/explica/${item.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
   }));
 
   const competitionRoutes = competitions.map((competition) => ({
@@ -44,5 +56,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...staticRoutes, ...articleRoutes, ...competitionRoutes, ...profileRoutes];
+  return [...staticRoutes, ...explainerRoutes, ...simulatorRoutes, ...competitionRoutes, ...profileRoutes];
 }

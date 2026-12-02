@@ -222,7 +222,7 @@ export async function getMatchDetail(fixture: Fixture): Promise<MatchDetail | nu
   let body: Summary;
   try {
     const response = await fetch(`${SITE}/${path}/summary?event=${espnId}`, {
-      next: { revalidate: 600 },
+      next: { revalidate: 6 * 60 * 60 },
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) return null;

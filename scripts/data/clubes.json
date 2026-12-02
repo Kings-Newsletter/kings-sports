@@ -1,0 +1,1453 @@
+[
+ {
+  "_id": "club:Q2587703",
+  "type": "club",
+  "uf": "ac",
+  "name": "Rio Branco",
+  "fullName": "Rio Branco Football Club",
+  "city": "Rio Branco",
+  "founded": 1919,
+  "stadium": "Arena da Floresta",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Escudorbfc.png",
+   "license": "CC BY-SA 3.0"
+  },
+  "wikidata": "Q2587703",
+  "site": "http://www.riobrancofc.com.br/"
+ },
+ {
+  "_id": "club:Q2622531",
+  "type": "club",
+  "uf": "ac",
+  "name": "Juventus-AC",
+  "fullName": "Atlético Clube Juventus",
+  "city": "Rio Branco",
+  "founded": 1966,
+  "stadium": "Estádio José de Melo",
+  "wikidata": "Q2622531"
+ },
+ {
+  "_id": "club:Q2868248",
+  "type": "club",
+  "uf": "ac",
+  "name": "Vasco-AC",
+  "fullName": "Associação Desportiva Vasco da Gama",
+  "city": "Rio Branco",
+  "founded": 1952,
+  "stadium": "Estádio José de Melo",
+  "wikidata": "Q2868248"
+ },
+ {
+  "_id": "club:Q10288157",
+  "type": "club",
+  "uf": "ac",
+  "name": "Galvez",
+  "fullName": "Galvez Esporte Clube",
+  "city": "Rio Branco",
+  "founded": 2011,
+  "stadium": "Estádio Antônio Aquino Lopes",
+  "wikidata": "Q10288157"
+ },
+ {
+  "_id": "club:Q1024264",
+  "type": "club",
+  "uf": "al",
+  "name": "CRB",
+  "fullName": "Clube de Regatas Brasil",
+  "city": "Maceió",
+  "founded": 1912,
+  "stadium": "Estádio Rei Pelé",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Clube_de_Regatas_Brasil_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1024264",
+  "site": "https://www.crboficial.com.br"
+ },
+ {
+  "_id": "club:Q928885",
+  "type": "club",
+  "uf": "al",
+  "name": "CSA",
+  "fullName": "Centro Sportivo Alagoano",
+  "city": "Maceió",
+  "founded": 1913,
+  "stadium": "Estádio Gustavo Paiva",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Centro_Sportivo_Alagoano_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q928885",
+  "site": "http://www.centrosportivoalagoano.com/"
+ },
+ {
+  "_id": "club:Q2306468",
+  "type": "club",
+  "uf": "al",
+  "name": "ASA",
+  "fullName": "Agremiação Sportiva Arapiraquense",
+  "city": "Arapiraca",
+  "founded": 1952,
+  "stadium": "Estádio Municipal Coaracy da Mata Fonseca",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/ASA_1952.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2306468",
+  "site": "http://www.asa-arapiraca.com.br/"
+ },
+ {
+  "_id": "club:Q3573023",
+  "type": "club",
+  "uf": "ap",
+  "name": "Ypiranga-AP",
+  "fullName": "Ypiranga Clube",
+  "city": "Macapá",
+  "founded": 1963,
+  "stadium": "Estádio Milton Corrêa",
+  "wikidata": "Q3573023",
+  "site": "http://www.ypirangaclube.com.br"
+ },
+ {
+  "_id": "club:Q2588630",
+  "type": "club",
+  "uf": "ap",
+  "name": "Trem",
+  "fullName": "Trem Desportivo Clube",
+  "city": "Macapá",
+  "founded": 1947,
+  "stadium": "Estádio Milton Corrêa",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Trem_Desportivo_Clube_%282022%29.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2588630",
+  "site": "https://tremdesportivoclub.com"
+ },
+ {
+  "_id": "club:Q3472988",
+  "type": "club",
+  "uf": "ap",
+  "name": "Santos-AP",
+  "fullName": "Santos Futebol Clube (Macapá)",
+  "city": "Macapá",
+  "founded": 1973,
+  "stadium": "Estádio Milton Corrêa",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Santos_Futebol_Clube_%28Macap%C3%A1%29_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q3472988",
+  "site": "http://santosmacapa.com.br/site/home/"
+ },
+ {
+  "_id": "club:Q513549",
+  "type": "club",
+  "uf": "am",
+  "name": "Nacional",
+  "fullName": "Nacional Futebol Clube",
+  "city": "Manaus",
+  "founded": 1913,
+  "stadium": "Estádio Vivaldo Lima",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Nacional.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q513549",
+  "site": "http://www.nacionalfc.com.br/"
+ },
+ {
+  "_id": "club:Q20059057",
+  "type": "club",
+  "uf": "am",
+  "name": "Manaus",
+  "fullName": "Manaus Futebol Clube",
+  "city": "Manaus",
+  "founded": 2013,
+  "stadium": "Estádio Ismael Benigno",
+  "wikidata": "Q20059057",
+  "site": "https://eusoumanausfc.com.br"
+ },
+ {
+  "_id": "club:Q86729529",
+  "type": "club",
+  "uf": "am",
+  "name": "Amazonas",
+  "fullName": "Amazonas Futebol Clube",
+  "city": "Manaus",
+  "stadium": "Estádio Municipal Carlos Zamith",
+  "wikidata": "Q86729529",
+  "site": "http://www.amazonasfc.com.br"
+ },
+ {
+  "_id": "club:Q198032",
+  "type": "club",
+  "uf": "ba",
+  "name": "Bahia",
+  "fullName": "Esporte Clube Bahia",
+  "city": "Salvador",
+  "founded": 1931,
+  "stadium": "Arena Fonte Nova",
+  "history": "Fundado em 1931. Faz com o Vitória o Ba-Vi, o grande clássico da Bahia. Conhecido como Bahêa, Tricolor de Aço e Esquadrão de Aço.",
+  "highlights": [
+   "Campeão brasileiro em 1959 e 1988"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Esporte_Clube_Bahia_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q198032",
+  "site": "http://www.esporteclubebahia.com.br"
+ },
+ {
+  "_id": "club:Q274465",
+  "type": "club",
+  "uf": "ba",
+  "name": "Vitória",
+  "fullName": "Esporte Clube Vitória",
+  "city": "Salvador",
+  "founded": 1899,
+  "stadium": "Estádio Manoel Barradas",
+  "history": "Fundado em 1899, está entre os clubes mais antigos do Brasil. Faz com o Bahia o Ba-Vi. Conhecido como Rubro-Negro Baiano, Leão da Barra e Nêgo.",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q274465",
+  "site": "http://www.ecvitoria.com.br"
+ },
+ {
+  "_id": "club:Q5399102",
+  "type": "club",
+  "uf": "ba",
+  "name": "Jacuipense",
+  "fullName": "Esporte Clube Jacuipense",
+  "city": "Riachão do Jacuípe",
+  "founded": 1965,
+  "stadium": "Estádio Eliel Martins",
+  "wikidata": "Q5399102",
+  "site": "https://esporteclubejacuipense.com"
+ },
+ {
+  "_id": "club:Q1052219",
+  "type": "club",
+  "uf": "ce",
+  "name": "Ceará",
+  "fullName": "Ceará Sporting Club",
+  "city": "Fortaleza",
+  "founded": 1914,
+  "stadium": "Estádio Presidente Vargas",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ceara_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1052219",
+  "site": "http://www.cearasc.com/",
+  "history": "Faz com o Fortaleza o Clássico-Rei, o maior jogo do Ceará."
+ },
+ {
+  "_id": "club:Q188841",
+  "type": "club",
+  "uf": "ce",
+  "name": "Fortaleza",
+  "fullName": "Fortaleza Esporte Clube",
+  "city": "Fortaleza",
+  "founded": 1918,
+  "stadium": "Castelão",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Fortaleza_Esporte_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q188841",
+  "site": "https://fortaleza1918.com.br/",
+  "history": "Faz com o Ceará o Clássico-Rei, o maior jogo do Ceará."
+ },
+ {
+  "_id": "club:Q2667793",
+  "type": "club",
+  "uf": "ce",
+  "name": "Ferroviário",
+  "fullName": "Ferroviário Atlético Clube",
+  "city": "Fortaleza",
+  "founded": 1933,
+  "stadium": "Estádio Elzir Cabral",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Ferroviario.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2667793",
+  "site": "http://www.ferrao.com.br"
+ },
+ {
+  "_id": "club:Q375697",
+  "type": "club",
+  "uf": "df",
+  "name": "Gama",
+  "fullName": "Sociedade Esportiva do Gama",
+  "city": "Gama",
+  "founded": 1975,
+  "stadium": "Estádio Walmir Campelo Bezerra",
+  "wikidata": "Q375697",
+  "site": "http://www.segama.com.br/"
+ },
+ {
+  "_id": "club:Q522566",
+  "type": "club",
+  "uf": "df",
+  "name": "Brasiliense",
+  "fullName": "Brasiliense Futebol Clube",
+  "city": "Taguatinga",
+  "founded": 2000,
+  "stadium": "Estádio Elmo Serejo Farias",
+  "wikidata": "Q522566",
+  "site": "https://www.brasiliensefc.com.br/"
+ },
+ {
+  "_id": "club:Q612015",
+  "type": "club",
+  "uf": "df",
+  "name": "Ceilândia",
+  "fullName": "Ceilândia Esporte Clube",
+  "city": "Ceilândia",
+  "founded": 1979,
+  "stadium": "Estádio Maria de Lourdes Abadia",
+  "wikidata": "Q612015",
+  "site": "https://ceilandiaec1979.com"
+ },
+ {
+  "_id": "club:Q2508289",
+  "type": "club",
+  "uf": "es",
+  "name": "Rio Branco-ES",
+  "fullName": "Rio Branco Atlético Clube",
+  "city": "Vitória",
+  "founded": 1913,
+  "stadium": "Estádio Kléber Andrade",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Logo_Rio_Branco.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2508289",
+  "site": "http://www.rbac.com.br/"
+ },
+ {
+  "_id": "club:Q2735045",
+  "type": "club",
+  "uf": "es",
+  "name": "Desportiva Ferroviária",
+  "fullName": "Associação Desportiva Ferroviária Vale do Rio Doce",
+  "city": "Cariacica",
+  "founded": 1963,
+  "stadium": "Estádio Engenheiro Alencar Araripe",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Desportiva_Ferrovi%C3%A1ria.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2735045",
+  "site": "http://www.desportivaoficial.com/"
+ },
+ {
+  "_id": "club:Q1581559",
+  "type": "club",
+  "uf": "es",
+  "name": "Vitória-ES",
+  "fullName": "Vitória Futebol Clube",
+  "city": "Vitória",
+  "founded": 1912,
+  "stadium": "Estádio Salvador Venâncio da Costa",
+  "wikidata": "Q1581559"
+ },
+ {
+  "_id": "club:Q816779",
+  "type": "club",
+  "uf": "go",
+  "name": "Goiás",
+  "fullName": "Goiás Esporte Clube",
+  "city": "Goiânia",
+  "founded": 1943,
+  "stadium": "Estádio Serra Dourada",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Goi%C3%A1sLogo21.png",
+   "license": "CC BY-SA 4.0"
+  },
+  "wikidata": "Q816779",
+  "site": "http://www.goiasec.com.br",
+  "history": "Faz com o Vila Nova o principal clássico de Goiânia."
+ },
+ {
+  "_id": "club:Q1513287",
+  "type": "club",
+  "uf": "go",
+  "name": "Vila Nova",
+  "fullName": "Vila Nova Futebol Clube",
+  "city": "Goiânia",
+  "founded": 1943,
+  "stadium": "Estádio Serra Dourada",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Vila_Nova_Logo_Oficial.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1513287",
+  "site": "https://www.vilanovafc.com.br/",
+  "history": "Faz com o Goiás o principal clássico de Goiânia."
+ },
+ {
+  "_id": "club:Q198034",
+  "type": "club",
+  "uf": "go",
+  "name": "Atlético Goianiense",
+  "fullName": "Atlético Clube Goianiense",
+  "city": "Goiânia",
+  "founded": 1937,
+  "stadium": "Estádio Serra Dourada",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Atl%C3%A9tico_Goianiense.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q198034",
+  "site": "http://www.atleticogoianiense.com.br/"
+ },
+ {
+  "_id": "club:Q2453706",
+  "type": "club",
+  "uf": "ma",
+  "name": "Sampaio Corrêa",
+  "fullName": "Sampaio Corrêa Futebol Clube",
+  "city": "São Luís",
+  "founded": 1923,
+  "stadium": "Estádio Governador João Castelo",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Sampaio_Correa_Futebol_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2453706",
+  "site": "http://www.sampaiocorreafc.com.br/"
+ },
+ {
+  "_id": "club:Q2663087",
+  "type": "club",
+  "uf": "ma",
+  "name": "Moto Club",
+  "fullName": "Moto Club de São Luís",
+  "city": "São Luís",
+  "founded": 1937,
+  "stadium": "Estádio Governador João Castelo",
+  "wikidata": "Q2663087",
+  "site": "http://motocluboficial.com.br/"
+ },
+ {
+  "_id": "club:Q3287448",
+  "type": "club",
+  "uf": "ma",
+  "name": "Maranhão",
+  "fullName": "Maranhão Atlético Clube",
+  "city": "São Luís",
+  "founded": 1932,
+  "stadium": "Estádio Governador João Castelo",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Maranh%C3%A3o_Atl%C3%A9tico_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q3287448",
+  "site": "https://maranhaoatleticoclube.com"
+ },
+ {
+  "_id": "club:Q2945011",
+  "type": "club",
+  "uf": "mt",
+  "name": "Cuiabá",
+  "fullName": "Cuiabá Esporte Clube",
+  "city": "Cuiabá",
+  "founded": 2001,
+  "stadium": "Arena Pantanal",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Cuiab%C3%A1_Esporte_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2945011",
+  "site": "http://cuiabaesporteclube.com.br/"
+ },
+ {
+  "_id": "club:Q2552673",
+  "type": "club",
+  "uf": "mt",
+  "name": "Mixto",
+  "fullName": "Mixto Esporte Clube",
+  "city": "Cuiabá",
+  "founded": 1934,
+  "stadium": "Estádio José Fragelli",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Mixto_EC.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2552673",
+  "site": "https://www.novomixto.com.br/"
+ },
+ {
+  "_id": "club:Q3354098",
+  "type": "club",
+  "uf": "mt",
+  "name": "Operário-MT",
+  "fullName": "Operário Futebol Clube Ltda.",
+  "city": "Várzea Grande",
+  "founded": 2002,
+  "stadium": "Estádio Municipal Dito Souza",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Escudo_Oper%C3%A1rio_FC_MT.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q3354098",
+  "site": "http://www.operariovg.com.br/"
+ },
+ {
+  "_id": "club:Q671621",
+  "type": "club",
+  "uf": "ms",
+  "name": "Operário-MS",
+  "fullName": "Operário Futebol Clube",
+  "city": "Campo Grande",
+  "founded": 1938,
+  "stadium": "Estádio Universitário Pedro Pedrossian",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Operario_Futebol_Clube-MS.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q671621",
+  "site": "http://www.operario.com.br"
+ },
+ {
+  "_id": "club:Q3058503",
+  "type": "club",
+  "uf": "ms",
+  "name": "Comercial-MS",
+  "fullName": "Esporte Clube Comercial",
+  "city": "Campo Grande",
+  "founded": 1943,
+  "stadium": "Estádio Universitário Pedro Pedrossian",
+  "wikidata": "Q3058503"
+ },
+ {
+  "_id": "club:Q270995",
+  "type": "club",
+  "uf": "mg",
+  "name": "Atlético-MG",
+  "fullName": "Clube Atlético Mineiro",
+  "city": "Belo Horizonte",
+  "founded": 1908,
+  "stadium": "Arena MRV",
+  "history": "Fundado em 1908 por estudantes de Belo Horizonte. Faz com o Cruzeiro o clássico mineiro. Conhecido como Galo.",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2021",
+   "Campeão da Libertadores em 2013",
+   "Campeão brasileiro em 1971"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Clube_Atl%C3%A9tico_Mineiro_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q270995",
+  "site": "http://www.atletico.com.br"
+ },
+ {
+  "_id": "club:Q188277",
+  "type": "club",
+  "uf": "mg",
+  "name": "Cruzeiro",
+  "fullName": "Cruzeiro Esporte Clube",
+  "city": "Belo Horizonte",
+  "founded": 1921,
+  "stadium": "Mineirão",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2003, 2013 e 2014",
+   "Campeão da Libertadores em 1976 e 1997"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q188277",
+  "site": "http://www.cruzeiro.com.br/",
+  "history": "Fundado por imigrantes italianos com o nome de Palestra Itália. Passou a se chamar Cruzeiro em 1942."
+ },
+ {
+  "_id": "club:Q338285",
+  "type": "club",
+  "uf": "mg",
+  "name": "América-MG",
+  "fullName": "América Futebol Clube",
+  "city": "Belo Horizonte",
+  "founded": 1912,
+  "stadium": "Estádio Raimundo Sampaio",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Am%C3%A9rica_Futebol_Clube_%28Belo_Horizonte%2C_Minas_Gerais%29_logo_%28variant%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q338285",
+  "site": "http://www.americamineiro.com.br/"
+ },
+ {
+  "_id": "club:Q9636189",
+  "type": "club",
+  "uf": "mg",
+  "name": "Athletic",
+  "fullName": "Athletic Club",
+  "city": "São João del-Rei",
+  "stadium": "Estádio Joaquim Portugal",
+  "wikidata": "Q9636189",
+  "site": "http://www.athleticclub.com.br/"
+ },
+ {
+  "_id": "club:Q2552872",
+  "type": "club",
+  "uf": "pa",
+  "name": "Remo",
+  "fullName": "Clube do Remo",
+  "city": "Belém",
+  "founded": 1905,
+  "stadium": "Estádio Evandro Almeida",
+  "wikidata": "Q2552872",
+  "site": "http://www.clubedoremo.com.br/",
+  "history": "Faz com o Paysandu o Re-Pa, o grande clássico de Belém."
+ },
+ {
+  "_id": "club:Q1508285",
+  "type": "club",
+  "uf": "pa",
+  "name": "Paysandu",
+  "fullName": "Paysandu Sport Club",
+  "city": "Belém",
+  "founded": 1914,
+  "stadium": "Estádio Leônidas Sodré de Castro",
+  "wikidata": "Q1508285",
+  "site": "http://www.paysandu.com.br",
+  "history": "Faz com o Remo o Re-Pa, o grande clássico de Belém."
+ },
+ {
+  "_id": "club:Q3174125",
+  "type": "club",
+  "uf": "pa",
+  "name": "Tuna Luso",
+  "fullName": "Tuna Luso Brasileira",
+  "city": "Belém",
+  "founded": 1903,
+  "stadium": "Estádio Francisco Vasques",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Tuna_Luso_1903.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q3174125",
+  "site": "https://tunaluso.com.br/"
+ },
+ {
+  "_id": "club:Q2911646",
+  "type": "club",
+  "uf": "pb",
+  "name": "Botafogo-PB",
+  "fullName": "Botafogo Futebol Clube",
+  "city": "João Pessoa",
+  "founded": 1931,
+  "stadium": "Estádio José Américo de Almeida Filho",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/BotafogoPB_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2911646",
+  "site": "http://www.botafogopb.com.br"
+ },
+ {
+  "_id": "club:Q1387757",
+  "type": "club",
+  "uf": "pb",
+  "name": "Treze",
+  "fullName": "Treze Futebol Clube",
+  "city": "Campina Grande",
+  "founded": 1925,
+  "stadium": "Estádio Presidente Vargas",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Treze_Futebol_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1387757",
+  "site": "http://www.trezefc.com.br/"
+ },
+ {
+  "_id": "club:Q1031192",
+  "type": "club",
+  "uf": "pb",
+  "name": "Campinense",
+  "fullName": "Campinense Clube",
+  "city": "Campina Grande",
+  "founded": 1915,
+  "stadium": "Estádio Governador Ernani Sátyro",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Campinense_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1031192",
+  "site": "http://www.campinenseclube.net/"
+ },
+ {
+  "_id": "club:Q506832",
+  "type": "club",
+  "uf": "pr",
+  "name": "Athletico Paranaense",
+  "fullName": "Club Athletico Paranaense",
+  "city": "Curitiba",
+  "founded": 1924,
+  "stadium": "Estádio Mário Celso Petraglia",
+  "highlights": [
+   "Campeão brasileiro em 2001",
+   "Campeão da Sul-Americana em 2018 e 2021",
+   "Campeão da Copa do Brasil em 2019"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Athletico_Paranaense_%28Logo_2019%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q506832",
+  "site": "https://athletico.com.br",
+  "history": "Nasceu em 1924 da fusão de dois clubes de Curitiba, o Internacional e o América."
+ },
+ {
+  "_id": "club:Q478317",
+  "type": "club",
+  "uf": "pr",
+  "name": "Coritiba",
+  "fullName": "Coritiba Foot Ball Club",
+  "city": "Curitiba",
+  "founded": 1909,
+  "stadium": "Estádio Major Antônio Couto Pereira",
+  "highlights": [
+   "Campeão brasileiro em 1985"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Coritiba_Foot_Ball_Club_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q478317",
+  "site": "http://www.coritiba.com.br",
+  "history": "Fundado em 1909 por imigrantes alemães, é o clube mais antigo do Paraná entre os grandes da capital."
+ },
+ {
+  "_id": "club:Q838534",
+  "type": "club",
+  "uf": "pr",
+  "name": "Paraná",
+  "fullName": "Paraná Clube",
+  "city": "Curitiba",
+  "founded": 1989,
+  "stadium": "Estádio Durival Britto e Silva",
+  "wikidata": "Q838534",
+  "site": "http://www.paranaclube.com.br"
+ },
+ {
+  "_id": "club:Q1633430",
+  "type": "club",
+  "uf": "pr",
+  "name": "Londrina",
+  "fullName": "Londrina Esporte Clube",
+  "city": "Londrina",
+  "founded": 1956,
+  "stadium": "Estádio do Café",
+  "wikidata": "Q1633430",
+  "site": "http://www.londrinaesporteclube.com.br/"
+ },
+ {
+  "_id": "club:Q2580083",
+  "type": "club",
+  "uf": "pr",
+  "name": "Operário-PR",
+  "fullName": "Operário Ferroviário Esporte Clube",
+  "city": "Ponta Grossa",
+  "founded": 1912,
+  "stadium": "Estádio Germano Krüger",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Oper%C3%A1rio_Ferrovi%C3%A1rio_Esporte_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2580083",
+  "site": "http://operarioferroviario.com.br/"
+ },
+ {
+  "_id": "club:Q219098",
+  "type": "club",
+  "uf": "pe",
+  "name": "Sport",
+  "fullName": "Sport Club do Recife",
+  "city": "Recife",
+  "founded": 1905,
+  "stadium": "Estádio Adelmar da Costa Carvalho",
+  "highlights": [
+   "Campeão da Copa do Brasil em 2008"
+  ],
+  "wikidata": "Q219098",
+  "site": "http://www.sportrecife.com.br/"
+ },
+ {
+  "_id": "club:Q73971",
+  "type": "club",
+  "uf": "pe",
+  "name": "Náutico",
+  "fullName": "Clube Náutico Capibaribe",
+  "city": "Recife",
+  "founded": 1901,
+  "stadium": "Estádio Eládio de Barros Carvalho",
+  "wikidata": "Q73971",
+  "site": "http://www.nautico-pe.com.br",
+  "history": "Fundado em 1901 como clube de remo, é um dos mais antigos de Pernambuco."
+ },
+ {
+  "_id": "club:Q508440",
+  "type": "club",
+  "uf": "pe",
+  "name": "Santa Cruz",
+  "fullName": "Santa Cruz Futebol Clube",
+  "city": "Recife",
+  "founded": 1914,
+  "stadium": "Estádio José do Rego Maciel",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Santa_Cruz_Futebol_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q508440",
+  "site": "http://www.santacruzpe.com.br/",
+  "history": "Fundado em 1914 por jovens que jogavam bola no pátio da igreja de Santa Cruz, no Recife."
+ },
+ {
+  "_id": "club:Q3458836",
+  "type": "club",
+  "uf": "pi",
+  "name": "River-PI",
+  "fullName": "River Atlético Clube",
+  "city": "Teresina",
+  "founded": 1946,
+  "stadium": "Estádio Governador Alberto Tavares Silva",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/R_PIAUI.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q3458836",
+  "site": "http://riverac.com/"
+ },
+ {
+  "_id": "club:Q2668486",
+  "type": "club",
+  "uf": "pi",
+  "name": "Flamengo-PI",
+  "fullName": "Esporte Clube Flamengo",
+  "city": "Teresina",
+  "founded": 1937,
+  "stadium": "Estádio Governador Alberto Tavares Silva",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/EC_Flamengo-PI_%28BRA%29_2023.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2668486",
+  "site": "http://www.ecflamengonet.com.br/"
+ },
+ {
+  "_id": "club:Q23465149",
+  "type": "club",
+  "uf": "pi",
+  "name": "Altos",
+  "fullName": "Associação Atlética de Altos",
+  "city": "Altos",
+  "founded": 2013,
+  "stadium": "Estádio Municipal Felipe Raulino",
+  "wikidata": "Q23465149",
+  "site": "https://aa-altos.com"
+ },
+ {
+  "_id": "club:Q17479",
+  "type": "club",
+  "uf": "rj",
+  "name": "Flamengo",
+  "fullName": "Clube de Regatas do Flamengo",
+  "city": "Rio de Janeiro",
+  "founded": 1895,
+  "stadium": "Maracanã",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2009, 2019, 2020 e 2025",
+   "Campeão da Libertadores em 1981, 2019, 2022 e 2025",
+   "Campeão mundial em 1981"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Clube_de_Regatas_do_Flamengo_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q17479",
+  "site": "https://www.flamengo.com.br",
+  "history": "Nasceu como clube de remo em 1895. O futebol começou em 1911, com jogadores que deixaram o Fluminense."
+ },
+ {
+  "_id": "club:Q80987",
+  "type": "club",
+  "uf": "rj",
+  "name": "Fluminense",
+  "fullName": "Fluminense Football Club",
+  "city": "Rio de Janeiro",
+  "founded": 1902,
+  "stadium": "Maracanã",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2010 e 2012",
+   "Campeão da Libertadores em 2023"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Fluminense_logo.gif",
+   "license": "Public domain"
+  },
+  "wikidata": "Q80987",
+  "site": "https://www.fluminense.com.br/site/",
+  "history": "Fundado por Oscar Cox em 1902, é um dos clubes de futebol mais antigos do Rio. Faz com o Flamengo o Fla-Flu."
+ },
+ {
+  "_id": "club:Q5014111",
+  "type": "club",
+  "uf": "rj",
+  "name": "Vasco da Gama",
+  "fullName": "Club de Regatas Vasco da Gama",
+  "city": "Rio de Janeiro",
+  "founded": 1898,
+  "stadium": "Estádio Vasco da Gama",
+  "highlights": [
+   "Campeão da Libertadores em 1998"
+  ],
+  "wikidata": "Q5014111",
+  "site": "http://www.vasco.com.br",
+  "history": "Fundado por imigrantes portugueses como clube de remo. Nos anos 1920, foi pioneiro ao defender a presença de jogadores negros e operários no futebol."
+ },
+ {
+  "_id": "club:Q80958",
+  "type": "club",
+  "uf": "rj",
+  "name": "Botafogo",
+  "fullName": "Botafogo de Futebol e Regatas",
+  "city": "Rio de Janeiro",
+  "founded": 1904,
+  "stadium": "Estádio Nilton Santos",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2024",
+   "Campeão da Libertadores em 2024"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q80958",
+  "site": "https://www.botafogo.com.br/",
+  "history": "O clube atual nasceu em 1942, da fusão do Club de Regatas Botafogo com o Botafogo Football Club."
+ },
+ {
+  "_id": "club:Q287129",
+  "type": "club",
+  "uf": "rn",
+  "name": "ABC",
+  "fullName": "ABC Futebol Clube",
+  "city": "Natal",
+  "founded": 1915,
+  "stadium": "Estádio Maria Lamas Farache",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/ABC_FC_-_RN.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q287129",
+  "site": "http://www.abcfc.com.br"
+ },
+ {
+  "_id": "club:Q482262",
+  "type": "club",
+  "uf": "rn",
+  "name": "América-RN",
+  "fullName": "América Futebol Clube (Rio Grande do Norte)",
+  "city": "Natal",
+  "founded": 1915,
+  "stadium": "Estádio João Machado",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q482262",
+  "site": "https://americafcnatal.com/"
+ },
+ {
+  "_id": "club:Q221695",
+  "type": "club",
+  "uf": "rs",
+  "name": "Grêmio",
+  "fullName": "Grêmio Foot-Ball Porto Alegrense",
+  "city": "Porto Alegre",
+  "founded": 1903,
+  "stadium": "Arena do Grêmio",
+  "history": "Um dos clubes mais antigos do Rio Grande do Sul. Faz com o Internacional o Gre-Nal, disputado desde 1909. Conhecido como Tricolor dos Pampas.",
+  "highlights": [
+   "Campeão da Libertadores em 1983, 1995 e 2017",
+   "Campeão mundial em 1983"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gremio_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q221695",
+  "site": "https://gremio.net/"
+ },
+ {
+  "_id": "club:Q80845",
+  "type": "club",
+  "uf": "rs",
+  "name": "Internacional",
+  "fullName": "Sport Club Internacional",
+  "city": "Porto Alegre",
+  "founded": 1909,
+  "stadium": "Estádio Beira-Rio",
+  "highlights": [
+   "Campeão da Libertadores em 2006 e 2010",
+   "Campeão do Mundial de Clubes da FIFA em 2006"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Escudo_do_Sport_Club_Internacional.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q80845",
+  "site": "http://www.internacional.com.br",
+  "history": "Fundado em 1909 pelos irmãos Poppe, que vieram de São Paulo. Rival do Grêmio no Gre-Nal."
+ },
+ {
+  "_id": "club:Q910453",
+  "type": "club",
+  "uf": "rs",
+  "name": "Juventude",
+  "fullName": "Esporte Clube Juventude",
+  "city": "Caxias do Sul",
+  "founded": 1913,
+  "stadium": "Estádio Alfredo Jaconi",
+  "highlights": [
+   "Campeão da Copa do Brasil em 1999"
+  ],
+  "wikidata": "Q910453",
+  "site": "http://www.juventude.com.br",
+  "history": "Fundado em 1913 por imigrantes italianos em Caxias do Sul."
+ },
+ {
+  "_id": "club:Q1703589",
+  "type": "club",
+  "uf": "rs",
+  "name": "Caxias",
+  "fullName": "Sociedade Esportiva e Recreativa Caxias do Sul",
+  "city": "Caxias do Sul",
+  "founded": 1935,
+  "stadium": "Estádio Francisco Stédile",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Escudo_Oficial_da_Sociedade_Esportiva_e_Recreativa_Caxias_do_Sul.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1703589",
+  "site": "http://www.sercaxias.com.br"
+ },
+ {
+  "_id": "club:Q61002496",
+  "type": "club",
+  "uf": "ro",
+  "name": "Porto Velho",
+  "fullName": "Porto Velho Esporte Clube",
+  "city": "Porto Velho",
+  "founded": 2014,
+  "wikidata": "Q61002496",
+  "site": "https://ecportovelho.com"
+ },
+ {
+  "_id": "club:Q4381268",
+  "type": "club",
+  "uf": "ro",
+  "name": "Ji-Paraná",
+  "fullName": "Ji-Paraná Futebol Clube",
+  "city": "Ji-Paraná",
+  "founded": 1991,
+  "stadium": "Estádio Municipal José de Abreu Bianco",
+  "wikidata": "Q4381268",
+  "site": "https://web.archive.org/web/20071008072126/http://www.jfc.com.br/"
+ },
+ {
+  "_id": "club:Q25431383",
+  "type": "club",
+  "uf": "ro",
+  "name": "Real Ariquemes",
+  "fullName": "Real Desportivo Ariquemes Futebol Clube",
+  "city": "Ariquemes",
+  "founded": 2011,
+  "stadium": "Estádio Gentil Valério",
+  "wikidata": "Q25431383"
+ },
+ {
+  "_id": "club:Q48877027",
+  "type": "club",
+  "uf": "ro",
+  "name": "Vilhenense",
+  "fullName": "Vilhenense Esportivo Clube",
+  "city": "Vilhena",
+  "stadium": "Estádio Arnaldo Lopes Martins",
+  "wikidata": "Q48877027",
+  "site": "http://www.vilhenenseesportivoclube.com/"
+ },
+ {
+  "_id": "club:Q3509866",
+  "type": "club",
+  "uf": "rr",
+  "name": "São Raimundo-RR",
+  "fullName": "São Raimundo Esporte Clube (Roraima)",
+  "city": "Boa Vista",
+  "founded": 1963,
+  "stadium": "Estádio Raimundo Ribeiro de Souza",
+  "wikidata": "Q3509866"
+ },
+ {
+  "_id": "club:Q2077051",
+  "type": "club",
+  "uf": "rr",
+  "name": "Baré",
+  "fullName": "Baré Esporte Clube",
+  "city": "Boa Vista",
+  "founded": 1946,
+  "stadium": "Estádio Flamarion Vasconcelos",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Bar%C3%A9EC_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2077051",
+  "site": "https://barerr.com.br/"
+ },
+ {
+  "_id": "club:Q7071377",
+  "type": "club",
+  "uf": "rr",
+  "name": "Náutico-RR",
+  "fullName": "Náutico Futebol Clube",
+  "city": "Caracaraí",
+  "founded": 1962,
+  "stadium": "Estádio Flamarion Vasconcelos",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/NauticoRR.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q7071377"
+ },
+ {
+  "_id": "club:Q2536715",
+  "type": "club",
+  "uf": "sc",
+  "name": "Chapecoense",
+  "fullName": "Associação Chapecoense de Futebol",
+  "city": "Chapecó",
+  "founded": 1973,
+  "stadium": "Arena Condá",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2536715",
+  "site": "http://chapecoense.com/",
+  "history": "Em 2016, a delegação sofreu um acidente aéreo a caminho da final da Sul-Americana. O título foi concedido ao clube."
+ },
+ {
+  "_id": "club:Q374069",
+  "type": "club",
+  "uf": "sc",
+  "name": "Avaí",
+  "fullName": "Avaí Futebol Clube",
+  "city": "Florianópolis",
+  "founded": 1923,
+  "stadium": "Ressacada",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ava%C3%AD_Futebol_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q374069",
+  "site": "http://www.avai.com.br/novo/"
+ },
+ {
+  "_id": "club:Q218334",
+  "type": "club",
+  "uf": "sc",
+  "name": "Figueirense",
+  "fullName": "Figueirense Futebol Clube",
+  "city": "Florianópolis",
+  "founded": 1921,
+  "stadium": "Estádio Orlando Scarpelli",
+  "wikidata": "Q218334",
+  "site": "http://www.figueirense.com.br"
+ },
+ {
+  "_id": "club:Q598834",
+  "type": "club",
+  "uf": "sc",
+  "name": "Criciúma",
+  "fullName": "Criciúma Esporte Clube",
+  "city": "Criciúma",
+  "founded": 1947,
+  "stadium": "Estádio Heriberto Hülse",
+  "highlights": [
+   "Campeão da Copa do Brasil em 1991"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Crici%C3%BAma_Esporte_Clube_logo_%28until_2025%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q598834",
+  "site": "http://www.criciumaec.com.br/"
+ },
+ {
+  "_id": "club:Q2035444",
+  "type": "club",
+  "uf": "sc",
+  "name": "Joinville",
+  "fullName": "Joinville Esporte Clube",
+  "city": "Joinville",
+  "founded": 1976,
+  "stadium": "Arena Joinville",
+  "wikidata": "Q2035444",
+  "site": "http://www.jec.com.br/"
+ },
+ {
+  "_id": "club:Q80964",
+  "type": "club",
+  "uf": "sp",
+  "name": "Palmeiras",
+  "fullName": "Sociedade Esportiva Palmeiras",
+  "city": "São Paulo",
+  "founded": 1914,
+  "stadium": "Allianz Parque",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2016, 2018, 2022 e 2023",
+   "Campeão da Libertadores em 1999, 2020 e 2021"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q80964",
+  "site": "https://www.palmeiras.com.br/",
+  "history": "Fundado por imigrantes italianos com o nome de Palestra Italia. Passou a se chamar Palmeiras em 1942."
+ },
+ {
+  "_id": "club:Q35933",
+  "type": "club",
+  "uf": "sp",
+  "name": "Corinthians",
+  "fullName": "Sport Club Corinthians Paulista",
+  "city": "São Paulo",
+  "founded": 1910,
+  "stadium": "Neo Química Arena",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2005, 2011, 2015 e 2017",
+   "Campeão da Libertadores em 2012",
+   "Campeão do Mundial de Clubes da FIFA em 2000 e 2012"
+  ],
+  "wikidata": "Q35933",
+  "site": "https://www.corinthians.com.br/",
+  "history": "Fundado por operários no bairro do Bom Retiro. O nome veio do Corinthian, time inglês que excursionou pelo Brasil em 1910."
+ },
+ {
+  "_id": "club:Q38568",
+  "type": "club",
+  "uf": "sp",
+  "name": "São Paulo",
+  "fullName": "São Paulo Futebol Clube",
+  "city": "São Paulo",
+  "founded": 1930,
+  "stadium": "Estádio do Morumbi",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2006, 2007 e 2008",
+   "Campeão da Libertadores em 1992, 1993 e 2005",
+   "Campeão mundial em 1992, 1993 e 2005"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q38568",
+  "site": "http://www.saopaulofc.net/",
+  "history": "Fundado em 1930 e refundado em 1935. Seu estádio, o Morumbi, é um dos maiores do país."
+ },
+ {
+  "_id": "club:Q80955",
+  "type": "club",
+  "uf": "sp",
+  "name": "Santos",
+  "fullName": "Santos Futebol Clube",
+  "city": "Santos",
+  "founded": 1912,
+  "stadium": "Estádio Urbano Caldeira",
+  "highlights": [
+   "Campeão brasileiro nos pontos corridos em 2004",
+   "Campeão da Libertadores em 1962, 1963 e 2011",
+   "Campeão mundial em 1962 e 1963, na era Pelé"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q80955",
+  "site": "http://www.santosfc.com.br/",
+  "history": "Casa de Pelé, que defendeu o clube de 1956 a 1974 e levou o Santos a títulos mundiais."
+ },
+ {
+  "_id": "club:Q541744",
+  "type": "club",
+  "uf": "sp",
+  "name": "Red Bull Bragantino",
+  "fullName": "Red Bull Bragantino",
+  "city": "Bragança Paulista",
+  "founded": 1928,
+  "stadium": "Estádio Nabi Abi Chedid",
+  "wikidata": "Q541744",
+  "site": "https://www.redbullbragantino.com.br",
+  "history": "Fundado como Clube Atlético Bragantino. Em 2019 passou a ser administrado pela Red Bull e mudou de nome."
+ },
+ {
+  "_id": "club:Q219120",
+  "type": "club",
+  "uf": "sp",
+  "name": "Ponte Preta",
+  "fullName": "Associação Atlética Ponte Preta",
+  "city": "Campinas",
+  "founded": 1900,
+  "stadium": "Estádio Moisés Lucarelli",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Logo_AA_Ponte_Preta.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q219120",
+  "site": "http://www.pontepreta.com.br",
+  "history": "Faz com o Guarani o Dérbi campineiro, um dos clássicos mais antigos do interior paulista."
+ },
+ {
+  "_id": "club:Q1133475",
+  "type": "club",
+  "uf": "sp",
+  "name": "Guarani",
+  "fullName": "Guarani Futebol Clube",
+  "city": "Campinas",
+  "founded": 1911,
+  "stadium": "Estádio Brinco de Ouro da Princesa",
+  "highlights": [
+   "Campeão brasileiro em 1978"
+  ],
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Guarani_Futebol_Clube_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q1133475",
+  "site": "http://guaranifc.com.br/",
+  "history": "Faz com a Ponte Preta o Dérbi campineiro. É o único clube do interior campeão brasileiro."
+ },
+ {
+  "_id": "club:Q2622870",
+  "type": "club",
+  "uf": "sp",
+  "name": "Mirassol",
+  "fullName": "Mirassol Futebol Clube",
+  "city": "Mirassol",
+  "founded": 1925,
+  "stadium": "Estádio Municipal José Maria de Campos Maia",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Mirassol_FC_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2622870",
+  "site": "http://www.mirassolfc.com.br/"
+ },
+ {
+  "_id": "club:Q10292312",
+  "type": "club",
+  "uf": "sp",
+  "name": "Novorizontino",
+  "fullName": "Grêmio Novorizontino",
+  "city": "Novo Horizonte",
+  "founded": 2001,
+  "stadium": "Estádio Jorge Ismael de Biasi",
+  "wikidata": "Q10292312",
+  "site": "http://www.gremionovorizontino.com.br/"
+ },
+ {
+  "_id": "club:Q2280399",
+  "type": "club",
+  "uf": "se",
+  "name": "Sergipe",
+  "fullName": "Club Sportivo Sergipe",
+  "city": "Aracaju",
+  "founded": 1909,
+  "stadium": "Estádio João Hora de Oliveira",
+  "wikidata": "Q2280399",
+  "site": "https://cssergipe.com.br/"
+ },
+ {
+  "_id": "club:Q739701",
+  "type": "club",
+  "uf": "se",
+  "name": "Confiança",
+  "fullName": "Associação Desportiva Confiança",
+  "city": "Aracaju",
+  "founded": 1936,
+  "stadium": "Estádio Estadual Lourival Baptista",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Associa%C3%A7%C3%A3o_Desportiva_Confian%C3%A7a_logo.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q739701",
+  "site": "http://adconfianca.net/"
+ },
+ {
+  "_id": "club:Q2868258",
+  "type": "club",
+  "uf": "se",
+  "name": "Itabaiana",
+  "fullName": "Associação Olímpica de Itabaiana",
+  "city": "Itabaiana",
+  "founded": 1938,
+  "stadium": "Estádio Presidente Emílio Garrastazu Médici",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Associa%C3%A7%C3%A3o_Ol%C3%ADmpica_de_Itabaiana_logo.png",
+   "license": "Public domain"
+  },
+  "wikidata": "Q2868258",
+  "site": "http://www.aoitabaiana.com.br/"
+ },
+ {
+  "_id": "club:Q3361608",
+  "type": "club",
+  "uf": "to",
+  "name": "Palmas",
+  "fullName": "Palmas Futebol e Regatas",
+  "city": "Palmas",
+  "founded": 1997,
+  "stadium": "Estádio Nilton Santos",
+  "wikidata": "Q3361608",
+  "site": "http://www.palmasfr.com.br/"
+ },
+ {
+  "_id": "club:Q7811956",
+  "type": "club",
+  "uf": "to",
+  "name": "Tocantinópolis",
+  "fullName": "Tocantinópolis Esporte Clube",
+  "city": "Tocantinópolis",
+  "founded": 1989,
+  "stadium": "Estádio João Ribeiro",
+  "logo": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Tocantinopolis_EC.svg",
+   "license": "Public domain"
+  },
+  "wikidata": "Q7811956",
+  "site": "https://tocantinopolisec.com"
+ },
+ {
+  "_id": "club:Q2621796",
+  "type": "club",
+  "uf": "to",
+  "name": "Araguaína",
+  "fullName": "Araguaína Futebol e Regatas",
+  "city": "Araguaína",
+  "founded": 1997,
+  "stadium": "Estádio Leôncio de Souza Miranda",
+  "wikidata": "Q2621796"
+ }
+]
