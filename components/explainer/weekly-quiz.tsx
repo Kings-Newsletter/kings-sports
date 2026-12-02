@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Quiz } from "@/components/explainer/quiz";
 import Link from "@/components/ui/link";
 import { explainers, type QuizQuestion } from "@/lib/explainers";
+import { quizThemes } from "@/lib/quiz-bank";
 import { recordWeeklyQuiz } from "@/lib/progress";
 
 /** Semana ISO no formato AAAA-Sxx, no horário de Brasília. */
@@ -29,7 +30,7 @@ function seeded(seed: string) {
   };
 }
 
-type Item = QuizQuestion & { slug: string; title: string };
+type Item = QuizQuestion & { slug: string; title: string; href: string };
 
 export function WeeklyQuiz() {
   const [week, setWeek] = useState<string | null>(null);
@@ -37,9 +38,14 @@ export function WeeklyQuiz() {
 
   const items = useMemo<Item[]>(() => {
     if (!week) return [];
-    const pool: Item[] = explainers.flatMap((e) =>
-      e.quiz.map((q) => ({ ...q, kicker: e.title.split(":")[0], slug: e.slug, title: e.title })),
-    );
+    const pool: Item[] = [
+      ...explainers.flatMap((e) =>
+        e.quiz.map((q) => ({ ...q, kicker: e.title.split(":")[0], slug: e.slug, title: e.title, href: `/explica/${e.slug}` })),
+      ),
+      ...quizThemes.flatMap((t) =>
+        t.questions.map((q) => ({ ...q, kicker: t.title, slug: `quiz-${t.slug}`, title: `Quiz: ${t.title}`, href: `/quiz/${t.slug}` })),
+      ),
+    ];
     const random = seeded(week);
     const shuffled = [...pool];
     for (let i = shuffled.length - 1; i > 0; i -= 1) {
@@ -60,11 +66,11 @@ export function WeeklyQuiz() {
       </p>
       <Quiz slug={`semana-${week}`} questions={items} onFinish={() => recordWeeklyQuiz(week)} />
       <div>
-        <p className="mb-2 text-sm font-semibold text-mist-300">As perguntas desta semana vêm destes explicadores:</p>
+        <p className="mb-2 text-sm font-semibold text-mist-300">Para estudar as perguntas desta semana:</p>
         <ul className="grid gap-1.5 text-sm">
           {items.map((q) => (
             <li key={q.slug}>
-              <Link href={`/explica/${q.slug}`} className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">
+              <Link href={q.href} className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">
                 {q.title}
               </Link>
             </li>

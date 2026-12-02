@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   // Pasta de build alternativa (ex.: rodar `next build` com o `next dev` aberto).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   reactStrictMode: true,
+  // Os dados ficam em arquivos (content/ e o snapshot em content/dados): as
+  // funções das páginas dinâmicas precisam levá-los junto.
+  outputFileTracingIncludes: {
+    "/**": ["./content/**/*.json"],
+  },
   poweredByHeader: false,
   images: {
     remotePatterns: [
@@ -58,11 +63,10 @@ const nextConfig: NextConfig = {
     const cdn = (seconds: number) => [
       { key: "Vercel-CDN-Cache-Control", value: `s-maxage=${seconds}, stale-while-revalidate=${seconds * 6}` },
     ];
-    // Sem placar ao vivo, nada precisa de cache curto.
-    // Início, resultados, calendário e partidas: mudam ao longo do dia.
-    const dayToDay = cdn(30 * 60);
-    // Tabelas, competições e estatísticas: mudam algumas vezes por dia.
-    const hourly = cdn(6 * 60 * 60);
+    // Os dados só mudam com um novo build (snapshot), e cada publicação limpa
+    // o cache da CDN. Por isso o cache pode ser longo: um dia.
+    const dayToDay = cdn(24 * 60 * 60);
+    const hourly = cdn(24 * 60 * 60);
     // Fichas, explicadores e páginas institucionais: quase não mudam.
     const stable = cdn(24 * 60 * 60);
     const section = (paths: string[], headers: { key: string; value: string }[]) =>
@@ -75,7 +79,7 @@ const nextConfig: NextConfig = {
       { source: "/:path((?!_next/|api/).+)", headers: dayToDay },
       ...section(["classificacoes", "competicoes", "estatisticas"], hourly),
       ...section(
-        ["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre", "explica", "glossario", "simulador", "explorar", "meu-progresso", "quiz-semanal", "historia", "mapa"],
+        ["times", "atletas", "jogadores", "pilotos", "construtores", "selecoes", "sobre", "explica", "glossario", "simulador", "explorar", "meu-progresso", "quiz-semanal", "historia", "mapa", "quiz", "estudos", "curiosidades"],
         stable,
       ),
       {

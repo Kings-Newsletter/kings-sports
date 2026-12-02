@@ -10,8 +10,7 @@ import { getSport } from "@/lib/sports";
 import { SportIcon } from "@/components/ui/sport-icon";
 import { CompetitionLogo } from "@/components/sports/competition-logo";
 
-// Regenerada em segundo plano no máximo uma vez neste intervalo.
-export const revalidate = 21600; // 6 h
+// Estática: os dados vêm do snapshot do build e só mudam com um novo build.
 
 export const metadata: Metadata = buildMetadata({
   title: "Competições",

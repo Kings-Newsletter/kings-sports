@@ -57,13 +57,15 @@ const HISTORY_TTL = 24 * 60 * 60; // histórico importado raramente muda
 const CALENDAR_TTL = 60 * 60; // calendário do mês atual e dos próximos
 const CALENDAR_PAST_TTL = 24 * 60 * 60; // meses que já terminaram
 
-async function readCollection<T>(file: string): Promise<T[]> {
+const SNAPSHOT_DIR = path.join(CONTENT_DIR, "dados");
+
+async function readArray<T>(file: string): Promise<T[] | null> {
   try {
-    const raw = await fs.readFile(path.join(CONTENT_DIR, file), "utf8");
+    const raw = await fs.readFile(file, "utf8");
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
       console.warn(`[data] ${file} deveria conter um array. Ignorando.`);
-      return [];
+      return null;
     }
     return parsed as T[];
   } catch (error) {
@@ -71,8 +73,19 @@ async function readCollection<T>(file: string): Promise<T[]> {
     if (code !== "ENOENT") {
       console.warn(`[data] Falha ao ler ${file}:`, error);
     }
-    return [];
+    return null;
   }
+}
+
+/**
+ * Lê um acervo: primeiro o snapshot do banco (content/dados, gravado no build
+ * por scripts/snapshot.mjs); se ele não existir ou estiver vazio, o arquivo
+ * editorial de content/.
+ */
+async function readCollection<T>(file: string): Promise<T[]> {
+  const snapshot = await readArray<T>(path.join(SNAPSHOT_DIR, file));
+  if (snapshot && snapshot.length > 0) return snapshot;
+  return (await readArray<T>(path.join(CONTENT_DIR, file))) ?? [];
 }
 
 const loadExtraCompetitions = cache(() => readCollection<Competition>("competicoes.json"));
@@ -343,7 +356,8 @@ const loadCrestEntries = unstable_cache(
 );
 
 const loadCrests = cache(
-  async () => new Map(await fromDb("crests", loadCrestEntries, async () => [])),
+  async () =>
+    new Map(await fromDb("crests", loadCrestEntries, () => readCollection<[string, string]>("escudos.json"))),
 );
 
 function crestKey(sport: string, name: string) {

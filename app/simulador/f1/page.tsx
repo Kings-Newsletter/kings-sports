@@ -14,8 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/simulador/f1",
 });
 
-// Classificação e calendário atualizados no máximo a cada 6 h; a conta roda no navegador.
-export const revalidate = 21600;
+// Estática: os dados vêm do snapshot do build e só mudam com um novo build.
 
 export default async function F1Page() {
   const [tables, upcoming] = await Promise.all([
@@ -27,7 +26,11 @@ export default async function F1Page() {
   // Só as sessões que dão ponto: corrida e sprint (não a classificação).
   const sessions: F1Session[] = upcoming
     .filter((f) => /—\s*(Corrida|Sprint)$/i.test(f.title ?? ""))
-    .map((f) => ({ title: (f.title ?? "").replace(/^F1\s*·\s*/, ""), sprint: /Sprint$/i.test(f.title ?? "") }));
+    .map((f) => ({
+      title: (f.title ?? "").replace(/^F1\s*·\s*/, ""),
+      sprint: /Sprint$/i.test(f.title ?? ""),
+      kickoff: f.kickoff,
+    }));
 
   return (
     <>

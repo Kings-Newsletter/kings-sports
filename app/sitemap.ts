@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getCompetitions, getStandings } from "@/lib/data";
 import { explainers } from "@/lib/explainers";
+import { quizThemes } from "@/lib/quiz-bank";
 import { allNav, site } from "@/lib/site";
 import { constructorHref, driverHref } from "@/lib/slugs";
 
@@ -16,8 +17,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: item.href === "/" ? 1 : 0.8,
   }));
 
-  const simulatorRoutes = ["desempate", "penaltis", "escalacao", "f1"].map((slug) => ({
-    url: `${base}/simulador/${slug}`,
+  const simulatorRoutes = [
+    ...["desempate", "penaltis", "escalacao", "f1"].map((slug) => `/simulador/${slug}`),
+    ...quizThemes.map((theme) => `/quiz/${theme.slug}`),
+    "/quiz-semanal",
+  ].map((route) => ({
+    url: `${base}${route}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.7,

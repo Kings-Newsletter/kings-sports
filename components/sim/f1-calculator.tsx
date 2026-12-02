@@ -10,7 +10,7 @@ const RACE_POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 const SPRINT_POINTS = [8, 7, 6, 5, 4, 3, 2, 1];
 
 export type F1Driver = { name: string; points: number };
-export type F1Session = { title: string; sprint: boolean };
+export type F1Session = { title: string; sprint: boolean; kickoff?: string };
 
 function pointsFor(position: number, sprint: boolean) {
   const table = sprint ? SPRINT_POINTS : RACE_POINTS;
@@ -39,11 +39,21 @@ function PositionSelect({ id, label, value, onChange }: { id: string; label: str
 }
 
 export function F1Calculator({ drivers, sessions }: { drivers: F1Driver[]; sessions: F1Session[] }) {
-  const fallbackSessions: F1Session[] = sessions.length > 0 ? sessions : [{ title: "Próxima corrida", sprint: false }];
+  // A página é gerada no build: as sessões que já passaram saem aqui, no navegador.
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  useEffect(() => {
+    recordTool("f1");
+    setNowMs(Date.now());
+  }, []);
+  const upcoming = nowMs === null ? sessions : sessions.filter((s) => !s.kickoff || Date.parse(s.kickoff) > nowMs);
+  const fallbackSessions: F1Session[] = upcoming.length > 0 ? upcoming : [{ title: "Próxima corrida", sprint: false }];
   const [a, setA] = useState<F1Driver>(drivers[0] ?? { name: "Piloto A", points: 0 });
   const [b, setB] = useState<F1Driver>(drivers[1] ?? { name: "Piloto B", points: 0 });
-  const [results, setResults] = useState(() => fallbackSessions.map(() => ({ a: 1, b: 2 })));
-  useEffect(() => recordTool("f1"), []);
+  const [picks, setPicks] = useState<Record<string, { a: number; b: number }>>({});
+  const keyOf = (s: F1Session, i: number) => `${s.title}|${s.kickoff ?? i}`;
+  const results = fallbackSessions.map((s, i) => picks[keyOf(s, i)] ?? { a: 1, b: 2 });
+  const setResult = (i: number, value: { a: number; b: number }) =>
+    setPicks({ ...picks, [keyOf(fallbackSessions[i]!, i)]: value });
 
   const maxLeft = fallbackSessions.reduce((sum, s) => sum + pointsFor(1, s.sprint), 0);
   const totalA = a.points + results.reduce((sum, r, i) => sum + pointsFor(r.a, fallbackSessions[i]!.sprint), 0);
@@ -122,13 +132,13 @@ export function F1Calculator({ drivers, sessions }: { drivers: F1Driver[]; sessi
                 id={`s${i}-a`}
                 label={a.name}
                 value={results[i]!.a}
-                onChange={(v) => setResults(results.map((r, j) => (j === i ? { ...r, a: v } : r)))}
+                onChange={(v) => setResult(i, { ...results[i]!, a: v })}
               />
               <PositionSelect
                 id={`s${i}-b`}
                 label={b.name}
                 value={results[i]!.b}
-                onChange={(v) => setResults(results.map((r, j) => (j === i ? { ...r, b: v } : r)))}
+                onChange={(v) => setResult(i, { ...results[i]!, b: v })}
               />
             </li>
           ))}

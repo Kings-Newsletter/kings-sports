@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/historia",
 });
 
-export const revalidate = 21600; // 6 h, por causa do bloco da temporada atual
+// Estática: os dados vêm do snapshot do build e só mudam com um novo build.
 
 const ROUNDS = 38;
 
@@ -60,7 +60,7 @@ export default async function HistoryPage() {
                     } por jogar (${left * 3} pontos em disputa).`}
             </p>
             <p className="mt-2 text-sm text-mist-500">
-              Conta feita com a tabela da coleta diária.{" "}
+              Conta feita com a tabela de {table?.updatedAt ? new Date(table.updatedAt).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "hoje"}.{" "}
               <Link href="/simulador/pontos" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">
                 Faça a sua no simulador
               </Link>

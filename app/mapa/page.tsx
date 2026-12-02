@@ -15,8 +15,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/mapa",
 });
 
-// As tabelas mudam de clubes uma vez por ano: 24 h de cache basta.
-export const revalidate = 86400;
+// Estática: os dados vêm do snapshot do build e só mudam com um novo build.
 
 const brazil = brazilMap as unknown as { viewBox: string; locations: { id: string; name: string; path: string }[] };
 

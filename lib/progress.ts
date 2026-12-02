@@ -4,6 +4,7 @@
  */
 
 import { explainers } from "@/lib/explainers";
+import { studyTrails } from "@/lib/studies";
 
 const READ_KEY = "ks-lidos-v1";
 const QUIZ_KEY = "ks-testes-v1";
@@ -101,6 +102,12 @@ export function loadProgress(): Progress {
       title: "Frequente",
       text: "Completou o quiz semanal em três semanas diferentes.",
       earned: (tools.quizWeeks?.length ?? 0) >= 3,
+    },
+    {
+      id: "estudante",
+      title: "Estudante",
+      text: "Completou uma trilha de estudos.",
+      earned: studyTrails.some((trail) => trail.steps.every((slug) => read.includes(slug))),
     },
     {
       id: "enciclopedia",

@@ -1,19 +1,21 @@
-import { ArrowRight, Calculator, CircleDot, Gauge, LayoutGrid, Scale } from "lucide-react";
+import { ArrowRight, Calculator, CircleDot, Gauge, LayoutGrid, Lightbulb, ListChecks, Route, Scale } from "lucide-react";
 import type { Metadata } from "next";
 
 import { ExplainerCard } from "@/components/explainer/explainer-card";
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
 import { CrestTile } from "@/components/sports/crest-tile";
 import { FixtureGroups } from "@/components/sports/fixture-groups";
+import { TodayPicker } from "@/components/sports/today-picker";
 import { StandingsTable } from "@/components/sports/standings-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
 import { NavIcon } from "@/components/ui/nav-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { getFixturesForDay, getStandings } from "@/lib/data";
-import { toLocalYmd } from "@/lib/dates";
+import { getFixtures, getStandings } from "@/lib/data";
+import { addDays, localDayBounds, toLocalYmd } from "@/lib/dates";
 import { getNationalTeams } from "@/lib/directory";
+import { curiosities } from "@/lib/curiosities";
 import { getExplainer } from "@/lib/explainers";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -24,8 +26,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/",
 });
 
-// Página estática, regenerada no máximo uma vez por hora (sem filtros na URL).
-export const revalidate = 3600;
+// Estática: os dados vêm do snapshot do build. "Hoje" é escolhido no navegador
+// (TodayPicker), então a página não precisa ser regerada todo dia.
 
 const longDate = new Intl.DateTimeFormat("pt-BR", {
   weekday: "long",
@@ -85,12 +87,16 @@ function capitalize(text: string) {
 }
 
 export default async function HomePage() {
+  // Os jogos de ontem até seis dias à frente: o navegador mostra o bloco de hoje.
   const today = toLocalYmd();
-  const [dayFixtures, standings, nations] = await Promise.all([
-    getFixturesForDay(today),
+  const days = Array.from({ length: 8 }, (_, i) => addDays(today, i - 1));
+  const [rangeFixtures, standings, nations] = await Promise.all([
+    getFixtures({ from: localDayBounds(days[0]!).from, to: localDayBounds(days[days.length - 1]!).to }),
     getStandings(),
     getNationalTeams(),
   ]);
+  const byDay = new Map<string, typeof rangeFixtures>(days.map((day) => [day, []]));
+  for (const fixture of rangeFixtures) byDay.get(toLocalYmd(fixture.kickoff))?.push(fixture);
   const featured = nations.filter((team) => FEATURED_NATIONS.includes(team.name));
   const start = START_HERE.map(getExplainer).filter((item) => item !== undefined);
   const tables = [
@@ -159,25 +165,78 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ------------------------------------------------ Estude e jogue */}
+      <section className="border-b border-line-soft">
+        <Container className="grid gap-6 py-10 sm:py-14 lg:grid-cols-[1fr_minmax(0,24rem)]">
+          <div>
+            <SectionHeading title="Estude e teste" description="Trilhas, quizzes e curiosidades para ir além do resultado." />
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {[
+                { href: "/estudos", icon: Route, title: "Estudos", text: "Quatro trilhas, do básico ao avançado." },
+                { href: "/quiz", icon: ListChecks, title: "Quiz", text: "Semanal, por tema e por explicador." },
+                { href: "/curiosidades", icon: Lightbulb, title: "Curiosidades", text: "Histórias curtas, com fonte." },
+              ].map(({ href, icon: Icon, title, text }) => (
+                <li key={href}>
+                  <Link href={href} className="surface card-lift group flex h-full flex-col p-5">
+                    <Icon className="size-6 text-flood-400" aria-hidden="true" />
+                    <span className="mt-3 font-display text-xl font-bold text-mist-50 group-hover:text-flood-300">{title}</span>
+                    <span className="mt-1 text-sm text-mist-400">{text}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {curiosities[0] ? (
+            <aside className="rounded-card border border-gold-500/30 bg-gold-500/[0.06] p-6">
+              <p className="kicker kicker-gold">Você sabia?</p>
+              <p className="mt-2 font-display text-2xl font-bold leading-tight text-mist-50">{curiosities[5]?.title ?? curiosities[0].title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mist-300">{curiosities[5]?.text ?? curiosities[0].text}</p>
+              <Link href="/curiosidades" className="mt-4 inline-block text-sm font-semibold text-gold-300 underline underline-offset-4">
+                Mais curiosidades
+              </Link>
+            </aside>
+          ) : null}
+        </Container>
+      </section>
+
       {/* ---------------------------------------------------- Hoje no esporte */}
       <section className="border-b border-line-soft">
         <Container className="py-10 sm:py-14">
           <SectionHeading
             title="Hoje no esporte"
-            description={`${capitalize(longDate.format(new Date(`${today}T12:00:00-03:00`)))}. A lista é atualizada a cada hora; o placar final fica em Jogos.`}
+            description="Os jogos do dia nas competições acompanhadas. O placar final fica em Jogos."
             href="/calendario"
             linkLabel="Calendário completo"
           />
-          {dayFixtures.length > 0 ? (
-            <FixtureGroups fixtures={dayFixtures} />
-          ) : (
-            <EmptyState
-              compact
-              title="Nenhum jogo das competições acompanhadas hoje"
-              description="Veja o calendário do mês ou aproveite para ler um explicador."
-              action={{ label: "Abrir o calendário", href: "/calendario" }}
-            />
-          )}
+          <div id="hoje-no-esporte">
+            <TodayPicker containerId="hoje-no-esporte" />
+            {days.map((day) => {
+              const list = byDay.get(day) ?? [];
+              return (
+                <div key={day} data-dia={day} hidden={day !== today}>
+                  <p className="mb-4 text-mist-400">{capitalize(longDate.format(new Date(`${day}T12:00:00-03:00`)))}</p>
+                  {list.length > 0 ? (
+                    <FixtureGroups fixtures={list} />
+                  ) : (
+                    <EmptyState
+                      compact
+                      title="Nenhum jogo das competições acompanhadas neste dia"
+                      description="Veja o calendário do mês ou aproveite para ler um explicador."
+                      action={{ label: "Abrir o calendário", href: "/calendario" }}
+                    />
+                  )}
+                </div>
+              );
+            })}
+            <div data-sem-dia hidden>
+              <EmptyState
+                compact
+                title="A programação de hoje ainda não chegou"
+                description="Os jogos são atualizados quando há novidade. Enquanto isso, veja o calendário."
+                action={{ label: "Abrir o calendário", href: "/calendario" }}
+              />
+            </div>
+          </div>
         </Container>
       </section>
 

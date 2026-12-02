@@ -9,8 +9,10 @@ import { MongoClient, type Db } from "mongodb";
  * MONGODB_DB deve ser o mesmo banco da Newsletter (kings_newsletter em produção,
  * kings_newsletter_preview fora dela). Sem MONGODB_DB, vale o banco da URI.
  *
- * Sem MONGODB_URI, o portal funciona em modo arquivo (lê /content) — útil para
- * desenvolvimento e para o build sem segredos.
+ * O portal NÃO lê o banco a cada acesso. No build, scripts/snapshot.mjs baixa
+ * jogos, tabelas, estatísticas e escudos para content/dados/, e as páginas leem
+ * esses arquivos (modo arquivo). Para ler o banco direto (desenvolvimento,
+ * depuração), defina SPORTS_DATA_SOURCE=mongo além de MONGODB_URI.
  */
 
 const globalForMongo = globalThis as unknown as {
@@ -18,7 +20,7 @@ const globalForMongo = globalThis as unknown as {
 };
 
 export function isDbConfigured(): boolean {
-  return Boolean(process.env.MONGODB_URI);
+  return Boolean(process.env.MONGODB_URI) && process.env.SPORTS_DATA_SOURCE === "mongo";
 }
 
 function getClient(): Promise<MongoClient> {
