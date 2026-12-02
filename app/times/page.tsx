@@ -10,6 +10,9 @@ import { getCatalogEntry } from "@/lib/catalog";
 import { getTeamsByCompetition } from "@/lib/directory";
 import { buildMetadata } from "@/lib/seo";
 
+// Regenerada em segundo plano no máximo uma vez neste intervalo.
+export const revalidate = 86400; // 24 h
+
 export const metadata: Metadata = buildMetadata({
   title: "Times",
   description: "Todos os times das ligas acompanhadas, com escudo, elenco, jogos e campanha.",

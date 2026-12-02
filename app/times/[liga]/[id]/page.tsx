@@ -14,6 +14,15 @@ import { getTeamProfile } from "@/lib/espn-profiles";
 import { formatShortDate, formatTime } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 
+// Gerada na primeira visita e guardada (ISR), em vez de renderizar a cada acesso.
+// Nenhuma ficha é gerada no build: são milhares de endereços possíveis.
+export const revalidate = 21600; // 6 h
+
+export async function generateStaticParams() {
+  return [];
+}
+
+
 type Params = Promise<{ liga: string; id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

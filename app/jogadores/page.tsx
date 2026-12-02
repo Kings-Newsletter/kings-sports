@@ -10,6 +10,9 @@ import { getCatalogEntry } from "@/lib/catalog";
 import { getFeaturedPlayers } from "@/lib/directory";
 import { buildMetadata } from "@/lib/seo";
 
+// Regenerada em segundo plano no máximo uma vez neste intervalo.
+export const revalidate = 21600; // 6 h
+
 export const metadata: Metadata = buildMetadata({
   title: "Jogadores",
   description: "Os jogadores que lideram as estatísticas de cada liga, com foto, time e ficha completa.",

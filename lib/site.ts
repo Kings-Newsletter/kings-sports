@@ -6,9 +6,9 @@
 export const site = {
   name: "King's Sports",
   shortName: "Kings Sports",
-  tagline: "Jogos, resultados e notícias do esporte",
+  tagline: "O esporte explicado do jeito que você entende",
   description:
-    "Jogos do dia, resultados, tabelas e notícias de futebol, NBA, NFL e Fórmula 1, com fichas de times, seleções, jogadores e pilotos.",
+    "O esporte explicado de verdade, como extensão da King's Newsletter: regras, formatos de competição e números do futebol, NBA, NFL e Fórmula 1, com tabelas, jogos do dia e fichas de times e pilotos.",
   newsletterUrl: process.env.NEXT_PUBLIC_NEWSLETTER_URL ?? "https://kingsnewsletter.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kingsnewsletter.com/sports",
   basePath:
@@ -37,22 +37,24 @@ export type NavItem = {
 };
 
 export const primaryNav: NavItem[] = [
-  { label: "Hoje", href: "/", primary: true },
-  { label: "Resultados", href: "/resultados", primary: true },
+  { label: "Início", href: "/", primary: true },
+  { label: "Explica", href: "/explica", primary: true },
+  { label: "Jogos", href: "/resultados", primary: true },
   { label: "Tabelas", href: "/classificacoes", primary: true },
-  { label: "Notícias", href: "/noticias", primary: true },
+  { label: "Calendário", href: "/calendario", primary: true },
   { label: "Times", href: "/times", primary: true },
   { label: "Seleções", href: "/selecoes", primary: true },
-  { label: "Jogadores", href: "/jogadores", primary: true },
   { label: "Pilotos", href: "/pilotos", primary: true },
 ];
 
 export const secondaryNav: NavItem[] = [
-  { label: "Calendário", href: "/calendario", description: "Jogos e corridas do mês" },
+  { label: "Explorar", href: "/explorar", description: "Simuladores, glossário e referências" },
+  { label: "Glossário", href: "/glossario", description: "Os termos do esporte em uma frase" },
+  { label: "Simuladores", href: "/simulador/pontos", description: "Quantos pontos faltam e desempate" },
+  { label: "Jogadores", href: "/jogadores", description: "Quem lidera cada liga" },
   { label: "Competições", href: "/competicoes", description: "Ligas, copas e torneios acompanhados" },
   { label: "Estatísticas", href: "/estatisticas", description: "Líderes de cada liga" },
-  { label: "Transferências", href: "/transferencias", description: "Mercado e movimentações" },
-  { label: "Análises", href: "/analises", description: "Opinião assinada e contexto" },
+  { label: "Meu progresso", href: "/meu-progresso", description: "O que você já leu e testou" },
   { label: "Sobre", href: "/sobre", description: "Quem somos e como apuramos" },
 ];
 

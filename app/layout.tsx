@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { site } from "@/lib/site";
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
   category: "sports",
   keywords: [
     "esportes",
-    "notícias esportivas",
+    "regras do futebol",
+    "explicadores",
     "resultados",
     "classificações",
     "futebol",
@@ -72,7 +74,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export const revalidate = 60;
+// Sem `revalidate` no layout: antes eram 60 s, o que regenerava todas as
+// páginas a cada minuto. Agora cada página define o seu (ou é estática de vez).
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -105,6 +108,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="conteudo">{children}</main>
 
         <SiteFooter />
+
+        <BottomNav />
 
         <script
           type="application/ld+json"
