@@ -13,6 +13,7 @@
     "build": "node scripts/snapshot.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "import:clubs": "node --env-file=.env.local scripts/import-clubs.mjs",
     "import:history": "node --env-file=.env.local scripts/import-history.mjs",
     "import:news": "node --env-file=.env.local scripts/import-news.mjs"
   },

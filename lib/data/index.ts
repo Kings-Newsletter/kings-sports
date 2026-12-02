@@ -16,6 +16,7 @@ import { getDb, isDbConfigured } from "@/lib/db/mongo";
 import { normalizeTeam, sameTeam } from "@/lib/normalize";
 import type {
   Article,
+  Club,
   Competition,
   DailyBrief,
   Fixture,
@@ -93,6 +94,7 @@ const loadJsonFixtures = cache(() => readCollection<Fixture>("partidas.json"));
 const loadJsonStandings = cache(() => readCollection<Standings>("classificacoes.json"));
 const loadStatBoards = cache(() => readCollection<StatBoard>("estatisticas.json"));
 const loadTransfers = cache(() => readCollection<Transfer>("transferencias.json"));
+const loadClubs = cache(() => readCollection<Club>("clubes.json"));
 const loadBriefs = cache(() => readCollection<DailyBrief>("rodadas.json"));
 
 function byNewest<T extends { publishedAt?: string; kickoff?: string; date?: string }>(
@@ -618,3 +620,10 @@ const loadLastMeetings = unstable_cache(
   ["data:last-meetings"],
   { revalidate: HISTORY_TTL },
 );
+
+/* -------------------------------- Clubes --------------------------------- */
+
+/** Clubes de todos os estados (mapa), do snapshot do banco. */
+export async function getClubs(): Promise<Club[]> {
+  return loadClubs();
+}

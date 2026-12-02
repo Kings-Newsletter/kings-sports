@@ -13,7 +13,7 @@
  *
  *   npm run snapshot           (usa MONGODB_URI, MONGODB_DB e MONGODB_COLLECTION)
  */
-import { mkdir, writeFile, rename } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { MongoClient } from "mongodb";
 
@@ -41,11 +41,35 @@ try {
   const db = process.env.MONGODB_DB ? client.db(process.env.MONGODB_DB) : client.db();
   const shared = db.collection(process.env.MONGODB_COLLECTION || "sports");
 
-  const [fixtures, standings, stats, crests] = await Promise.all([
+  // Clubes por estado (mapa): o banco é a fonte. O arquivo scripts/data/clubes.json
+  // só semeia os clubes que ainda não existem ($setOnInsert): o que for editado
+  // no banco nunca é sobrescrito por aqui.
+  try {
+    const seed = JSON.parse(await readFile(path.join(process.cwd(), "scripts", "data", "clubes.json"), "utf8"));
+    if (Array.isArray(seed) && seed.length > 0) {
+      const now = new Date();
+      const result = await shared.bulkWrite(
+        seed.map(({ _id, ...doc }) => ({
+          updateOne: {
+            filter: { _id },
+            update: { $setOnInsert: { ...doc, type: "club", createdAt: now, updatedAt: now } },
+            upsert: true,
+          },
+        })),
+        { ordered: false },
+      );
+      if (result.upsertedCount > 0) console.log(`[snapshot] ${result.upsertedCount} clubes novos gravados no banco.`);
+    }
+  } catch (error) {
+    console.warn("[snapshot] Não foi possível semear os clubes:", error instanceof Error ? error.message : error);
+  }
+
+  const [fixtures, standings, stats, crests, clubs] = await Promise.all([
     shared.find({ type: "fixture" }).sort({ kickoff: 1 }).toArray(),
     shared.find({ type: "standings" }).toArray(),
     shared.find({ type: "stats" }).toArray(),
     shared.find({ type: "crest", url: { $ne: null } }).toArray(),
+    shared.find({ type: "club" }).sort({ uf: 1, name: 1 }).toArray(),
   ]);
 
   // Mesmo formato de lib/db/collections.ts (fixtureFromDoc, standingsFromDoc).
@@ -63,6 +87,11 @@ try {
     return { ...rest, updatedAt: iso(rest.updatedAt) };
   });
   const outCrests = crests.map((doc) => [doc._id.replace(/^crest:/, ""), doc.url]);
+  const outClubs = clubs.map((doc) => {
+    // eslint-disable-next-line no-unused-vars
+    const { _id, type, createdAt, updatedAt, ...rest } = doc;
+    return { id: _id.replace(/^club:/, ""), ...rest };
+  });
 
   if (outFixtures.length === 0 && outStandings.length === 0) {
     console.warn("[snapshot] O banco não devolveu jogos nem tabelas: mantendo o snapshot anterior.");
@@ -75,6 +104,7 @@ try {
     classificacoes: await save("classificacoes.json", outStandings),
     estatisticas: await save("estatisticas.json", outStats),
     escudos: await save("escudos.json", outCrests),
+    clubes: await save("clubes.json", outClubs),
   };
   await writeFile(path.join(OUT, "meta.json"), JSON.stringify({ generatedAt: new Date().toISOString(), counts }, null, 2));
   console.log("[snapshot] Dados salvos em content/dados:", counts);
