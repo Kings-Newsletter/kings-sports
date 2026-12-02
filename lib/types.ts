@@ -217,7 +217,8 @@ export type Club = {
   stadium?: string;
   history?: string;
   highlights?: string[];
-  logo?: { url: string; license?: string };
+  /** `local`: cópia baixada no build (public/escudos); `url`: original no Commons. */
+  logo?: { url: string; local?: string; license?: string };
   wikidata?: string;
   site?: string;
 };

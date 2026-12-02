@@ -3,7 +3,18 @@
 import { Building2, CalendarDays, MapPin, Shield, Trophy, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { site } from "@/lib/site";
 import type { Club } from "@/lib/types";
+
+function ClubLogo({ club }: { club: Club }) {
+  const [failed, setFailed] = useState(false);
+  const src = club.logo?.local ? `${site.basePath}${club.logo.local}` : club.logo?.url;
+  if (!src || failed) return <Shield className="size-7 text-ink-700" aria-label="Escudo não disponível" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt={`Escudo do ${club.name}`} loading="lazy" decoding="async" onError={() => setFailed(true)} className="max-h-full max-w-full object-contain" />
+  );
+}
 
 type Location = { id: string; name: string; path: string };
 
@@ -170,12 +181,7 @@ export function ClubMap({
                 <li key={club.id} className="rounded-[8px] bg-ink-900 p-4">
                   <div className="flex items-center gap-3">
                     <span className="grid size-14 shrink-0 place-items-center rounded-[8px] bg-white/95 p-1.5">
-                      {club.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={club.logo.url} alt={`Escudo do ${club.name}`} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
-                      ) : (
-                        <Shield className="size-7 text-ink-700" aria-label="Escudo não disponível" />
-                      )}
+                      <ClubLogo club={club} />
                     </span>
                     <div className="min-w-0">
                       <h3 className="font-display text-xl font-bold leading-tight text-mist-50">{club.name}</h3>

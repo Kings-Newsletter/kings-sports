@@ -93,6 +93,32 @@ try {
     return { id: _id.replace(/^club:/, ""), ...rest };
   });
 
+  // Escudos baixados para dentro do site (public/escudos): o visitante não
+  // depende do Wikimedia Commons. Um por vez, para não sobrecarregar o Commons;
+  // se algum falhar, o site usa o endereço original.
+  const LOGO_DIR = path.join(process.cwd(), "public", "escudos");
+  await mkdir(LOGO_DIR, { recursive: true });
+  let saved = 0;
+  for (const club of outClubs) {
+    const url = club.logo?.url;
+    if (!url) continue;
+    const ext = (url.match(/\.(svg|png|gif|jpe?g)$/i)?.[1] ?? "png").toLowerCase();
+    const file = `${club.id}.${ext}`;
+    try {
+      const response = await fetch(url, {
+        headers: { "User-Agent": "KingsSportsBuild/1.0 (https://kingsnewsletter.com/sports)" },
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      await writeFile(path.join(LOGO_DIR, file), Buffer.from(await response.arrayBuffer()));
+      club.logo = { ...club.logo, local: `/escudos/${file}` };
+      saved += 1;
+    } catch (error) {
+      console.warn(`[snapshot] Escudo de ${club.name} não baixado (${error instanceof Error ? error.message : error}).`);
+    }
+  }
+  if (outClubs.some((club) => club.logo)) console.log(`[snapshot] ${saved} escudos salvos em public/escudos.`);
+
   if (outFixtures.length === 0 && outStandings.length === 0) {
     console.warn("[snapshot] O banco não devolveu jogos nem tabelas: mantendo o snapshot anterior.");
     process.exit(0);
