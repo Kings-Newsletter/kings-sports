@@ -352,6 +352,19 @@
     }
   }
 
+  /* Prancheta do carregamento (components/ui/play-loader). */
+  .play-loader__still {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .play-loader__anim {
+      display: none;
+    }
+    .play-loader__still {
+      display: block;
+    }
+  }
+
   /* Imagem que surge suave quando termina de baixar. */
   .img-fade {
     transition: opacity 260ms ease-out;
