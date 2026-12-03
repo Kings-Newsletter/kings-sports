@@ -84,7 +84,7 @@ No value is invented. When a source does not respond, the page shows an empty st
 | Area | Technologies |
 | --- | --- |
 | Frontend | Next.js 16 (App Router, server components), React 19, TypeScript (strict) |
-| Styling | Tailwind CSS 4 with design tokens, self-hosted fonts via `next/font` (Barlow, Barlow Condensed) |
+| Styling | Tailwind CSS 4 with design tokens, locally hosted WOFF2 fonts (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Icons | Lucide |
 | Server | Next.js server components; the portal only reads from the database |
 | Data collection | Runs in the King's Worker (`kings-worker`), outside Vercel |

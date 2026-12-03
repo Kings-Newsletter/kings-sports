@@ -84,7 +84,7 @@ Nenhum valor é inventado. Quando uma fonte não responde, a página mostra um e
 | Área | Tecnologias |
 | --- | --- |
 | Frontend | Next.js 16 (App Router, server components), React 19, TypeScript (strict) |
-| Estilo | Tailwind CSS 4 com tokens de design, fontes auto-hospedadas via `next/font` (Barlow, Barlow Condensed) |
+| Estilo | Tailwind CSS 4 com tokens de design, fontes WOFF2 hospedadas localmente (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Ícones | Lucide |
 | Servidor | Server components do Next.js; o portal só lê do banco |
 | Coleta de dados | Roda no King's Worker (`kings-worker`), fora da Vercel |

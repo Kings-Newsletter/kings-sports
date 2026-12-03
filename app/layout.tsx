@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -8,19 +8,29 @@ import { site } from "@/lib/site";
 
 import "./globals.css";
 
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-barlow",
+const ibmPlexSans = localFont({
+  src: "../public/fonts/ibm-plex-sans-latin-wght-normal.woff2",
+  variable: "--font-ibm-plex-sans",
+  weight: "100 700",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-barlow-condensed",
+const spaceGrotesk = localFont({
+  src: "../public/fonts/space-grotesk-latin-wght-normal.woff2",
+  variable: "--font-space-grotesk",
+  weight: "300 700",
   display: "swap",
 });
+
+const ibmPlexMono = localFont({
+  src: [
+    { path: "../public/fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../public/fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+  ],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -90,7 +100,7 @@ const organizationJsonLd = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.lang} className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang={site.lang} className={`${ibmPlexSans.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
       <body className="page-backdrop min-h-dvh antialiased">
         {/* Sem JavaScript as fotos não recebem o sinal de "carregada": mostra direto. */}
         <noscript>
