@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/ui/icons";
-import { SportsLoader } from "@/components/ui/spinner";
+import { PlayLoader } from "@/components/ui/play-loader";
 
 /**
  * Esqueletos de carregamento. Reproduzem a silhueta dos cartões, linhas de
@@ -14,7 +14,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 /**
  * Envolve um bloco de esqueletos durante o carregamento de uma rota: acende a
- * barra animada no topo da tela, mostra um selo "Carregando…" com o giro logo
+ * barra animada no topo da tela, mostra um selo "Carregando…" com a prancheta animada logo
  * abaixo do cabeçalho e avisa os leitores de tela uma única vez.
  */
 export function LoadingRegion({ label = "Carregando", children }: { label?: string; children: ReactNode }) {
@@ -23,7 +23,7 @@ export function LoadingRegion({ label = "Carregando", children }: { label?: stri
       <span className="route-progress" aria-hidden="true" />
       <div className="pointer-events-none sticky top-[5rem] z-40 flex h-0 justify-center xl:top-[8.25rem]">
         <span className="loading-badge inline-flex h-14 items-center gap-3 rounded-full border border-flood-500/40 bg-ink-900/95 pl-4 pr-5 font-display text-[1.05rem] font-semibold text-mist-100 shadow-card-hover backdrop-blur">
-          <SportsLoader size={22} className="text-flood-300" />
+          <PlayLoader width={56} />
           {label}…
         </span>
       </div>
