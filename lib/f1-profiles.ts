@@ -1,6 +1,5 @@
-import "server-only";
-
 import { cache } from "react";
+import { fetchCached } from "@/lib/fetch-cache";
 
 import { getStandings } from "@/lib/data";
 import { slugifyName } from "@/lib/slugs";
@@ -121,10 +120,7 @@ type OpenF1Driver = {
 async function getJson<T>(url: string, revalidate = REVALIDATE): Promise<T | null> {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, {
-        next: { revalidate, tags: ["f1"] },
-        signal: AbortSignal.timeout(10_000),
-      });
+      const response = await fetchCached(url, { signal: AbortSignal.timeout(10_000) }, revalidate);
       if (response.status === 429 && attempt < 2) {
         const retry = Number(response.headers.get("retry-after") ?? "0");
         await new Promise((resolve) =>

@@ -1,0 +1,6 @@
+DISPLAY_NAME=King's Sports
+DESCRIPTION=O esporte explicado do jeito que você entende
+MAIN=index.js
+MEMORY=1024
+VERSION=LATEST
+SUBDOMAIN=kingssports

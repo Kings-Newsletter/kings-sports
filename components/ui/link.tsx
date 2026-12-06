@@ -1,5 +1,5 @@
-import NextLink from "next/link";
-import type { ComponentProps } from "react";
+import type { AnchorHTMLAttributes } from "react";
+import { site } from "@/lib/site";
 
 /**
  * Link do portal: o `next/link` com prefetch desligado por padrão.
@@ -13,6 +13,8 @@ import type { ComponentProps } from "react";
  *
  * Para reativar num link específico, passe `prefetch` explicitamente.
  */
-export default function Link({ prefetch = false, ...props }: ComponentProps<typeof NextLink>) {
-  return <NextLink prefetch={prefetch} {...props} />;
+export default function Link({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  const base = site.basePath.replace(/\/$/, "");
+  const target = base && href.startsWith("/") && !href.startsWith("//") && href !== base && !href.startsWith(`${base}/`) ? `${base}${href}` : href;
+  return <a href={target} {...props} />;
 }

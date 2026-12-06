@@ -1,4 +1,3 @@
-import "server-only";
 
 import type {
   AnyBulkWriteOperation,
@@ -12,14 +11,14 @@ import type {
   WithId,
 } from "mongodb";
 
-import type { Article, Fixture, HistoricalMatch, Standings, StatBoard } from "@/lib/types";
+import type { Article, Club, Fixture, HistoricalMatch, Standings, StatBoard } from "@/lib/types";
 
 /**
  * Armazenamento do King's Sports.
  *
  * Tudo fica em UMA coleção (`sports`, ou MONGODB_COLLECTION) dentro do banco da
  * King's Newsletter. Cada documento tem um campo `type` que separa os tipos:
- * fixture, standings, history, api_usage, ingest_run, kv, crest, stats e article.
+ * fixture, standings, history, api_usage, ingest_run, kv, crest, stats, article e club.
  * O portal nunca lê nem escreve nas coleções da Newsletter.
  *
  * Quem escreve aqui é a coleta, que roda no worker da King's Newsletter
@@ -45,6 +44,8 @@ export type StandingsDoc = Omit<Standings, "updatedAt"> & {
   _id: string; // "table:<competição>:<grupo>"
   updatedAt: Date;
 };
+
+export type ClubDoc = Omit<Club, "id"> & { _id: string };
 
 export type HistoryDoc = HistoricalMatch & {
   _id: string; // "fdcouk:…"
@@ -99,7 +100,8 @@ type DocType =
   | "kv"
   | "crest"
   | "stats"
-  | "article";
+  | "article"
+  | "club";
 
 /**
  * Visão de um tipo dentro da coleção compartilhada: injeta `type` em toda
@@ -178,6 +180,7 @@ export function collections(db: Db) {
     articles: new TypedView<ArticleDoc>(shared, "article"),
     fixtures: new TypedView<FixtureDoc>(shared, "fixture"),
     standings: new TypedView<StandingsDoc>(shared, "standings"),
+    clubs: new TypedView<ClubDoc>(shared, "club"),
     history: new TypedView<HistoryDoc>(shared, "history"),
     apiUsage: new TypedView<ApiUsageDoc>(shared, "api_usage"),
     ingestRuns: new TypedView<IngestRunDoc>(shared, "ingest_run"),
@@ -215,4 +218,9 @@ export function standingsFromDoc(doc: WithId<StandingsDoc> & { type?: string }):
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _id, updatedAt, type, ...rest } = doc;
   return { ...rest, updatedAt: updatedAt.toISOString() };
+}
+
+export function clubFromDoc(doc: WithId<ClubDoc> & { type?: string; createdAt?: Date; updatedAt?: Date }): Club {
+  const { _id, type, createdAt, updatedAt, ...rest } = doc;
+  return { ...rest, id: _id.replace(/^club:/, "") };
 }

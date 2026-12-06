@@ -1,13 +1,14 @@
 import { ArrowRight, BookOpenCheck, Calculator, Gamepad2, Lightbulb, ListChecks, Scale, ScrollText, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import type { Metadata } from "@/lib/metadata";
+import { notFound } from "@/lib/not-found";
 
 import { ExplainerCard } from "@/components/explainer/explainer-card";
 import { MarkRead } from "@/components/explainer/mark-read";
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
 import { Quiz } from "@/components/explainer/quiz";
 import { Container } from "@/components/ui/icons";
+import { Island } from "@/lib/island";
 import Link from "@/components/ui/link";
 import { explainers, getExplainer } from "@/lib/explainers";
 import { buildMetadata } from "@/lib/seo";
@@ -70,7 +71,7 @@ export default async function ExplainerPage({ params }: { params: Params }) {
 
   return (
     <article>
-      <MarkRead slug={e.slug} />
+      <Island id="mark-read" props={{ slug: e.slug }}><MarkRead slug={e.slug} /></Island>
       <div className="border-b border-line-soft">
         <Container className="max-w-3xl pb-10 pt-8 sm:pt-12">
           <nav aria-label="Trilha" className="mb-5 text-sm text-mist-500">
@@ -168,7 +169,7 @@ export default async function ExplainerPage({ params }: { params: Params }) {
         </Block>
 
         <Block id="teste-rapido" icon={BookOpenCheck} title="Teste rápido">
-          <Quiz slug={e.slug} questions={e.quiz} />
+          <Island id="quiz" props={{ slug: e.slug, questions: e.quiz }}><Quiz slug={e.slug} questions={e.quiz} /></Island>
         </Block>
 
         {e.simulator ? (

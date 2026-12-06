@@ -2,7 +2,6 @@
 
 import { Newspaper } from "lucide-react";
 import Link from "@/components/ui/link";
-import { usePathname } from "next/navigation";
 
 import { Container, KingsLogo } from "@/components/ui/icons";
 import { LinkPending } from "@/components/ui/link-pending";
@@ -10,8 +9,7 @@ import { NavIcon } from "@/components/ui/nav-icon";
 import { isActive } from "@/components/layout/bottom-nav";
 import { primaryNav, secondaryNav, site } from "@/lib/site";
 
-export function SiteHeader() {
-  const pathname = usePathname() ?? "/";
+export function SiteHeader({ pathname = "/" }: { pathname?: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line-soft bg-ink-950/95 backdrop-blur-md">
       <Container>

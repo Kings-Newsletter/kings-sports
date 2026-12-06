@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "@/lib/metadata";
 
 import { getCompetitions, getStandings } from "@/lib/data";
 import { explainers } from "@/lib/explainers";

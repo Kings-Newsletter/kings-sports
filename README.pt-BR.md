@@ -12,12 +12,12 @@ Um portal de esportes para o torcedor brasileiro: a programação do dia no fute
 
 <br>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Sports-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)](./LICENSE)
 [![CI](https://github.com/Kings-Newsletter/kings-sports/actions/workflows/ci.yml/badge.svg)](https://github.com/Kings-Newsletter/kings-sports/actions/workflows/ci.yml)
 [![Issues no GitHub](https://img.shields.io/github/issues/Kings-Newsletter/kings-sports?style=flat-square)](https://github.com/Kings-Newsletter/kings-sports/issues)
@@ -43,6 +43,13 @@ Um portal de esportes para o torcedor brasileiro: a programação do dia no fute
 - [Como contribuir](#como-contribuir)
 - [Licença](#licença)
 
+## Runtime e deploy
+
+O portal é servido por Node.js e Express. O arquivo de entrada é `index.js`,
+compatível com ShardCloud. `npm run build` gera `public/site.css` e
+`public/client.js` explicitamente; `npm start` e o servidor da hospedagem não
+executam Vite, Next ou compilação no startup. Veja [docs/deploy.md](./docs/deploy.md).
+
 ## Sobre
 
 O King's Sports é o braço esportivo da [King's Newsletter](https://kingsnewsletter.com), com identidade visual própria. Funciona como o caderno de esportes de um jornal: a home abre com os jogos do dia numa linha do tempo, o placar se atualiza durante as partidas, e cada time, seleção, jogador e piloto tem uma ficha com fotos.
@@ -54,7 +61,7 @@ A interface é em português do Brasil e o endereço planejado é **kingsnewslet
 ## Funcionalidades
 
 - **Guia do dia**: todos os jogos e sessões do dia numa linha do tempo por hora, com a linha do "agora", o próximo jogo em destaque com contagem regressiva e filtros por dia (ontem, hoje, amanhã) e por esporte.
-- **Sem placar ao vivo**: jogo em andamento aparece só como "Em andamento"; o placar é publicado depois do fim.
+- **Placar ao vivo**: jogos em andamento mostram o placar e o relógio recebidos da fonte; eventos também exibem resultados parciais.
 - **Resultados e calendário**: resultados recentes e o calendário da temporada inteira, agrupados por dia.
 - **Tabelas e estatísticas**: classificações, artilharia, assistências e líderes da NBA e da NFL.
 - **Página da partida**: lances, estatísticas dos times, escalações e destaques.
@@ -87,7 +94,7 @@ Nenhum valor é inventado. Quando uma fonte não responde, a página mostra um e
 | Estilo | Tailwind CSS 4 com tokens de design, fontes WOFF2 hospedadas localmente (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Ícones | Lucide |
 | Servidor | Server components do Next.js; o portal só lê do banco |
-| Coleta de dados | Roda no King's Worker (`kings-worker`), fora da Vercel |
+| Coleta de dados | Roda no King's Worker (`kings-worker`), separado deste portal |
 | Dados | MongoDB (driver oficial para Node.js), coleção única `sports` |
 | Qualidade | TypeScript, GitHub Actions |
 
@@ -122,7 +129,8 @@ Nenhum valor é inventado. Quando uma fonte não responde, a página mostra um e
 │   └── f1-media.ts          # Imagens oficiais da F1: carros e circuitos
 ├── content/                 # Curadoria editorial e migração legada de notícias (JSON)
 ├── .github/workflows/ci.yml # Checagem de tipos e build
-└── vercel.json              # Configurações do projeto na Vercel
+├── index.js                 # Entrada da aplicação Express
+└── .shardcloud              # Configuração do deploy na ShardCloud
 ```
 
 ## Como começar
@@ -147,15 +155,16 @@ Preencha o `.env` (veja abaixo) e inicie o servidor de desenvolvimento:
 npm run dev
 ```
 
-Abra [http://localhost:3000/sports](http://localhost:3000/sports).
+Execute `npm run build` uma vez para gerar os assets e abra
+[http://localhost:3000/sports](http://localhost:3000/sports). O servidor não compila no startup.
 
 ### Comandos
 
 | Comando | Descrição |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção, incluindo a checagem de tipos |
-| `npm run start` | Serve o build de produção |
+| `npm run build` | Gera CSS Tailwind e bundle dos componentes interativos |
+| `npm run start` | Inicia Express na porta `PORT` ou 80 |
 | `npm run typecheck` | Só a checagem de tipos |
 | `npm run import:history -- caminho/BRA.csv` | Importa o histórico de resultados do Brasileirão |
 | `npm run import:news` | Migra `content/noticias.json` para a coleção do portal, sem remover artigos existentes |
@@ -164,17 +173,19 @@ Abra [http://localhost:3000/sports](http://localhost:3000/sports).
 
 | Variável | Obrigatória | Descrição |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Em produção | URL pública, usada em canonical, Open Graph e sitemap (padrão `https://kingsnewsletter.com/sports`). |
-| `NEXT_PUBLIC_BASE_PATH` | Não | Caminho base (padrão `/sports`). Use `""` para servir na raiz. |
+| `SITE_URL` | Em produção | URL pública, usada em canonical, Open Graph e sitemap. |
+| `BASE_PATH` | Não | Caminho base do portal (padrão `/sports`). |
+| `PORT` | Não | Porta HTTP; padrão 80 em produção e 3000 no desenvolvimento. |
 | `MONGODB_URI` | Para notícias e dados esportivos | String de conexão do MongoDB. Só no servidor. |
+| `SPORTS_DATA_SOURCE` | Não | Usa MongoDB quando há URI; `files` força os snapshots JSON locais. |
 | `MONGODB_DB` | Para notícias e dados esportivos | Nome do banco. |
 | `MONGODB_COLLECTION` | Não | Coleção usada pelo portal (padrão `sports`). |
 
-Variáveis com o prefixo `NEXT_PUBLIC_` vão no JavaScript publicado. As do MongoDB não têm prefixo e nunca chegam ao navegador. As chaves e os tetos de chamadas dos provedores ficam configurados no worker, não aqui.
+As variáveis de ambiente são lidas no servidor. As do MongoDB nunca chegam ao navegador. As chaves e os tetos de chamadas dos provedores ficam configurados no worker, não aqui.
 
 ## Coleta de dados
 
-As páginas só leem do banco, então os limites dos provedores nunca dependem do número de visitas. Toda a coleta roda no King's Worker (`kings-worker`, em `src/sports`), um serviço que fica no ar 24 horas por dia. Assim o portal não dispara crons nem execuções serverless na Vercel.
+As páginas só leem do banco, então os limites dos provedores nunca dependem do número de visitas. Toda a coleta roda no King's Worker (`kings-worker`, em `src/sports`), um serviço que fica no ar 24 horas por dia.
 
 | Job | Quando roda | O que faz |
 | --- | --- | --- |
@@ -218,7 +229,7 @@ O GitHub Actions roda a checagem de tipos e o build de produção no Node.js 20 
 
 ## Deploy
 
-O projeto está pronto para a [Vercel](https://vercel.com/). Cadastre `NEXT_PUBLIC_SITE_URL`, `MONGODB_URI` e `MONGODB_DB` em **Settings → Environment Variables** antes do deploy. O portal não tem crons: a coleta de dados roda no worker. Para servir o portal em `kingsnewsletter.com/sports`, é preciso um rewrite no projeto que responde por `kingsnewsletter.com`. O passo a passo (projeto na Vercel, variáveis, rewrite e ajustes da Cloudflare) está em [docs/deploy.md](./docs/deploy.md).
+O projeto usa Node.js e Express e está configurado para iniciar no ShardCloud pelo `index.js`. Configure `SITE_URL` e as variáveis do MongoDB no painel. Publique junto os arquivos já gerados em `public/`; o start não compila a aplicação. Consulte [docs/deploy.md](./docs/deploy.md) para o procedimento.
 
 ## Como contribuir
 

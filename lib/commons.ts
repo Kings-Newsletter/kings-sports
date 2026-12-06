@@ -1,4 +1,4 @@
-import "server-only";
+import { fetchCached } from "@/lib/fetch-cache";
 
 /**
  * Fotos de atletas e pilotos do Wikimedia Commons.
@@ -70,11 +70,10 @@ async function queryWikidata(names: string[]): Promise<Map<string, Candidate[]>>
 
   const result = new Map<string, Candidate[]>();
   try {
-    const response = await fetch(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`, {
+    const response = await fetchCached(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`, {
       headers: { "User-Agent": USER_AGENT, Accept: "application/sparql-results+json" },
-      next: { revalidate: WEEK },
       signal: AbortSignal.timeout(15_000),
-    });
+    }, WEEK);
     if (!response.ok) {
       console.warn(`[commons] Wikidata respondeu ${response.status}`);
       return result;
@@ -153,11 +152,10 @@ export async function commonsInfo(files: string[], width: number): Promise<Map<s
         "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo" +
         `&iiprop=url|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&iiurlwidth=${width}` +
         `&titles=${encodeURIComponent(titles)}`;
-      const response = await fetch(url, {
+      const response = await fetchCached(url, {
         headers: { "User-Agent": USER_AGENT },
-        next: { revalidate: WEEK },
         signal: AbortSignal.timeout(15_000),
-      });
+      }, WEEK);
       if (!response.ok) {
         console.warn(`[commons] Commons respondeu ${response.status}`);
         continue;

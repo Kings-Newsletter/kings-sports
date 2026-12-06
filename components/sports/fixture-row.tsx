@@ -24,7 +24,6 @@ const barColor: Record<Fixture["status"], string> = {
 /** Selo de status: "Em andamento", "Fim", "Adiado"… */
 export function StatusPill({ fixture }: { fixture: Fixture }) {
   if (fixture.status === "live") {
-    // Sem placar ao vivo no portal: o jogo só aparece como em andamento.
     // A animação (anel pulsando) é só CSS e respeita "reduzir movimento".
     return (
       <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[3px] bg-live-500/15 px-1.5 py-0.5 font-display text-[0.8125rem] font-bold leading-none text-live-400">
@@ -32,7 +31,7 @@ export function StatusPill({ fixture }: { fixture: Fixture }) {
           <span className="absolute inline-flex size-full rounded-full bg-live-400 opacity-75 motion-safe:animate-ping" />
           <span className="relative inline-flex size-1.5 rounded-full bg-live-400" />
         </span>
-        Em andamento
+        {fixture.clock ? `Em andamento · ${fixture.clock}` : "Em andamento"}
       </span>
     );
   }

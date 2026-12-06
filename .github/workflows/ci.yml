@@ -30,9 +30,6 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      # Without MONGODB_URI the portal runs in file mode (reads /content),
-      # so the build needs no database or API keys.
+      # Generates the static CSS and interactive browser bundle.
       - name: Build
         run: npm run build
-        env:
-          NEXT_TELEMETRY_DISABLED: 1

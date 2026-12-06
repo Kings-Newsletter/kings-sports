@@ -1,6 +1,5 @@
-import "server-only";
-
 import { getLeague } from "@/lib/catalog";
+import { fetchCached } from "@/lib/fetch-cache";
 
 /**
  * Perfis de atleta e de time, lidos sob demanda da ESPN (mesma API pública
@@ -12,7 +11,7 @@ const SITE = "https://site.api.espn.com/apis/site/v2/sports";
 
 async function getJson<T>(url: string, revalidate: number): Promise<T | null> {
   try {
-    const response = await fetch(url, { next: { revalidate }, signal: AbortSignal.timeout(10_000) });
+    const response = await fetchCached(url, { signal: AbortSignal.timeout(10_000) }, revalidate);
     if (!response.ok) return null;
     return (await response.json()) as T;
   } catch {

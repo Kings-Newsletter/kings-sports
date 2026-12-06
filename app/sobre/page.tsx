@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { Container } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";

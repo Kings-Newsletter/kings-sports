@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { ExplainerCard } from "@/components/explainer/explainer-card";
 import { NewsletterBox } from "@/components/explainer/newsletter-box";

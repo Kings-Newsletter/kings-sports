@@ -1,6 +1,5 @@
-import "server-only";
-
 import { catalog, getCatalogEntry } from "@/lib/catalog";
+import { fetchCached } from "@/lib/fetch-cache";
 import { getCommonsPhotos, type CommonsPhoto } from "@/lib/commons";
 import { getStandings, getStatBoards } from "@/lib/data";
 import { driverHref } from "@/lib/slugs";
@@ -140,9 +139,10 @@ type EspnTeamList = {
 
 export async function getNationalTeams(): Promise<TeamCard[]> {
   try {
-    const response = await fetch(
+    const response = await fetchCached(
       `https://site.api.espn.com/apis/site/v2/sports/${NATIONAL_ESPN_PATH}/teams?lang=pt&region=br`,
-      { next: { revalidate: 86_400 }, signal: AbortSignal.timeout(10_000) },
+      { signal: AbortSignal.timeout(10_000) },
+      86_400,
     );
     if (!response.ok) return [];
     const data = (await response.json()) as EspnTeamList;

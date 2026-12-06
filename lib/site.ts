@@ -9,16 +9,18 @@ export const site = {
   tagline: "O esporte explicado do jeito que você entende",
   description:
     "O esporte explicado de verdade, como extensão da King's Newsletter: regras, formatos de competição e números do futebol, NBA, NFL e Fórmula 1, com tabelas, jogos do dia e fichas de times e pilotos.",
-  newsletterUrl: process.env.NEXT_PUBLIC_NEWSLETTER_URL ?? "https://kingsnewsletter.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kingsnewsletter.com/sports",
+  newsletterUrl: (typeof process !== "undefined" ? process.env.NEWSLETTER_URL : undefined) ?? "https://kingsnewsletter.com",
+  url: (typeof process !== "undefined" ? process.env.SITE_URL : undefined) ?? "https://kingssports.shardweb.app/sports",
+  assetBaseUrl:
+    (typeof process !== "undefined" ? process.env.ASSET_BASE_URL : undefined) ??
+    ((typeof process !== "undefined" && process.env.NODE_ENV === "development") ? "" : "https://kingssports.shardweb.app/sports"),
   basePath:
-    process.env.NEXT_PUBLIC_BASE_PATH === undefined
-      ? "/sports"
-      : process.env.NEXT_PUBLIC_BASE_PATH,
+    (typeof document !== "undefined" ? document.documentElement.dataset.basePath : undefined) ??
+      (typeof process !== "undefined" ? process.env.BASE_PATH : undefined) ?? "/sports",
   locale: "pt-BR",
   lang: "pt-BR",
   editorialEmail:
-    process.env.NEXT_PUBLIC_EDITORIAL_EMAIL ?? "editorial@kingsnewsletter.com",
+    (typeof process !== "undefined" ? process.env.EDITORIAL_EMAIL : undefined) ?? "editorial@kingsnewsletter.com",
   foundingYear: 2026,
 } as const;
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { DayRail } from "@/components/sports/day-rail";
 import { FixtureGroups } from "@/components/sports/fixture-groups";
@@ -6,7 +6,7 @@ import { SportFilter } from "@/components/sports/sport-filter";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
-import { getRecentResults } from "@/lib/data";
+import { getFixtures, getRecentResults } from "@/lib/data";
 import { buildMetadata } from "@/lib/seo";
 import { toLocalYmd } from "@/lib/dates";
 import { getSport } from "@/lib/sports";
@@ -46,7 +46,17 @@ export default async function ResultsPage({ searchParams }: { searchParams: Sear
   const current = getSport(sport);
   const racing = current?.slug === "automobilismo";
 
-  const finished = await getRecentResults(120, sport);
+  const [live, finished] = await Promise.all([
+    getFixtures({
+      sport,
+      status: "live",
+      from: new Date(Date.now() - 24 * 60 * 60 * 1000),
+      to: new Date(Date.now() + 12 * 60 * 60 * 1000),
+      order: "desc",
+      limit: 100,
+    }),
+    getRecentResults(120, sport),
+  ]);
 
   return (
     <Container>
@@ -63,6 +73,12 @@ export default async function ResultsPage({ searchParams }: { searchParams: Sear
       </PageHeader>
 
       <div className="space-y-10 py-10 sm:py-12">
+        {live.length > 0 ? (
+          <section aria-label="Partidas em andamento">
+            <h2 className="mb-4 font-display text-lg font-bold text-live-400">Em andamento</h2>
+            <FixtureGroups fixtures={live} />
+          </section>
+        ) : null}
         <section>
           <h2 className="mb-4 font-display text-lg font-bold text-mist-50">Últimos resultados</h2>
           {finished.length > 0 ? (

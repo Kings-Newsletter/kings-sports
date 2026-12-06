@@ -1,11 +1,12 @@
 import brazilMap from "@svg-maps/brazil";
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
 import { ClubMap } from "@/components/sports/club-map";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
+import { Island } from "@/lib/island";
 import { UF_NAMES } from "@/lib/clubs";
 import { getClubs } from "@/lib/data";
 import { buildMetadata } from "@/lib/seo";
@@ -39,7 +40,9 @@ export default async function MapPage() {
         {clubs.length === 0 ? (
           <EmptyState title="Clubes ainda não carregados" description="Os clubes vêm do banco de dados a cada publicação do site." />
         ) : (
-          <ClubMap viewBox={brazil.viewBox} locations={brazil.locations} clubs={clubs} stateNames={UF_NAMES} />
+          <Island id="club-map" props={{ viewBox: brazil.viewBox, locations: brazil.locations, clubs, stateNames: UF_NAMES }}>
+            <ClubMap viewBox={brazil.viewBox} locations={brazil.locations} clubs={clubs} stateNames={UF_NAMES} />
+          </Island>
         )}
         <NewsletterBox />
       </Container>

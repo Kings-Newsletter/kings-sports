@@ -1,7 +1,6 @@
 "use client";
 
 import { GraduationCap, Grid2x2, Home, ListOrdered, Trophy, X, type LucideIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import Link from "@/components/ui/link";
@@ -36,8 +35,7 @@ export function isActive(href: string, pathname: string) {
  * - Lei de Fitts: alvos grandes (a largura dividida em cinco, 64 px de altura)
  *   na base da tela, e o painel em grade de três colunas com blocos de 76 px.
  */
-export function BottomNav() {
-  const pathname = usePathname() ?? "/";
+export function BottomNav({ pathname = "/" }: { pathname?: string }) {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLButtonElement>(null);

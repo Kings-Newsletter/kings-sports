@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
+import { Island } from "@/lib/island";
 import { F1Calculator, type F1Session } from "@/components/sim/f1-calculator";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
@@ -46,7 +47,9 @@ export default async function F1Page() {
         }
       />
       <Container className="grid max-w-4xl gap-10 py-10 sm:py-14">
-        <F1Calculator drivers={drivers} sessions={sessions} />
+        <Island id="f1-calculator" props={{ drivers, sessions }}>
+          <F1Calculator drivers={drivers} sessions={sessions} />
+        </Island>
         <p className="text-sm text-mist-400">
           Entenda a pontuação no{" "}
           <Link href="/explica/formula-1-pontos" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">

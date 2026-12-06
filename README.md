@@ -12,12 +12,12 @@ A sports portal for Brazilian fans: the day's schedule across football, the NBA,
 
 <br>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Sports-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
 [![CI](https://github.com/Kings-Newsletter/kings-sports/actions/workflows/ci.yml/badge.svg)](https://github.com/Kings-Newsletter/kings-sports/actions/workflows/ci.yml)
 [![GitHub issues](https://img.shields.io/github/issues/Kings-Newsletter/kings-sports?style=flat-square)](https://github.com/Kings-Newsletter/kings-sports/issues)
@@ -54,7 +54,7 @@ The interface is in Brazilian Portuguese and is planned to be served at **kingsn
 ## Features
 
 - **Daily guide** — every game and session of the day on an hourly timeline, with a "now" line, the next game highlighted with a countdown, and filters by day (yesterday, today, tomorrow) and sport.
-- **No live scores** — games in progress show only "In progress"; the score is published after the final whistle.
+- **Live scores** — games in progress show the score and clock received from the source; events can also show partial results.
 - **Results and calendar** — recent results and the full season calendar, grouped by day.
 - **Standings and statistics** — league tables, top scorers, assists, and NBA and NFL leaders.
 - **Match pages** — play-by-play, team statistics, line-ups, and leaders.
@@ -87,7 +87,7 @@ No value is invented. When a source does not respond, the page shows an empty st
 | Styling | Tailwind CSS 4 with design tokens, locally hosted WOFF2 fonts (Space Grotesk, IBM Plex Sans, IBM Plex Mono) |
 | Icons | Lucide |
 | Server | Next.js server components; the portal only reads from the database |
-| Data collection | Runs in the King's Worker (`kings-worker`), outside Vercel |
+| Data collection | Runs in the King's Worker (`kings-worker`), separate from this portal |
 | Data | MongoDB (official Node.js driver), single `sports` collection |
 | Quality | TypeScript, GitHub Actions |
 
@@ -122,7 +122,8 @@ No value is invented. When a source does not respond, the page shows an empty st
 │   └── f1-media.ts          # Official F1 car and circuit images
 ├── content/                 # Editorial curation and legacy news import (JSON)
 ├── .github/workflows/ci.yml # Type check and build
-└── vercel.json              # Vercel project settings
+├── index.js                 # Express application entry point
+└── .shardcloud              # ShardCloud deployment settings
 ```
 
 ## Getting started
@@ -147,15 +148,16 @@ Fill in `.env` (see below), then start the development server:
 npm run dev
 ```
 
-Open [http://localhost:3000/sports](http://localhost:3000/sports).
+Run `npm run build` once to generate browser assets, then open
+[http://localhost:3000/sports](http://localhost:3000/sports). Starting the server does not compile the app.
 
 ### Scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Production build, including the type check |
-| `npm run start` | Serve the production build |
+| `npm run build` | Generates Tailwind CSS and interactive component bundle |
+| `npm run start` | Starts Express on `PORT` or port 80 |
 | `npm run typecheck` | Type check only |
 | `npm run import:history -- path/BRA.csv` | Import historical Brasileirão results |
 | `npm run import:news` | Migrate `content/noticias.json` into the portal collection without deleting existing articles |
@@ -164,17 +166,19 @@ Open [http://localhost:3000/sports](http://localhost:3000/sports).
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | In production | Public URL, used for canonical links, Open Graph, and the sitemap (default `https://kingsnewsletter.com/sports`). |
-| `NEXT_PUBLIC_BASE_PATH` | No | Base path (default `/sports`). Use `""` to serve at the root. |
+| `SITE_URL` | In production | Public URL, used for canonical links, Open Graph, and the sitemap. |
+| `BASE_PATH` | No | Base path (default `/sports`). |
+| `PORT` | No | HTTP port; defaults to 80 in production and 3000 in development. |
 | `MONGODB_URI` | For news and sports data | MongoDB connection string. Server only. |
+| `SPORTS_DATA_SOURCE` | No | Uses MongoDB when the URI exists; set `files` to use local JSON snapshots. |
 | `MONGODB_DB` | For news and sports data | Database name. |
 | `MONGODB_COLLECTION` | No | Collection used by the portal (default `sports`). |
 
-Variables prefixed with `NEXT_PUBLIC_` are embedded in the published JavaScript. MongoDB variables have no prefix and never reach the browser. Provider keys and call budgets are configured in the worker, not here.
+Environment variables are read on the server. MongoDB variables never reach the browser. Provider keys and call budgets are configured in the worker, not here.
 
 ## Data collection
 
-Pages only read from the database, so provider limits never depend on traffic. All collection runs in the King's Worker (`kings-worker`, under `src/sports`), a service that stays online 24/7, so the portal triggers no cron jobs or serverless invocations on Vercel.
+Pages only read from the database, so provider limits never depend on traffic. All collection runs in the King's Worker (`kings-worker`, under `src/sports`), a service that stays online 24/7.
 
 | Job | Schedule | What it does |
 | --- | --- | --- |
@@ -218,7 +222,7 @@ GitHub Actions runs the type check and production build on Node.js 20 and 22 on 
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com/). Add `NEXT_PUBLIC_SITE_URL`, `MONGODB_URI`, and `MONGODB_DB` under **Settings → Environment Variables** before deploying. The portal has no cron jobs: data collection runs in the worker. Serving the portal at `kingsnewsletter.com/sports` requires a rewrite in the project behind `kingsnewsletter.com`. The step-by-step guide (Vercel project, environment variables, rewrite, and Cloudflare settings) is in [docs/deploy.md](./docs/deploy.md) (Portuguese).
+The project uses Node.js and Express and is configured to start on ShardCloud through `index.js`. Set `SITE_URL` and the MongoDB variables in the dashboard. Include the generated files in `public/`; startup does not build or compile the app. See [docs/deploy.md](./docs/deploy.md).
 
 ## Contributing
 
