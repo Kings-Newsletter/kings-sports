@@ -1,86 +1,73 @@
 "use client";
 
-import { Newspaper } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import Link from "@/components/ui/link";
 
 import { Container, KingsLogo } from "@/components/ui/icons";
 import { LinkPending } from "@/components/ui/link-pending";
-import { NavIcon } from "@/components/ui/nav-icon";
-import { isActive } from "@/components/layout/bottom-nav";
-import { primaryNav, secondaryNav, site } from "@/lib/site";
+import { openExplore, PANEL_ID, toggleExplore, useExplore } from "@/components/layout/explore-store";
+import { FamilySwitcher } from "@/components/layout/family-kings";
+import { isActive, TOP_LINKS } from "@/components/layout/nav-data";
+import { site } from "@/lib/site";
 
+/**
+ * Navbar do King's Sports, no padrão comum da família Kings.
+ *
+ * - Acima de 900 px: logo, seções principais (menos links nas larguras
+ *   intermediárias), seletor "Família Kings", "Buscar" e "Menu", que abre o
+ *   painel Explorar (components/layout/explore-panel) sob a navbar.
+ * - Até 900 px: só a logo. A navegação fica na barra inferior
+ *   (components/layout/bottom-nav), que abre o mesmo painel.
+ */
 export function SiteHeader({ pathname = "/" }: { pathname?: string }) {
+  const { open } = useExplore();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line-soft bg-ink-950/95 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50 border-b border-line-soft bg-ink-950/95 backdrop-blur-md">
       <Container>
-        <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="group flex min-w-0 items-center gap-2.5 leading-none" aria-label={`${site.name}, página inicial`}>
+        <div className="flex h-16 items-center gap-4">
+          <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2.5 leading-none" aria-label={`${site.name}, página inicial`}>
             <KingsLogo className="size-9 shrink-0" />
             <LinkPending />
             <span className="flex min-w-0 flex-col">
               <span className="truncate font-display text-[1.5rem] font-extrabold uppercase leading-none tracking-wide text-mist-50">
                 King&apos;s Sports
               </span>
-              <span className="mt-1 hidden truncate text-[0.75rem] text-mist-500 sm:block">{site.tagline}</span>
+              <span className="site-tagline mt-1 truncate text-[0.75rem] text-mist-500">{site.tagline}</span>
             </span>
           </Link>
 
-          {/* Em telas menores a navegação fica na barra inferior (components/layout/bottom-nav). */}
-          <a
-            href={site.newsletterUrl}
-            className="hidden shrink-0 items-center gap-2 rounded-[6px] border border-line px-3 py-2 text-sm font-semibold text-mist-200 transition-colors hover:border-flood-500/60 hover:text-flood-300 sm:inline-flex"
-          >
-            <Newspaper className="size-4" aria-hidden="true" />
-            Newsletter
-          </a>
-        </div>
-      </Container>
-
-      {/* Seções principais: barra própria, com ícones, em telas largas */}
-      <div className="hidden border-t border-line-soft xl:block">
-        <Container>
-          <nav aria-label="Navegação principal" className="flex items-center justify-between gap-6">
-            <ul className="flex items-center gap-1">
-              {primaryNav.map((item) => {
-                const active = isActive(item.href, pathname);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`relative flex items-center gap-2 whitespace-nowrap px-3 py-3 font-display text-[1.05rem] font-bold transition-colors ${
-                        active ? "text-mist-50" : "text-mist-300 hover:text-mist-50"
-                      }`}
-                    >
-                      <span className={`grid size-4 place-items-center ${active ? "text-flood-400" : "text-mist-500"}`}>
-                        <LinkPending>
-                          <NavIcon href={item.href} className="size-4" />
-                        </LinkPending>
-                      </span>
-                      {item.label}
-                      {active ? <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-flood-500" /> : null}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <ul className="flex items-center gap-4 text-sm text-mist-500">
-              {secondaryNav.slice(0, 4).map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href, pathname) ? "page" : undefined}
-                    className={`whitespace-nowrap transition-colors hover:text-flood-300 ${isActive(item.href, pathname) ? "text-flood-300" : ""}`}
-                  >
-                    {item.label}
-                    <LinkPending />
+          <nav className="topnav" aria-label="Navegação principal">
+            <ul>
+              {TOP_LINKS.map(({ href, label, tier }) => (
+                <li key={href} data-tier={tier}>
+                  <Link href={href} aria-current={isActive(href, pathname) ? "page" : undefined}>
+                    {label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-        </Container>
-      </div>
+
+          <div className="topnav-actions">
+            <FamilySwitcher />
+            <button type="button" className="nav-button" onClick={(event) => openExplore(event.currentTarget, true)}>
+              <Search aria-hidden="true" size={16} />
+              Buscar
+            </button>
+            <button
+              type="button"
+              className="nav-button nav-button-solid"
+              aria-expanded={open}
+              aria-controls={PANEL_ID}
+              onClick={(event) => toggleExplore(event.currentTarget)}
+            >
+              {open ? <X aria-hidden="true" size={16} /> : <Menu aria-hidden="true" size={16} />}
+              {open ? "Fechar" : "Menu"}
+            </button>
+          </div>
+        </div>
+      </Container>
     </header>
   );
 }

@@ -477,22 +477,500 @@
   }
 }
 
-/* ---------- Barra de navegação inferior (celular e tablet) ----------
-   Mesmo padrão do King's Economy. Aparece no mesmo ponto em que o menu do
-   topo some (xl, 80rem). */
+/* ---------- Navegação: padrão comum da família Kings ----------
+   Navbar do computador acima de 900 px; barra inferior com o botão
+   "Explorar" até 900 px. Os dois abrem o mesmo painel (#explorar-painel).
+   Cores e fontes são as do King's Sports. */
 
-.bottom-nav,
-.bottom-scrim {
+:root {
+  --header-h: 65px;
+  --bottom-nav-h: 64px;
+  /* Espaço que elementos fixos no rodapé devem deixar para a barra inferior. */
+  --bottom-nav-space: 0px;
+}
+
+/* Navbar (computador) */
+.site-tagline {
   display: none;
 }
 
-@media (max-width: 79.99rem) {
+.topnav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+
+.topnav ul {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.topnav li[data-tier="2"],
+.topnav li[data-tier="3"],
+.topnav li[data-tier="4"] {
+  display: none;
+}
+
+.topnav a {
+  position: relative;
+  display: block;
+  padding: 0.6rem 0.75rem;
+  color: var(--color-mist-300);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+/* Sublinhado que cresce da esquerda no hover; fica cheio na seção atual. */
+.topnav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-flood-500);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topnav a:hover,
+.topnav a[aria-current="page"] {
+  color: var(--color-mist-50);
+}
+
+.topnav a:hover::after,
+.topnav a:focus-visible::after,
+.topnav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.topnav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.nav-button,
+.family-switch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.375rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-mist-200);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.nav-button:hover,
+.family-switch-button:hover {
+  border-color: color-mix(in oklab, var(--color-flood-500) 60%, var(--color-line));
+  color: var(--color-flood-300);
+}
+
+.nav-button-solid {
+  border-color: var(--color-flood-500);
+  background: var(--color-flood-500);
+  color: #fff;
+}
+
+.nav-button-solid:hover {
+  border-color: var(--color-flood-600);
+  background: var(--color-flood-600);
+  color: #fff;
+}
+
+/* Seletor "Família Kings": botão sem moldura, mais discreto que os outros. */
+.family-switch {
+  position: relative;
+}
+
+.family-switch-button {
+  border-color: transparent;
+  color: var(--color-mist-400);
+}
+
+.family-switch-chevron {
+  transition: transform 200ms ease;
+}
+
+.family-switch-button[aria-expanded="true"] {
+  color: var(--color-mist-50);
+}
+
+.family-switch-button[aria-expanded="true"] .family-switch-chevron {
+  transform: rotate(180deg);
+}
+
+.family-switch-pop {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 70;
+  width: 19rem;
+  padding: 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-ink-850);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.7);
+}
+
+.family-switch-pop[hidden] {
+  display: none;
+}
+
+/* Lista da família (seletor e painel) */
+.family-list {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.family-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.65rem;
+  border-radius: 8px;
+  color: var(--color-mist-100);
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.family-list a:hover {
+  background: rgb(37 99 235 / 0.14);
+}
+
+.family-list a[aria-current="page"] {
+  background: rgb(37 99 235 / 0.18);
+}
+
+.family-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  background: var(--color-ink-700);
+  color: var(--color-flood-300);
+}
+
+.family-list a[aria-current="page"] .family-icon {
+  background: var(--color-flood-500);
+  color: #fff;
+}
+
+.family-text {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+}
+
+.family-text strong {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-mist-50);
+}
+
+.family-text span {
+  overflow: hidden;
+  color: var(--color-mist-400);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.family-here {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-flood-300);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.family-arrow {
+  flex-shrink: 0;
+  color: var(--color-mist-500);
+}
+
+.family-list-compact .family-here {
+  font-size: 0.6875rem;
+}
+
+/* Painel Explorar: no computador, cai sob a navbar */
+.explore-scrim {
+  display: none;
+}
+
+.explore-panel {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--header-h);
+  z-index: 55;
+  max-height: calc(100dvh - var(--header-h) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-flood-500) 5%, var(--color-ink-900));
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.75);
+}
+
+.explore-panel[hidden] {
+  display: none;
+}
+
+/* Mesma largura e respiro do Container, para alinhar com a logo. */
+.explore-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2rem;
+}
+
+@media (min-width: 1024px) {
+  .explore-inner {
+    padding-inline: 2.5rem;
+  }
+}
+
+.explore-title {
+  display: none;
+}
+
+.explore-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 40rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-ink-950);
+  color: var(--color-mist-400);
+  transition: border-color 150ms ease;
+}
+
+.explore-search:focus-within {
+  border-color: var(--color-flood-400);
+}
+
+.explore-search input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-mist-50);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.explore-search input::placeholder {
+  color: var(--color-mist-500);
+}
+
+.explore-search-submit {
+  flex-shrink: 0;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 7px;
+  background: var(--color-flood-500);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explore-search-submit:hover {
+  background: var(--color-flood-600);
+}
+
+.explore-hint {
+  margin-top: 0.5rem;
+  color: var(--color-mist-500);
+  font-size: 0.8125rem;
+}
+
+.explore-kicker {
+  margin-bottom: 0.6rem;
+  color: var(--color-mist-500);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explore-chips-block {
+  display: none;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.explore-card {
+  padding: 1rem;
+  border: 1px solid var(--color-line-soft);
+  border-radius: 10px;
+  background: var(--color-ink-850);
+}
+
+.explore-grid > .explore-card {
+  margin: 0;
+}
+
+form + .explore-hint + .explore-card {
+  margin-top: 1.5rem;
+}
+
+.explore-family {
+  grid-column: 1 / -1;
+}
+
+.explore-family .family-list {
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.explore-list {
+  display: grid;
+  gap: 0.15rem;
+  list-style: none;
+}
+
+.explore-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 7px;
+  color: var(--color-mist-100);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.explore-list a svg {
+  flex-shrink: 0;
+  color: var(--color-flood-400);
+}
+
+.explore-list a:hover {
+  background: rgb(37 99 235 / 0.14);
+}
+
+.explore-list a[aria-current="page"] {
+  background: rgb(37 99 235 / 0.2);
+  color: var(--color-flood-300);
+}
+
+.explore-empty {
+  color: var(--color-mist-400);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explore-panel:not([hidden]) {
+    animation: explore-drop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .explore-panel.is-closing {
+    animation: explore-drop-out 180ms ease-in forwards;
+  }
+}
+
+@media (min-width: 901px) {
+  .explore-scrim {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 54;
+    display: block;
+    background: rgb(3 6 12 / 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .explore-scrim.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1000px) {
+  .topnav li[data-tier="2"] {
+    display: list-item;
+  }
+}
+
+@media (min-width: 1180px) {
+  .topnav li[data-tier="3"] {
+    display: list-item;
+  }
+}
+
+@media (min-width: 1320px) {
+  .topnav li[data-tier="4"] {
+    display: list-item;
+  }
+}
+
+/* No celular largo sobra espaço no topo: a linha de apoio volta sob o nome. */
+@media (min-width: 520px) and (max-width: 900px) {
+  .site-tagline {
+    display: block;
+  }
+}
+
+/* Barra inferior (celular) */
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 900px) {
   :root {
-    --bottom-nav-h: 64px;
+    --bottom-nav-space: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
   }
 
   body {
-    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--bottom-nav-space);
+  }
+
+  /* No topo, só a logo. */
+  .topnav,
+  .topnav-actions {
+    display: none;
   }
 
   .bottom-nav {
@@ -502,184 +980,241 @@
     display: block;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-top: 1px solid var(--color-line);
-    background: color-mix(in srgb, var(--color-ink-900) 92%, transparent);
+    background: color-mix(in srgb, var(--color-ink-900) 94%, transparent);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     box-shadow: 0 -6px 20px -14px rgb(0 0 0 / 0.6);
   }
 
-  .bottom-nav.is-open {
-    background: var(--color-ink-900);
-    border-radius: 18px 18px 0 0;
-  }
-
   .bottom-tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin: 0 auto;
     max-width: 40rem;
+    margin: 0 auto;
     list-style: none;
   }
 
   .bottom-tabs a,
-  .bottom-tabs button {
-    position: relative;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 0.15rem;
+  .bn-explore {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
     width: 100%;
     height: var(--bottom-nav-h);
     border: 0;
     background: none;
     color: var(--color-mist-400);
     font: inherit;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: color 150ms ease;
   }
 
-  .bottom-tabs a[aria-current="page"],
-  .bottom-tabs button[aria-expanded="true"],
-  .bottom-tabs button[data-section-active="true"] {
-    color: var(--color-flood-300);
-  }
-
-  /* Pílula atrás do ícone ativo, no estilo das barras de navegação dos sistemas. */
-  .bottom-tabs a[aria-current="page"] svg,
-  .bottom-tabs button[aria-expanded="true"] svg,
-  .bottom-tabs button[data-section-active="true"] svg {
-    padding: 0.2rem 1.1rem;
-    box-sizing: content-box;
-    border-radius: 999px;
-    background: rgb(37 99 235 / 0.22);
-  }
-
-  .bottom-tabs a:active svg,
-  .bottom-tabs button:active svg {
-    transform: scale(0.9);
-  }
-
-  .bottom-tabs svg {
-    transition:
-      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 150ms ease;
-  }
-
-  .bottom-nav a:focus-visible,
-  .bottom-nav button:focus-visible {
-    outline: 2px solid var(--color-flood-400);
-    outline-offset: -4px;
-    border-radius: 6px;
-  }
-
-  /* Painel "Mais": sobe colado à barra, em grade de alvos grandes. */
-  .bottom-more {
-    max-width: 40rem;
-    max-height: min(60vh, 26rem);
-    margin: 0 auto;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 0.9rem 1rem 0.6rem;
-    border-bottom: 1px solid var(--color-line-soft);
-  }
-
-  .bottom-more[hidden] {
-    display: none;
-  }
-
-  .bottom-more-title {
-    margin-bottom: 0.6rem;
-    color: var(--color-mist-500);
-    font-size: 0.75rem;
+  .bn-label {
+    font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1;
   }
 
-  .bottom-more ul {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-    list-style: none;
-  }
-
-  .bottom-more a {
+  /* Pílula atrás do ícone ativo. */
+  .bn-icon {
     display: grid;
     place-items: center;
-    align-content: center;
-    gap: 0.35rem;
-    min-height: 76px;
-    padding: 0.5rem 0.25rem;
-    border-radius: 8px;
-    background: var(--color-ink-800);
-    color: var(--color-mist-100);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: center;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
     transition:
       background-color 150ms ease,
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .bottom-more a svg {
-    color: var(--color-flood-400);
-  }
-
-  .bottom-more a[aria-current="page"] {
-    background: rgb(37 99 235 / 0.22);
+  .bottom-tabs a[aria-current="page"] {
     color: var(--color-flood-300);
   }
 
-  .bottom-more a:active {
-    transform: scale(0.96);
-    background: rgb(37 99 235 / 0.22);
+  .bottom-tabs a[aria-current="page"] .bn-icon {
+    background: rgb(37 99 235 / 0.24);
   }
 
-  @media (hover: hover) {
-    .bottom-more a:hover {
-      background: rgb(37 99 235 / 0.18);
-    }
+  .bottom-tabs a:active .bn-icon {
+    transform: scale(0.92);
   }
 
-  /* Fundo escurecido atrás do painel; o toque nele fecha (tratado no componente). */
-  .bottom-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 59;
+  /* Botão central: círculo azul-escuro da marca que sobressai da barra,
+     com um anel da cor do fundo da página. */
+  .bn-explore {
+    justify-content: flex-start;
+    color: var(--color-mist-200);
+  }
+
+  .bn-circle {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-top: -30px;
+    margin-bottom: 0.15rem;
+    border-radius: 999px;
+    background: var(--color-flood-600);
+    color: #fff;
+    box-shadow:
+      0 0 0 5px var(--color-ink-950),
+      0 8px 18px -4px rgb(29 78 216 / 0.6);
+    transition:
+      background-color 150ms ease,
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bn-circle svg {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bn-explore[aria-expanded="true"] .bn-circle {
+    background: var(--color-flood-700);
+  }
+
+  /* O "+" gira 135° e vira "×". */
+  .bn-explore[aria-expanded="true"] .bn-circle svg {
+    transform: rotate(135deg);
+  }
+
+  .bn-explore:active .bn-circle {
+    transform: scale(0.94);
+  }
+
+  .bottom-nav a:focus-visible,
+  .bn-explore:focus-visible {
+    outline: none;
+  }
+
+  .bottom-nav a:focus-visible .bn-icon,
+  .bn-explore:focus-visible .bn-circle {
+    outline: 2px solid var(--color-flood-400);
+    outline-offset: 2px;
+  }
+
+  /* Painel em tela cheia, acima do topo e abaixo da barra. */
+  html.explore-open,
+  html.explore-open body {
+    overflow: hidden;
+  }
+
+  .explore-panel {
+    inset: 0 0 var(--bottom-nav-space) 0;
+    top: 0;
+    max-height: none;
+    border-bottom: 0;
+    background: color-mix(in srgb, var(--color-flood-500) 7%, var(--color-ink-950));
+    box-shadow: none;
+  }
+
+  .explore-inner {
+    max-width: 40rem;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .explore-title {
     display: block;
-    background: rgb(3 6 12 / 0.55);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 0.9rem;
+    color: var(--color-mist-50);
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
   }
 
-  .bottom-scrim.is-open {
-    opacity: 1;
-    pointer-events: auto;
+  .explore-search-submit {
+    padding: 0 0.85rem;
+  }
+
+  .explore-chips-block {
+    display: block;
+    margin-top: 1.25rem;
+  }
+
+  .explore-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .explore-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-ink-850);
+    color: var(--color-mist-100);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .explore-chips a svg {
+    color: var(--color-flood-400);
+  }
+
+  .explore-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .explore-family {
+    grid-column: auto;
+  }
+
+  .explore-list a {
+    min-height: 2.75rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bottom-more:not([hidden]) {
-      animation: bottom-more-in 260ms cubic-bezier(0.32, 0.72, 0, 1);
+    .explore-panel:not([hidden]) {
+      animation-name: explore-rise;
+    }
+    .explore-panel.is-closing {
+      animation-name: explore-rise-out;
     }
   }
 }
 
-@keyframes bottom-more-in {
+@keyframes explore-drop {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(-8px);
   }
+}
+
+@keyframes explore-drop-out {
   to {
-    opacity: 1;
-    transform: none;
+    opacity: 0;
+    transform: translateY(-8px);
   }
+}
+
+@keyframes explore-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes explore-rise-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* No seletor compacto o selo vira só o visto (aria-current já anuncia o site atual). */
+.family-list-compact .family-here {
+  font-size: 0;
 }
