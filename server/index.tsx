@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync, statSync } from "node:fs";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -5,6 +7,27 @@ import { BottomNav } from "@/components/layout/bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Island } from "@/lib/island";
 import { site } from "@/lib/site";
+
+/**
+ * Versão de um arquivo de public/: os 10 primeiros caracteres do SHA-256 do
+ * conteúdo. Entra na URL como ?v=, e só essas URLs recebem cache de um ano
+ * (server.mjs). Fica guardada até o arquivo mudar, conferindo o mtime.
+ */
+const assetVersions = new Map<string, { mtimeMs: number; hash: string }>();
+function assetVersion(file: string): string {
+  const path = `public/${file}`;
+  try {
+    const { mtimeMs } = statSync(path);
+    const cached = assetVersions.get(file);
+    if (cached?.mtimeMs === mtimeMs) return cached.hash;
+    const hash = createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10);
+    assetVersions.set(file, { mtimeMs, hash });
+    return hash;
+  } catch {
+    return "0";
+  }
+}
+const versioned = (assets: string, file: string) => `${assets}/${file}?v=${assetVersion(file)}`;
 
 type Route = { path: string; file: string; keys?: string[] };
 const routes: Route[] = [
@@ -80,6 +103,6 @@ export async function renderPage(pathname: string, search: Record<string, string
   const footer = renderToString(React.createElement(SiteFooter));
   const schema = { "@context": "https://schema.org", "@type": "NewsMediaOrganization", name: site.name, url: site.url, description: site.description, email: site.editorialEmail, inLanguage: "pt-BR", publishingPrinciples: `${site.url}/sobre` };
   const assets = (site.assetBaseUrl || base).replace(/\/+$/, "");
-  const html = `<!doctype html><html lang="pt-BR" data-base-path="${escapeHtml(base)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05070b">${metadataTags(metadata, pathname)}<link rel="icon" href="${assets}/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${assets}/site.css"></head><body class="page-backdrop min-h-dvh antialiased"><noscript><style>.img-fade{opacity:1!important}</style></noscript><a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-flood-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Pular para o conteúdo</a>${header}<main id="conteudo">${content}</main>${footer}${nav}<script type="application/ld+json">${JSON.stringify(schema)}</script><script type="module" src="${assets}/client.js"></script></body></html>`;
+  const html = `<!doctype html><html lang="pt-BR" data-base-path="${escapeHtml(base)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05070b">${metadataTags(metadata, pathname)}<link rel="icon" href="${versioned(assets, "icon.svg")}" type="image/svg+xml"><link rel="stylesheet" href="${versioned(assets, "site.css")}"></head><body class="page-backdrop min-h-dvh antialiased"><noscript><style>.img-fade{opacity:1!important}</style></noscript><a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-flood-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Pular para o conteúdo</a>${header}<main id="conteudo">${content}</main>${footer}${nav}<script type="application/ld+json">${JSON.stringify(schema)}</script><script type="module" src="${versioned(assets, "client.js")}"></script></body></html>`;
   return { html, status };
 }

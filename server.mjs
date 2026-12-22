@@ -19,17 +19,29 @@ if (!process.env.MONGODB_URI) {
 app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 app.get(`${basePath}/health`, (_req, res) => res.status(200).json({ status: "ok" }));
+// Só URLs com versão (?v=<hash do conteúdo>, posta pelo HTML) ficam um ano em
+// cache. Sem versão, o navegador revalida (as fontes, que não mudam de nome
+// entre deploys sem mudar de conteúdo, ficam 30 dias).
 app.use(basePath || "/", express.static("public", {
-  maxAge: "1y",
-  immutable: true,
   index: false,
-  setHeaders: (res) => res.setHeader("Access-Control-Allow-Origin", "*"),
+  cacheControl: false,
+  setHeaders: (res, path) => {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    const cacheControl = res.req.query.v
+      ? "public, max-age=31536000, immutable"
+      : /[\\/]fonts[\\/]/.test(path)
+        ? "public, max-age=2592000"
+        : "no-cache";
+    res.setHeader("Cache-Control", cacheControl);
+  },
 }));
+// O HTML sempre revalida, para pegar as URLs de assets com a versão nova.
+const sendHtml = (res, result) => res.status(result.status).type("html").set("Cache-Control", "no-cache").send(result.html);
 if (basePath) {
   app.get("/", async (req, res, next) => {
     try {
       const result = await renderPage("/", {});
-      res.status(result.status).type("html").send(result.html);
+      sendHtml(res, result);
     } catch (error) { next(error); }
   });
   app.get(basePath, (req, res, next) => {
@@ -67,7 +79,7 @@ app.get("*path", async (req, res, next) => {
     const pathname = req.path.startsWith(basePath) ? req.path.slice(basePath.length) || "/" : req.path;
     const search = Object.fromEntries(Object.entries(req.query).map(([key, value]) => [key, Array.isArray(value) ? value.map(String) : String(value)]));
     const result = await renderPage(pathname, search);
-    res.status(result.status).type("html").send(result.html);
+    sendHtml(res, result);
   } catch (error) { next(error); }
 });
 app.use((error, _req, res, _next) => {
