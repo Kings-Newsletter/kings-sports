@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Island } from "@/lib/island";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 
 /**
  * Versão de um arquivo de public/: os 10 primeiros caracteres do SHA-256 do
@@ -58,7 +58,7 @@ function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => 
 function metadataTags(metadata: any, path: string) {
   const title = typeof metadata?.title === "string" ? metadata.title : typeof metadata?.title?.default === "string" ? metadata.title.default : `${site.name} — ${site.tagline}`;
   const description = metadata?.description ?? site.description;
-  const canonical = metadata?.alternates?.canonical ?? `${site.url.replace(/\/$/, "")}${path === "/" ? "" : path}`;
+  const canonical = metadata?.alternates?.canonical ?? absoluteUrl(path);
   const openGraph = metadata?.openGraph ?? {};
   const twitter = metadata?.twitter ?? {};
   const tags = [

@@ -10,7 +10,7 @@ export const site = {
   description:
     "O esporte explicado de verdade, como extensão da King's Newsletter: regras, formatos de competição e números do futebol, NBA, NFL e Fórmula 1, com tabelas, jogos do dia e fichas de times e pilotos.",
   newsletterUrl: (typeof process !== "undefined" ? process.env.NEWSLETTER_URL : undefined) ?? "https://kingsnewsletter.com",
-  url: (typeof process !== "undefined" ? process.env.SITE_URL : undefined) ?? "https://kingssports.shardweb.app/sports",
+  url: (typeof process !== "undefined" ? process.env.SITE_URL : undefined) ?? "https://kingsnewsletter.com/sports",
   assetBaseUrl:
     (typeof process !== "undefined" ? process.env.ASSET_BASE_URL : undefined) ??
     ((typeof process !== "undefined" && process.env.NODE_ENV === "development") ? "" : "https://kingssports.shardweb.app/sports"),
@@ -27,7 +27,8 @@ export const site = {
 /** Monta URL absoluta a partir de um caminho interno (ex.: "/noticias"). */
 export function absoluteUrl(path = "/"): string {
   const base = site.url.replace(/\/+$/, "");
-  if (path === "/" || path === "") return base;
+  // A newsletter redireciona /sports para /sports/: a home usa a barra final.
+  if (path === "/" || path === "") return `${base}/`;
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

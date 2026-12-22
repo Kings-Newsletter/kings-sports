@@ -48,8 +48,6 @@ if (basePath) {
     if (req.path === basePath) return res.redirect(308, `${basePath}/`);
     next();
   });
-  app.get("/robots.txt", (_req, res) => res.redirect(308, `${basePath}/robots.txt`));
-  app.get("/sitemap.xml", (_req, res) => res.redirect(308, `${basePath}/sitemap.xml`));
 }
 app.get(`${basePath}/termo-da-semana.json`, async (_req, res, next) => {
   try { const response = weeklyTerm(); res.status(response.status).set(Object.fromEntries(response.headers.entries())).send(await response.text()); }
@@ -61,14 +59,16 @@ app.get(`${basePath}/api/live`, async (req, res, next) => {
     res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60").json(fixtures);
   } catch (error) { next(error); }
 });
-app.get(`${basePath}/robots.txt`, async (_req, res, next) => {
+// Também na raiz, sem redirecionar: a newsletter encaminha /sports/* para a raiz deste
+// servidor, e um redirecionamento para /sports/sitemap.xml voltaria para cá sem fim.
+app.get([...new Set(["/robots.txt", `${basePath}/robots.txt`])], async (_req, res, next) => {
   try {
     const data = robots();
     const rules = data.rules.map((rule) => [rule.userAgent instanceof Array ? rule.userAgent.map((agent) => `User-agent: ${agent}`).join("\n") : `User-agent: ${rule.userAgent}`, ...(Array.isArray(rule.allow) ? rule.allow : [rule.allow]).filter(Boolean).map((path) => `Allow: ${path}`), ...(Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow]).filter(Boolean).map((path) => `Disallow: ${path}`)].join("\n")).join("\n\n");
     res.type("text/plain").send(`${rules}\n\nSitemap: ${data.sitemap}\nHost: ${data.host}\n`);
   } catch (error) { next(error); }
 });
-app.get(`${basePath}/sitemap.xml`, async (_req, res, next) => {
+app.get([...new Set(["/sitemap.xml", `${basePath}/sitemap.xml`])], async (_req, res, next) => {
   try {
     const items = await sitemap();
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items.map((item) => `<url><loc>${item.url}</loc><lastmod>${new Date(item.lastModified ?? Date.now()).toISOString()}</lastmod><changefreq>${item.changeFrequency}</changefreq><priority>${item.priority}</priority></url>`).join("")}</urlset>`);
