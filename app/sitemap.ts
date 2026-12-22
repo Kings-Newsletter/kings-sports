@@ -3,7 +3,7 @@ import type { MetadataRoute } from "@/lib/metadata";
 import { getCompetitions, getStandings } from "@/lib/data";
 import { explainers } from "@/lib/explainers";
 import { quizThemes } from "@/lib/quiz-bank";
-import { allNav, site } from "@/lib/site";
+import { absoluteUrl, allNav, site } from "@/lib/site";
 import { constructorHref, driverHref } from "@/lib/slugs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes = allNav.map((item) => ({
-    url: `${base}${item.href === "/" ? "" : item.href}`,
+    url: absoluteUrl(item.href),
     lastModified: now,
     changeFrequency: "daily" as const,
     priority: item.href === "/" ? 1 : 0.8,

@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 
 type MetaInput = {
   title: string;
@@ -22,8 +22,8 @@ export function buildMetadata({
   image,
   noIndex,
 }: MetaInput) {
-  const url = `${site.url.replace(/\/+$/, "")}${path === "/" ? "" : path}`;
-  const ogImage = image ?? `${site.url.replace(/\/+$/, "")}/og-default.svg`;
+  const url = absoluteUrl(path);
+  const ogImage = image ?? `${site.newsletterUrl.replace(/\/+$/, "")}/assets/og-image.png`;
 
   return {
     title,
