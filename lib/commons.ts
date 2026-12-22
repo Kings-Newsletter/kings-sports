@@ -1,4 +1,6 @@
 import { fetchCached } from "@/lib/fetch-cache";
+import { promises as fs } from "node:fs";
+import path from "node:path";
 
 /**
  * Fotos de atletas e pilotos do Wikimedia Commons.
@@ -186,14 +188,48 @@ export async function commonsInfo(files: string[], width: number): Promise<Map<s
   return result;
 }
 
+/** Snapshot local de fotos (content/commons-fotos.json): fonte única quando existe. */
+let snapshotCache: Map<string, CommonsPhoto> | null | undefined;
+const SNAPSHOT_PATH = path.join(process.cwd(), "content", "commons-fotos.json");
+
+async function loadSnapshot(): Promise<Map<string, CommonsPhoto> | null> {
+  if (snapshotCache !== undefined) return snapshotCache;
+  try {
+    const raw = await fs.readFile(SNAPSHOT_PATH, "utf8");
+    const parsed = JSON.parse(raw) as Record<string, CommonsPhoto>;
+    snapshotCache = new Map(Object.entries(parsed));
+    console.warn(`[commons] snapshot local: ${snapshotCache.size} fotos; sem chamadas ao Wikidata.`);
+  } catch {
+    snapshotCache = null;
+  }
+  return snapshotCache;
+}
+
 /**
  * Fotos do Commons para uma lista de pessoas, pelo nome. Quem não for
  * encontrado com segurança fica fora do mapa.
+ *
+ * Com o snapshot local presente, ele é a única fonte: nenhuma chamada ao
+ * Wikidata/Commons é feita e nomes fora dele ficam sem foto (a página usa a
+ * do provedor). Sem o arquivo, consulta a API como antes (cache semanal).
  */
-export async function getCommonsPhotos(people: PersonQuery[], width = 500): Promise<Map<string, CommonsPhoto>> {
+export async function getCommonsPhotos(
+  people: PersonQuery[],
+  width = 500,
+  options: { forceLive?: boolean } = {},
+): Promise<Map<string, CommonsPhoto>> {
   const unique = [...new Map(people.filter((p) => p.name.trim()).map((p) => [p.name, p])).values()];
   const photos = new Map<string, CommonsPhoto>();
   if (unique.length === 0) return photos;
+
+  const snapshot = options.forceLive ? null : await loadSnapshot();
+  if (snapshot) {
+    for (const person of unique) {
+      const photo = snapshot.get(person.name);
+      if (photo) photos.set(person.name, photo);
+    }
+    return photos;
+  }
 
   // Lotes de 40 nomes: a consulta vai na URL e fica em cache por uma semana.
   const candidates = new Map<string, Candidate[]>();
