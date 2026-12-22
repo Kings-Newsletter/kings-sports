@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
+import { Island } from "@/lib/island";
 import { PointsSimulator } from "@/components/sim/points-simulator";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
@@ -24,7 +25,7 @@ export default function PointsPage() {
         description="Preencha com os números do seu time. A conta roda no seu navegador, sem enviar nada."
       />
       <Container className="grid gap-12 py-10 sm:py-14">
-        <PointsSimulator />
+        <Island id="points-simulator"><PointsSimulator /></Island>
         <p className="text-sm text-mist-400">
           Quer entender de onde vêm essas metas?{" "}
           <Link href="/explica/rebaixamento-e-vagas" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">

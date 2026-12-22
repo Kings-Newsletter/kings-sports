@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { PersonCard } from "@/components/sports/person-card";
 import { EmptyState } from "@/components/ui/empty-state";

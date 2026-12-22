@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
+import { Island } from "@/lib/island";
 import { LineupBuilder } from "@/components/sim/lineup-builder";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
@@ -24,7 +25,7 @@ export default function LineupPage() {
         description="Escolha uma formação e toque nos jogadores para ver a função de cada um."
       />
       <Container className="grid gap-10 py-10 sm:py-14">
-        <LineupBuilder />
+        <Island id="lineup-builder"><LineupBuilder /></Island>
         <p className="text-sm text-mist-400">
           Leia mais no{" "}
           <Link href="/explica/formacoes-taticas" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">

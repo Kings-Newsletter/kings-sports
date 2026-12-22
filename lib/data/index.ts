@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { unstable_cache } from "@/lib/cache";
 import { cache } from "react";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -8,6 +8,7 @@ import { TIME_ZONE, isValidYmd, localDayBounds, toLocalYmd } from "@/lib/dates";
 import {
   type ArticleDoc,
   articleFromDoc,
+  clubFromDoc,
   collections,
   fixtureFromDoc,
   standingsFromDoc,
@@ -51,11 +52,11 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
  */
 // Jogos do dia. Não pode ficar abaixo do `revalidate` do layout (1 h): o
 // menor tempo de cache vira o tempo de ISR de todas as páginas estáticas.
-// O portal não tem placar ao vivo, então uma hora basta.
-const LIVE_TTL = 60 * 60;
+// Intervalo curto para placares e relógios acompanharem a coleta ao vivo.
+const LIVE_TTL = 60;
 const REFERENCE_TTL = 6 * 60 * 60; // escudos, classificações e estatísticas
 const HISTORY_TTL = 24 * 60 * 60; // histórico importado raramente muda
-const CALENDAR_TTL = 60 * 60; // calendário do mês atual e dos próximos
+const CALENDAR_TTL = 60; // atualiza dados ao vivo em até um minuto
 const CALENDAR_PAST_TTL = 24 * 60 * 60; // meses que já terminaram
 
 const SNAPSHOT_DIR = path.join(CONTENT_DIR, "dados");
@@ -94,7 +95,7 @@ const loadJsonFixtures = cache(() => readCollection<Fixture>("partidas.json"));
 const loadJsonStandings = cache(() => readCollection<Standings>("classificacoes.json"));
 const loadStatBoards = cache(() => readCollection<StatBoard>("estatisticas.json"));
 const loadTransfers = cache(() => readCollection<Transfer>("transferencias.json"));
-const loadClubs = cache(() => readCollection<Club>("clubes.json"));
+const loadJsonClubs = cache(() => readCollection<Club>("clubes.json"));
 const loadBriefs = cache(() => readCollection<DailyBrief>("rodadas.json"));
 
 function byNewest<T extends { publishedAt?: string; kickoff?: string; date?: string }>(
@@ -382,17 +383,11 @@ async function withCrests(fixtures: Fixture[]): Promise<Fixture[]> {
 }
 
 /**
- * O portal não tem placar ao vivo: jogo em andamento aparece sem placar,
- * relógio nem resultado parcial. O placar só é mostrado depois do fim.
+ * Os dados recebidos são exibidos com o status da fonte, inclusive durante
+ * partidas e eventos em andamento.
  */
-function withoutLiveScore(fixtures: Fixture[]): Fixture[] {
-  return fixtures.map((fixture) =>
-    fixture.status === "live" ? { ...fixture, score: undefined, clock: undefined, result: undefined } : fixture,
-  );
-}
-
 export async function getFixtures(query: FixtureQuery = {}): Promise<Fixture[]> {
-  return withCrests(withoutLiveScore(withEventStatus(await queryFixtures(query))));
+  return withCrests(withEventStatus(await queryFixtures(query)));
 }
 
 /**
@@ -439,7 +434,7 @@ export async function getCalendarFixtures(query: {
     () => read(query.from.toISOString(), query.to.toISOString(), query.sport, query.competition),
     () => fixturesFromJson(query),
   );
-  return withCrests(withoutLiveScore(withEventStatus(fixtures)));
+  return withCrests(withEventStatus(fixtures));
 }
 
 function calendarRange(from: string, to: string, sport?: string, competition?: string) {
@@ -472,7 +467,7 @@ export async function getFixtureById(id: string): Promise<Fixture | null> {
     async () => (await loadJsonFixtures()).filter((fixture) => fixture.id === id),
   );
   if (found.length === 0) return null;
-  const [enriched] = await withCrests(withoutLiveScore(withEventStatus(found)));
+  const [enriched] = await withCrests(withEventStatus(found));
   return enriched ?? null;
 }
 
@@ -623,7 +618,19 @@ const loadLastMeetings = unstable_cache(
 
 /* -------------------------------- Clubes --------------------------------- */
 
-/** Clubes de todos os estados (mapa), do snapshot do banco. */
+const loadClubsFromDb = unstable_cache(
+  async (): Promise<Club[]> => {
+    const db = await getDb();
+    const docs = await collections(db).clubs.find({}).sort({ uf: 1, name: 1 }).toArray();
+    return docs.map(clubFromDoc);
+  },
+  ["data:clubs"],
+  { revalidate: REFERENCE_TTL },
+);
+
+const loadClubs = cache(() => fromDb("clubs", loadClubsFromDb, loadJsonClubs));
+
+/** Clubes de todos os estados (mapa), do MongoDB com fallback JSON local. */
 export async function getClubs(): Promise<Club[]> {
   return loadClubs();
 }

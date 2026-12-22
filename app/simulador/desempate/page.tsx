@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
+import { Island } from "@/lib/island";
 import { TiebreakSimulator } from "@/components/sim/tiebreak-simulator";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
@@ -24,7 +25,7 @@ export default function TiebreakPage() {
         description="Coloque os números de dois times e veja qual critério de desempate decide. A ordem segue o regulamento recente da Série A; confira sempre o da temporada."
       />
       <Container className="grid gap-12 py-10 sm:py-14">
-        <TiebreakSimulator />
+        <Island id="tiebreak-simulator"><TiebreakSimulator /></Island>
         <p className="text-sm text-mist-400">
           Entenda os critérios no{" "}
           <Link href="/explica/pontos-corridos" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">

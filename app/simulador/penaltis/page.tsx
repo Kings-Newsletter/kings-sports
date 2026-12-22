@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
+import { Island } from "@/lib/island";
 import { PenaltySimulator } from "@/components/sim/penalty-simulator";
 import { Container } from "@/components/ui/icons";
 import Link from "@/components/ui/link";
@@ -24,7 +25,7 @@ export default function PenaltiesPage() {
         description="O time A começa. A disputa acaba assim que um lado não consegue mais alcançar o outro, como manda a regra."
       />
       <Container className="grid max-w-3xl gap-10 py-10 sm:py-14">
-        <PenaltySimulator />
+        <Island id="penalty-simulator"><PenaltySimulator /></Island>
         <p className="text-sm text-mist-400">
           Entenda as regras no{" "}
           <Link href="/explica/mata-mata-e-penaltis" className="text-flood-300 underline decoration-flood-500/40 underline-offset-4">

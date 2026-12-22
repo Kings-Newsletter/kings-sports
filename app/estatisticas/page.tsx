@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 import Link from "@/components/ui/link";
 
 import { StatBoardCard } from "@/components/sports/stat-board-card";

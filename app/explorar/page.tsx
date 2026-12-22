@@ -19,7 +19,7 @@ import {
   Trophy,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
 import { Container } from "@/components/ui/icons";

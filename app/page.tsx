@@ -1,5 +1,5 @@
 import { ArrowRight, Calculator, CircleDot, Gauge, LayoutGrid, Lightbulb, ListChecks, Route, Scale } from "lucide-react";
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { ExplainerCard } from "@/components/explainer/explainer-card";
 import { NewsletterBox } from "@/components/explainer/newsletter-box";
@@ -9,6 +9,7 @@ import { TodayPicker } from "@/components/sports/today-picker";
 import { StandingsTable } from "@/components/sports/standings-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Container } from "@/components/ui/icons";
+import { Island } from "@/lib/island";
 import Link from "@/components/ui/link";
 import { NavIcon } from "@/components/ui/nav-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -209,7 +210,9 @@ export default async function HomePage() {
             linkLabel="Calendário completo"
           />
           <div id="hoje-no-esporte">
-            <TodayPicker containerId="hoje-no-esporte" />
+            <Island id="today-picker" props={{ containerId: "hoje-no-esporte" }}>
+              <TodayPicker containerId="hoje-no-esporte" />
+            </Island>
             {days.map((day) => {
               const list = byDay.get(day) ?? [];
               return (

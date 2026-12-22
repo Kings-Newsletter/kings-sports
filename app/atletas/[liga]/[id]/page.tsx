@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 import Link from "@/components/ui/link";
-import { notFound } from "next/navigation";
+import { notFound } from "@/lib/not-found";
 
 import { AthletePhoto } from "@/components/sports/athlete-photo";
 import { getCommonsPhoto } from "@/lib/commons";

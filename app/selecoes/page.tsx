@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { CrestTile } from "@/components/sports/crest-tile";
 import { EmptyState } from "@/components/ui/empty-state";

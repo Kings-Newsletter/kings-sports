@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 import Link from "@/components/ui/link";
-import { notFound } from "next/navigation";
+import { notFound } from "@/lib/not-found";
 
 import { StatusPill } from "@/components/sports/fixture-row";
 import { TeamCrest } from "@/components/sports/team-crest";
@@ -303,7 +303,6 @@ export default async function MatchPage({ params }: { params: Params }) {
   const homeWins = fixture.status === "finished" && hasScore && fixture.score!.home > fixture.score!.away;
   const awayWins = fixture.status === "finished" && hasScore && fixture.score!.away > fixture.score!.home;
   const isFootball = fixture.sport === "futebol";
-  // Sem cobertura ao vivo: com o jogo rolando, só o que não muda na partida.
   const live = fixture.status === "live";
   const nameOf = (side: Side) => (side === "home" ? fixture.home!.name : fixture.away!.name);
   const homeForm = detail?.form.find((f) => f.side === "home");
@@ -380,12 +379,7 @@ export default async function MatchPage({ params }: { params: Params }) {
 
       <Container className="py-10 sm:py-12">
         {!detail ? (
-          live ? (
-            <EmptyState
-              title="Partida em andamento"
-              description="O King's Sports não acompanha jogos ao vivo. Placar, lances e estatísticas aparecem aqui depois do fim da partida."
-            />
-          ) : (
+          live ? null : (
             <EmptyState
               title="Detalhes indisponíveis"
               description="A fonte não respondeu agora. Tente de novo em alguns minutos."
@@ -393,16 +387,6 @@ export default async function MatchPage({ params }: { params: Params }) {
           )
         ) : (
           <div className="grid gap-6 lg:grid-cols-2">
-            {live ? (
-              <div className="lg:col-span-2">
-                <EmptyState
-                  compact
-                  title="Partida em andamento"
-                  description="O King's Sports não acompanha jogos ao vivo. Placar, lances e estatísticas aparecem aqui depois do fim da partida."
-                />
-              </div>
-            ) : null}
-
             {!live && isFootball && (detail.events.length > 0 || fixture.status !== "scheduled") ? (
               <Panel title="Lances">
                 <Timeline events={detail.events} showSubs={false} />

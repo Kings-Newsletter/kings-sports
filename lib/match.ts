@@ -1,6 +1,5 @@
-import "server-only";
-
 import { getCatalogEntry } from "@/lib/catalog";
+import { fetchCached } from "@/lib/fetch-cache";
 import type { Fixture } from "@/lib/types";
 
 /**
@@ -221,10 +220,9 @@ export async function getMatchDetail(fixture: Fixture): Promise<MatchDetail | nu
 
   let body: Summary;
   try {
-    const response = await fetch(`${SITE}/${path}/summary?event=${espnId}`, {
-      next: { revalidate: 6 * 60 * 60 },
+    const response = await fetchCached(`${SITE}/${path}/summary?event=${espnId}`, {
       signal: AbortSignal.timeout(10_000),
-    });
+    }, 6 * 60 * 60);
     if (!response.ok) return null;
     body = (await response.json()) as Summary;
   } catch {

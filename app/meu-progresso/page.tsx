@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata } from "@/lib/metadata";
 
 import { ProgressView } from "@/components/explainer/progress-view";
 import { Container } from "@/components/ui/icons";
 import { PageHeader } from "@/components/ui/page-header";
+import { Island } from "@/lib/island";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function ProgressPage() {
         description="Fica guardado só neste navegador. Nada é enviado para o nosso servidor."
       />
       <Container className="py-10 sm:py-14">
-        <ProgressView />
+        <Island id="progress-view"><ProgressView /></Island>
       </Container>
     </>
   );
